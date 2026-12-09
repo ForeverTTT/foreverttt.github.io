@@ -64,11 +64,16 @@ table.scores thead th{font-weight:600;font-size:14px;background:var(--soft)}
 table.scores th.wo{color:var(--orange)}table.scores th.wi{color:var(--blue)}
 table.scores td.metric{text-align:left;font-weight:500;cursor:help}
 table.scores td.layer{font-weight:600;color:var(--muted);line-height:1.25}table.scores td.layer small{font-weight:400}
+table.scores td:not(.layer) small{color:var(--muted);font-size:12px;margin-left:6px}
 table.scores td.by{color:var(--muted);font-size:13.5px}
-table.scores td.lo{background:color-mix(in srgb,#d9483b 20%,transparent)}
-table.scores td.mid{background:color-mix(in srgb,#e5a12f 24%,transparent)}
-table.scores td.hi{background:color-mix(in srgb,#3c9a5f 20%,transparent)}
-table.scores tbody tr:last-child td{border-bottom:0}
+table.scores td.win{font-weight:650}
+table.scores td.wi.win{background:color-mix(in srgb,var(--blue) 17%,transparent)}
+table.scores td.wo.win{background:color-mix(in srgb,var(--orange) 19%,transparent)}
+table.scores td.lose{color:var(--muted)}
+table.scores td.win small{font-weight:400}
+table.scores tfoot td{border-top:2px solid var(--line);border-bottom:0;background:var(--soft);font-weight:650}
+table.scores tfoot td.sum{text-align:right;font-weight:500;color:var(--muted);white-space:normal}
+table.scores tfoot td.wo{color:var(--orange)}table.scores tfoot td.wi{color:var(--blue)}
 .note{color:var(--muted);font-size:15px;margin:14px 2px 0;max-width:82ch}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .trio figure{margin:0}
@@ -86,6 +91,15 @@ table.scores tbody tr:last-child td{border-bottom:0}
 .stage h3{margin:0 0 6px;font-size:18px;font-weight:600}
 .stage h3 span{color:var(--blue);margin-right:6px}
 .stage p{margin:0;color:var(--muted);font-size:15.5px}
+.feats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.feats .stage{grid-column:span 2;padding:0;overflow:hidden}
+.feats .stage:nth-child(-n+2){grid-column:span 3}
+.feats .ph{position:relative;margin:0}
+.feats .ph img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#1a1c22}
+.feats .lb{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;pointer-events:none}
+.feats .lb span{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(11,12,16,.74);color:#eef0f4;font-size:12.5px;font-weight:500;line-height:1.5;padding:2px 9px;border-radius:999px}
+.feats .tx{padding:16px 20px 18px}
+.feats .stage p b{color:var(--ink);font-weight:600}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .gal figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .gal img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#1a1c22}
@@ -108,8 +122,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 .copy{position:absolute;top:12px;right:12px;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #3a3f4b;background:#1b1e27;color:#e6e9f0;font:500 13px Geist,system-ui,sans-serif;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:900px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.teaser{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.l.opt{display:none}}
+@media(max-width:900px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.feats .stage{grid-column:span 3}.feats .stage:last-child{grid-column:span 6}}
+@media(max-width:700px){.feats .stage,.feats .stage:nth-child(-n+2){grid-column:span 6}.teaser{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.l.opt{display:none}}
 @media(max-width:600px){.checks{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:9px 8px}td:first-child{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -117,6 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top">image<b>23d</b>world</a>
+  <a class="l opt" href="#highlights">Highlights</a>
   <a class="l" href="#results">Results</a>
   <a class="l" href="#scores">Scores</a>
   <a class="l" href="#method">Method</a>
@@ -140,6 +155,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <figure><video src="assets/sunset.mp4" poster="assets/posters/sunset.jpg" muted loop playsinline autoplay preload="auto"></video><figcaption>Sunset lake</figcaption></figure>
   </div>
 </div></header>
+
+<section class="band" id="highlights"><div class="wrap">
+  <p class="kick">Highlights</p>
+  <h2>What sets it apart</h2>
+  <div class="feats">
+    <div class="stage"><figure class="ph"><img src="assets/highlights/world.jpg" alt="The floating-isles scene seen from a viewpoint away from the photo's camera" width="960" height="540" loading="lazy"><div class="lb"><span>Away from the photo's camera</span></div></figure><div class="tx"><h3>LLM agent + harness → a 3D world to explore</h3><p>The agent looks at the photo and makes the calls; the harness's tools measure, place and check. Out comes a 3D scene you can fly through.</p></div></div>
+    <div class="stage"><figure class="ph"><img src="assets/highlights/models.jpg" alt="A castle: the front painted by gpt-image-2 and the 3D model built by Tripo" width="960" height="540" loading="lazy"><div class="lb"><span>gpt-image-2 front</span><span>Tripo model</span></div></figure><div class="tx"><h3>No training of its own</h3><p>Nothing is trained or fine-tuned, and no dataset is needed. It composes pretrained models (gpt-image-2, Tripo, Real-ESRGAN) with tools that call no model. One photo is enough: indoor, outdoor or fantasy.</p></div></div>
+    <div class="stage"><figure class="ph"><img src="assets/highlights/faithful.jpg" alt="Left half the sunset photo, right half the scene from the same camera" width="960" height="540" loading="lazy"><div class="lb"><span>Photo</span><span>Scene</span></div></figure><div class="tx"><h3>Faithful to the photo</h3><p>The scene opens at the photo's camera, and every step is compared with the photo. Photo-view likeness scores <b>8.2 / 6.0 / 8.8</b> on the three scenes, against 3.4 / 5.3 / 4.1 for hand-written code (<a href="#scores">scores</a>).</p></div></div>
+    <div class="stage"><figure class="ph"><img src="assets/highlights/checks.jpg" alt="Left half the living-room render, right half its colour difference to the photo" width="960" height="540" loading="lazy"><div class="lb"><span>Render</span><span>Difference to photo</span></div></figure><div class="tx"><h3>Checks and corrects itself</h3><p>A failed check stops the run. The agent reads the review picture, corrects that step and goes on, all within the same run. Every value, limit and decision is logged.</p></div></div>
+    <div class="stage"><figure class="ph"><img src="assets/highlights/graph.jpg" alt="The photo with every object coloured and lines joining the objects that touch" width="960" height="540" loading="lazy"><div class="lb"><span>Objects and their contacts</span></div></figure><div class="tx"><h3>Object graph</h3><p>The agent gives each object's distance and relations: rests on, spans, attached. A least-squares solve turns them into a 3D layout, so things that touch in the photo also touch in 3D.</p></div></div>
+  </div>
+</div></section>
 
 <section class="band alt" id="results"><div class="wrap">
   <p class="kick">Results</p>
@@ -178,26 +205,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band" id="scores"><div class="wrap">
   <p class="kick">Evaluation</p>
-  <h2>Scored on 11 metrics</h2>
-  <p class="intro">Each metric scores 0–10, and there is no total. Measured rows compare the photo with the scene seen from the photo's camera; a score of 6 sits at the harness's own gate limit. GPT-5.5 rows answer fixed yes/no questions (median of 3 runs). Both versions are judged from the same views: the photo's camera, then moving forward and turning.</p>
-  <div class="legend"><span><i style="background:color-mix(in srgb,#d9483b 45%,transparent)"></i>below 6</span><span><i style="background:color-mix(in srgb,#e5a12f 50%,transparent)"></i>6 to 7</span><span><i style="background:color-mix(in srgb,#3c9a5f 45%,transparent)"></i>7 and above</span><span style="color:var(--orange)">without = hand-written three.js</span><span style="color:var(--blue)">with = image23dworld</span></div>
+  <h2>Scored on 10 metrics</h2>
+  <p class="intro">Each metric scores 0–10, and there is no total. In every pair the higher score is marked: blue where the harness is higher, orange where the hand-written scene is, plain where the two are equal. Measured rows compare the photo with the scene seen from the photo's camera. GPT-5.5 rows answer fixed yes/no questions (median of 3 runs). Both versions are judged on the same route: the photo's camera, then forward by the same share of each scene's depth and the same turn. Objects under 0.2% of the picture are left out of "objects present" and "contacts". The small grey number is a second judge, Claude Opus 5.5, answering the same questions without knowing which version it sees; it agrees with GPT-5.5 on 528 of 604 answers (87%) and is not counted.</p>
+  <div class="legend"><span><i style="background:color-mix(in srgb,var(--blue) 45%,transparent)"></i>with the harness higher</span><span><i style="background:color-mix(in srgb,var(--orange) 50%,transparent)"></i>without it higher</span><span style="color:var(--orange)">without = hand-written three.js</span><span style="color:var(--blue)">with = image23dworld</span></div>
   <div class="scorewrap">
 <table class="scores">
 <thead><tr><th rowspan="2">Layer</th><th rowspan="2">Metric</th><th rowspan="2">Judged by</th><th colspan="2">Living room</th><th colspan="2">Floating isles</th><th colspan="2">Sunset lake</th></tr><tr><th class="wo">without</th><th class="wi">with</th><th class="wo">without</th><th class="wi">with</th><th class="wo">without</th><th class="wi">with</th></tr></thead><tbody>
-<tr><td class="layer" rowspan="4">L1<br><small>whole scene</small></td><td class="metric" title="SSIM of photo and scene from the photo's camera (grey, 480x270)">Photo-view likeness</td><td class="by">measured</td><td class="lo" title="raw 0.326">3.4</td><td class="hi" title="raw 0.719">8.2</td><td class="lo" title="raw 0.453">5.3</td><td class="lo" title="raw 0.496">5.9</td><td class="lo" title="raw 0.377">4.2</td><td class="hi" title="raw 0.771">8.7</td></tr>
-<tr><td class="metric" title="median CIEDE2000 between photo and scene outside every object (after a 3 px blur)">Background colour</td><td class="by">measured</td><td class="lo" title="raw 11.8">4.7</td><td class="hi" title="raw 3.18">9.9</td><td class="lo" title="raw 8.15">5.9</td><td class="hi" title="raw 4.22">9.0</td><td class="lo" title="raw 9.29">5.5</td><td class="hi" title="raw 2.36">10.0</td></tr>
-<tr><td class="metric" title="photo + scene from the photo's camera, 5 questions">Scene semantics</td><td class="by">GPT-5.5</td><td class="hi" title="runs 8.0, 8.0, 8.0">8.0</td><td class="hi" title="runs 10.0, 10.0, 10.0">10.0</td><td class="hi" title="runs 8.0, 8.0, 6.0">8.0</td><td class="mid" title="runs 6.0, 8.0, 4.0">6.0</td><td class="hi" title="runs 8.0, 8.0, 8.0">8.0</td><td class="mid" title="runs 6.0, 6.0, 6.0">6.0</td></tr>
-<tr><td class="metric" title="photo + 4 views (photo's camera, then moving forward and turning), 5 questions">Moving-view coherence</td><td class="by">GPT-5.5</td><td class="hi" title="runs 8.0, 10.0, 8.0">8.0</td><td class="mid" title="runs 6.0, 6.0, 6.0">6.0</td><td class="hi" title="runs 8.0, 8.0, 8.0">8.0</td><td class="hi" title="runs 8.0, 8.0, 8.0">8.0</td><td class="hi" title="runs 10.0, 10.0, 6.0">10.0</td><td class="mid" title="runs 6.0, 6.0, 6.0">6.0</td></tr>
-<tr><td class="layer" rowspan="4">L2<br><small>each object</small></td><td class="metric" title="photo and scene with the photo's numbered object outlines; per object: is it there? score = share present (each object counts once)">Objects present</td><td class="by">GPT-5.5</td><td class="hi" title="runs 10.0, 10.0, 10.0">10.0</td><td class="hi" title="runs 10.0, 10.0, 10.0">10.0</td><td class="hi" title="runs 10.0, 9.5, 10.0">10.0</td><td class="hi" title="runs 10.0, 10.0, 10.0">10.0</td><td class="hi" title="runs 10.0, 8.0, 8.7">8.7</td><td class="hi" title="runs 8.0, 6.7, 10.0">8.0</td></tr>
-<tr><td class="metric" title="SSIM inside each object's region (grey, 480x270), area-weighted">Object structure</td><td class="by">measured</td><td class="lo" title="raw 0.214">3.7</td><td class="lo" title="raw 0.32">5.3</td><td class="mid" title="raw 0.379">6.1</td><td class="lo" title="raw 0.237">4.0</td><td class="lo" title="raw 0.258">4.4</td><td class="lo" title="raw 0.406">5.9</td></tr>
-<tr><td class="metric" title="median CIEDE2000 inside each object's region (after a 3 px blur), area-weighted">Object colour</td><td class="by">measured</td><td class="lo" title="raw 17.4">5.6</td><td class="hi" title="raw 8.72">8.1</td><td class="hi" title="raw 10.3">7.6</td><td class="mid" title="raw 14">6.5</td><td class="hi" title="raw 11.4">7.2</td><td class="hi" title="raw 9.42">7.9</td></tr>
-<tr><td class="metric" title="per object a crop pair (photo | scene, same camera), 5 questions; 'not the same kind of thing' makes that object 0; area-weighted">Object semantics</td><td class="by">GPT-5.5</td><td class="hi" title="runs 10.0, 7.5, 9.3">9.3</td><td class="hi" title="runs 9.9, 10.0, 10.0">10.0</td><td class="hi" title="runs 9.1, 8.3, 8.1">8.3</td><td class="hi" title="runs 9.7, 7.7, 9.5">9.5</td><td class="hi" title="runs 8.1, 8.4, 8.9">8.4</td><td class="hi" title="runs 9.3, 9.4, 8.9">9.3</td></tr>
-<tr><td class="layer" rowspan="3">L3<br><small>details</small></td><td class="metric" title="the photo's contacts (object on object, object on the ground); photo + scene with outlines + 2 moved views; per contact: kept? score = share kept">Contacts</td><td class="by">GPT-5.5</td><td class="hi" title="runs 10.0, 10.0, 10.0">10.0</td><td class="hi" title="runs 10.0, 10.0, 10.0">10.0</td><td class="hi" title="runs 10.0, 8.5, 9.5">9.5</td><td class="hi" title="runs 9.0, 9.0, 9.0">9.0</td><td class="hi" title="runs 10.0, 10.0, 10.0">10.0</td><td class="hi" title="runs 9.1, 10.0, 8.2">9.1</td></tr>
-<tr><td class="metric" title="F-score of Canny edges (photo vs scene, 3 px tolerance) around each object, area-weighted">Edge detail</td><td class="by">measured</td><td class="hi" title="raw 0.379">7.7</td><td class="hi" title="raw 0.511">9.0</td><td class="lo" title="raw 0.184">4.8</td><td class="hi" title="raw 0.35">7.5</td><td class="hi" title="raw 0.396">7.7</td><td class="hi" title="raw 0.541">8.9</td></tr>
-<tr><td class="metric" title="4 views of the scene (photo's camera, then moving forward and turning), 5 questions">Defects when moving</td><td class="by">GPT-5.5</td><td class="hi" title="runs 10.0, 8.0, 10.0">10.0</td><td class="mid" title="runs 6.0, 6.0, 8.0">6.0</td><td class="lo" title="runs 2.0, 4.0, 4.0">4.0</td><td class="lo" title="runs 0.0, 0.0, 0.0">0.0</td><td class="mid" title="runs 6.0, 10.0, 2.0">6.0</td><td class="lo" title="runs 0.0, 0.0, 0.0">0.0</td></tr>
-</tbody></table>
+<tr><td class="layer" rowspan="4">L1<br><small>whole scene</small></td><td class="metric" title="SSIM of photo and scene from the photo's camera (grey, 480x270)">Photo-view likeness</td><td class="by">measured</td><td class="wo lose" title="raw 0.326">3.4</td><td class="wi win" title="raw 0.716">8.2</td><td class="wo lose" title="raw 0.456">5.3</td><td class="wi win" title="raw 0.501">6.0</td><td class="wo lose" title="raw 0.376">4.1</td><td class="wi win" title="raw 0.777">8.8</td></tr>
+<tr><td class="metric" title="median CIEDE2000 between photo and scene outside every object (after a 3 px blur)">Background colour</td><td class="by">measured</td><td class="wo lose" title="raw 11.8">4.7</td><td class="wi win" title="raw 2.91">10.0</td><td class="wo lose" title="raw 8.15">5.9</td><td class="wi win" title="raw 4.22">9.0</td><td class="wo lose" title="raw 9.3">5.5</td><td class="wi win" title="raw 2.35">10.0</td></tr>
+<tr><td class="metric" title="photo + scene from the photo's camera, 5 questions">Scene semantics</td><td class="by">GPT-5.5</td><td class="wo lose" title="runs 8.0, 8.0, 8.0; second judge 8.0">8.0 <small>8.0</small></td><td class="wi win" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td><td class="wo win" title="runs 8.0, 6.0, 8.0; second judge 6.0">8.0 <small>6.0</small></td><td class="wi lose" title="runs 8.0, 6.0, 6.0; second judge 8.0">6.0 <small>8.0</small></td><td class="wo tie" title="runs 8.0, 8.0, 8.0; second judge 4.0">8.0 <small>4.0</small></td><td class="wi tie" title="runs 8.0, 8.0, 8.0; second judge 8.0">8.0 <small>8.0</small></td></tr>
+<tr><td class="metric" title="photo + 4 views (photo's camera, then moving forward and turning), 5 questions">Moving-view coherence</td><td class="by">GPT-5.5</td><td class="wo win" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td><td class="wi lose" title="runs 6.0, 6.0, 6.0; second judge 6.0">6.0 <small>6.0</small></td><td class="wo tie" title="runs 10.0, 8.0, 8.0; second judge 10.0">8.0 <small>10.0</small></td><td class="wi tie" title="runs 8.0, 10.0, 8.0; second judge 10.0">8.0 <small>10.0</small></td><td class="wo win" title="runs 8.0, 6.0, 8.0; second judge 8.0">8.0 <small>8.0</small></td><td class="wi lose" title="runs 6.0, 6.0, 6.0; second judge 8.0">6.0 <small>8.0</small></td></tr>
+<tr><td class="layer" rowspan="4">L2<br><small>each object</small></td><td class="metric" title="photo and scene with the photo's numbered object outlines; per object: is it there? score = share present (each object counts once; objects under 0.2% of the photo are not counted)">Objects present</td><td class="by">GPT-5.5</td><td class="wo tie" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td><td class="wi tie" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td><td class="wo lose" title="runs 9.5, 9.5, 9.5; second judge 9.0">9.5 <small>9.0</small></td><td class="wi win" title="runs 10.0, 10.0, 10.0; second judge 9.0">10.0 <small>9.0</small></td><td class="wo tie" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td><td class="wi tie" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td></tr>
+<tr><td class="metric" title="SSIM inside each object's region (grey, 480x270), area-weighted">Object structure</td><td class="by">measured</td><td class="wo lose" title="raw 0.214">3.7</td><td class="wi win" title="raw 0.319">5.3</td><td class="wo win" title="raw 0.381">6.1</td><td class="wi lose" title="raw 0.239">4.1</td><td class="wo lose" title="raw 0.256">4.3</td><td class="wi win" title="raw 0.443">6.2</td></tr>
+<tr><td class="metric" title="median CIEDE2000 inside each object's region (after a 3 px blur), area-weighted">Object colour</td><td class="by">measured</td><td class="wo lose" title="raw 17.4">5.6</td><td class="wi win" title="raw 8.59">8.1</td><td class="wo win" title="raw 10.3">7.6</td><td class="wi lose" title="raw 12.7">6.8</td><td class="wo lose" title="raw 11.6">7.2</td><td class="wi win" title="raw 7.46">8.5</td></tr>
+<tr><td class="metric" title="per object a crop pair (photo | scene, same camera), 5 questions; 'not the same kind of thing' makes that object 0; area-weighted">Object semantics</td><td class="by">GPT-5.5</td><td class="wo lose" title="runs 9.4, 8.3, 5.9; second judge 8.0">8.3 <small>8.0</small></td><td class="wi win" title="runs 9.9, 10.0, 10.0; second judge 8.7">10.0 <small>8.7</small></td><td class="wo lose" title="runs 8.6, 9.6, 8.0; second judge 8.7">8.6 <small>8.7</small></td><td class="wi win" title="runs 8.5, 9.0, 8.8; second judge 9.1">8.8 <small>9.1</small></td><td class="wo lose" title="runs 7.6, 7.6, 8.4; second judge 7.5">7.6 <small>7.5</small></td><td class="wi win" title="runs 9.3, 9.7, 9.3; second judge 8.3">9.3 <small>8.3</small></td></tr>
+<tr><td class="layer" rowspan="2">L3<br><small>details</small></td><td class="metric" title="the photo's contacts (object on object, object on the ground) between objects of at least 0.2% of the photo; photo + scene with outlines + 2 moved views; per contact: kept? score = share kept">Contacts</td><td class="by">GPT-5.5</td><td class="wo tie" title="runs 8.3, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td><td class="wi tie" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td><td class="wo tie" title="runs 10.0, 9.4, 8.9; second judge 8.3">9.4 <small>8.3</small></td><td class="wi tie" title="runs 9.4, 8.9, 9.4; second judge 8.9">9.4 <small>8.9</small></td><td class="wo tie" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td><td class="wi tie" title="runs 10.0, 10.0, 10.0; second judge 10.0">10.0 <small>10.0</small></td></tr>
+<tr><td class="metric" title="F-score of Canny edges (photo vs scene, 3 px tolerance) around each object, area-weighted">Edge detail</td><td class="by">measured</td><td class="wo lose" title="raw 0.379">7.7</td><td class="wi win" title="raw 0.509">9.0</td><td class="wo lose" title="raw 0.191">4.9</td><td class="wi win" title="raw 0.312">7.1</td><td class="wo lose" title="raw 0.389">7.5</td><td class="wi win" title="raw 0.501">8.9</td></tr>
+</tbody><tfoot><tr><td class="sum" colspan="3">Higher in, of 10 metrics</td><td class="wo">1</td><td class="wi">7</td><td class="wo">3</td><td class="wi">5</td><td class="wo">1</td><td class="wi">6</td></tr></tfoot></table>
   </div>
-  <p class="note">The harness leads wherever the scene is compared with the photo from its camera: likeness, background, colour, edges. The hand-written scenes hold up better once the camera moves, where the harness's photo-projected ground and waterfall sheets show stretching and cut edges. Hover a metric for how it is measured, a cell for its raw value or its three runs.</p>
+  <p class="note">With the harness the score is higher in 18 of the 30 pairs, lower in 5 and equal in 7. It leads wherever the scene is compared with the photo from its camera: likeness, background, colour, edges. It is weaker once the camera moves (moving-view coherence): photo-projected ground, window views and waterfall sheets show blur, seams and cut edges. An 11th metric, defects when moving, is not shown: the two judges agree on only 17 of its 30 answers. Hover a metric for how it is measured, a cell for its raw value or its three runs.</p>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
@@ -425,15 +451,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <rect x="1690" y="432" width="68" height="12" fill="#a7a7a7" fill-opacity="0.93"/>
 <path d="M1711,432 L1737,432" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="3 2"/>
 <text x="1724" y="458" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#c0392b">sunk ✗</text>
-<path d="M1640,464 L1640,476" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="1512" y="478" width="256" height="50" rx="5" fill="url(#ho)" stroke="#e0782c" stroke-width="1.6"/>
-<text x="1640.0" y="499.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">calibrate.py + accept.py</text>
-<text x="1640.0" y="516.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">colour · shape · edges vs. photo</text>
-<path d="M1640,528 L1640,540" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<image href="assets/pipeline/render.jpg" x="1512" y="542" width="256" height="144" preserveAspectRatio="xMidYMid slice"/>
-<rect x="1512" y="542" width="256" height="144" fill="none" stroke="#c0392b" stroke-width="1.6"/>
-<text x="1640.0" y="704" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">explorable 3D scene (three.js)</text>
-<text x="1640" y="724" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#444">fly from the photo's camera</text>
+<path d="M1640,464 L1640,474" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1512" y="476" width="256" height="68" rx="5" fill="url(#ho)" stroke="#e0782c" stroke-width="1.6"/>
+<text x="1640.0" y="498.0" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">calibrate.py + accept.py</text>
+<text x="1640.0" y="515.0" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">colour · shape · edges vs. photo,</text>
+<text x="1640.0" y="532.0" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">then walked in and turned</text>
+<path d="M1640,544 L1640,554" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<image href="assets/pipeline/render.jpg" x="1512" y="556" width="256" height="134" preserveAspectRatio="xMidYMid slice"/>
+<rect x="1512" y="556" width="256" height="134" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<text x="1640.0" y="708" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">explorable 3D scene (three.js)</text>
+<text x="1640" y="727" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#444">fly from the photo's camera</text>
 <rect x="15" y="762" width="1770" height="162" rx="12" fill="#f5f0fb" stroke="#7b4fb3" stroke-width="1.5" stroke-dasharray="7 5"/>
 <path d="M102,762 L102,466" fill="none" stroke="#7b4fb3" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#ap)"/>
 <path d="M432,762 L432,748" fill="none" stroke="#7b4fb3" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#ap)"/>
