@@ -39,6 +39,12 @@ nav a.l:hover{color:var(--blue)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid #3a3f4b;color:#eef0f4;background:#16181f}
 .btn.p{background:#eef0f4;color:#0b0c10;border-color:#eef0f4}
 .btn:hover{border-color:#9fb8ff}
+.ic{width:18px;height:18px;flex:none}
+.btn .ic.o{width:14px;height:14px;opacity:.6;margin-left:-2px}
+nav a.gh{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line);border-radius:999px}
+nav a.gh:hover{border-color:var(--blue)}nav a.gh .ic{width:16px;height:16px}
+.btns.lt .btn{border-color:var(--line);color:var(--ink);background:var(--card)}.btns.lt .btn:hover{border-color:var(--blue);color:var(--blue)}.btns.lt{margin:20px 0 0}
+footer a{display:inline-flex;align-items:center;gap:7px}footer .ic{width:16px;height:16px}
 .teaser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .teaser figure{margin:0}
 .teaser video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#000}
@@ -66,6 +72,7 @@ table.scores td.metric{text-align:left;font-weight:500;cursor:help}
 table.scores td.layer{font-weight:600;color:var(--muted);line-height:1.25}table.scores td.layer small{font-weight:400}
 table.scores td:not(.layer) small{color:var(--muted);font-size:12px;margin-left:6px}
 table.scores td.by{color:var(--muted);font-size:13.5px}
+table.scores td.wo,table.scores td.wi{white-space:nowrap}
 table.scores td.win{font-weight:650}
 table.scores td.wi.win{background:color-mix(in srgb,var(--blue) 17%,transparent)}
 table.scores td.wo.win{background:color-mix(in srgb,var(--orange) 19%,transparent)}
@@ -129,6 +136,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v4a2 2 0 0 0 2 2H14"/><path d="M11.5 12.5 14 15l-2.5 2.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7M8 11h5"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
 <nav><div class="wrap">
   <a class="brand" href="#top">image<b>23d</b>world</a>
   <a class="l opt" href="#highlights">Highlights</a>
@@ -138,16 +152,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <a class="l opt" href="#pipeline">Pipeline</a>
   <a class="l opt" href="#checks">Checks</a>
   <a class="l opt" href="#start">Quick start</a>
-  <a class="l" href="https://github.com/ForeverTTT/image23dworld">Code</a>
+  <a class="l gh" href="https://github.com/ForeverTTT/image23dworld"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Code</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <h1>One photo in. <i>A world</i> you can fly through.</h1>
   <p class="lead">An agent harness for Claude Code that turns a single photo into a three.js scene, checked against the photo at every step.</p>
   <div class="btns">
-    <a class="btn p" href="https://github.com/ForeverTTT/image23dworld">Code on GitHub</a>
-    <a class="btn" href="#results">Watch the comparison</a>
-    <a class="btn" href="#method">How it works</a>
+    <a class="btn p" href="https://github.com/ForeverTTT/image23dworld"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Code on GitHub<svg class="ic o" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <a class="btn" href="#results"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Watch the comparison</a>
+    <a class="btn" href="#method"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg>How it works</a>
   </div>
   <div class="teaser">
     <figure><video src="assets/indoor-b.mp4" poster="assets/posters/indoor-b.jpg" muted loop playsinline autoplay preload="auto"></video><figcaption>Living room</figcaption></figure>
@@ -206,7 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band" id="scores"><div class="wrap">
   <p class="kick">Evaluation</p>
   <h2>Scored on 10 metrics</h2>
-  <p class="intro">Each metric scores 0–10, and there is no total. In every pair the higher score is marked: blue where the harness is higher, orange where the hand-written scene is, plain where the two are equal. Measured rows compare the photo with the scene seen from the photo's camera. GPT-5.5 rows answer fixed yes/no questions (median of 3 runs). Both versions are judged on the same route: the photo's camera, then forward by the same share of each scene's depth and the same turn. Objects under 0.2% of the picture are left out of "objects present" and "contacts". The small grey number is a second judge, Claude Opus 5.5, answering the same questions without knowing which version it sees; it agrees with GPT-5.5 on 528 of 604 answers (87%) and is not counted.</p>
+  <p class="intro">0–10 per metric, no total. Both versions are judged on the same route. Grey: a blind second judge (Claude Opus 5.5), not counted.</p>
   <div class="legend"><span><i style="background:color-mix(in srgb,var(--blue) 45%,transparent)"></i>with the harness higher</span><span><i style="background:color-mix(in srgb,var(--orange) 50%,transparent)"></i>without it higher</span><span style="color:var(--orange)">without = hand-written three.js</span><span style="color:var(--blue)">with = image23dworld</span></div>
   <div class="scorewrap">
 <table class="scores">
@@ -223,7 +237,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <tr><td class="metric" title="F-score of Canny edges (photo vs scene, 3 px tolerance) around each object, area-weighted">Edge detail</td><td class="by">measured</td><td class="wo lose" title="raw 0.379">7.7</td><td class="wi win" title="raw 0.509">9.0</td><td class="wo lose" title="raw 0.191">4.9</td><td class="wi win" title="raw 0.312">7.1</td><td class="wo lose" title="raw 0.389">7.5</td><td class="wi win" title="raw 0.501">8.9</td></tr>
 </tbody><tfoot><tr><td class="sum" colspan="3">Higher in, of 10 metrics</td><td class="wo">1</td><td class="wi">7</td><td class="wo">3</td><td class="wi">5</td><td class="wo">1</td><td class="wi">6</td></tr></tfoot></table>
   </div>
-  <p class="note">With the harness the score is higher in 18 of the 30 pairs, lower in 5 and equal in 7. It leads wherever the scene is compared with the photo from its camera: likeness, background, colour, edges. It is weaker once the camera moves (moving-view coherence): photo-projected ground, window views and waterfall sheets show blur, seams and cut edges. An 11th metric, defects when moving, is not shown: the two judges agree on only 17 of its 30 answers. Hover a metric for how it is measured, a cell for its raw value or its three runs.</p>
+  <p class="note">Harness higher in 18 of 30 pairs, lower in 5. It wins from the photo's camera and is weaker once the camera moves. Hover a cell for details.</p>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
@@ -503,7 +517,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="1030" y="854" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">stop</text>
 <path d="M1102,818 L1112,828 L1102,838 L1092,828 z" fill="#fff" stroke="#7b4fb3" stroke-width="2"/>
 <text x="1102" y="854" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">decision</text>
-<text x="924" y="890" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">isel3-b: 122 tool calls · 134 model calls · 809 gate checks · 35 stops · 61 decisions</text>
+<text x="924" y="890" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">isel3-b: 122 tool calls · 92 model calls · 895 gate checks · 35 stops · 61 decisions</text>
 <path d="M1160,776 L1160,910" stroke="#c9b6e4" stroke-width="1.2" stroke-dasharray="4 4"/>
 <text x="1178" y="790" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#1d1d1f">each gate check: value vs. limit</text>
 <rect x="1494" y="780" width="11" height="11" fill="#d9483b"/>
@@ -610,11 +624,12 @@ claude plugin install img23dscene@img23dscene --config workspace_dir=img23dscene
 /img23dscene:setup
 /img23dscene:run img23dscene/input/my-scene/photo.jpg my-scene mock
 /img23dscene:view my-scene</div>
+  <div class="btns lt"><a class="btn" href="https://github.com/ForeverTTT/image23dworld#quick-start"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Full guide in the README<svg class="ic o" aria-hidden="true"><use href="#i-out"/></svg></a><a class="btn" href="https://github.com/ForeverTTT/image23dworld"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Source on GitHub<svg class="ic o" aria-hidden="true"><use href="#i-out"/></svg></a></div>
 </div></section>
 
 <footer><div class="wrap">
-  <span>image23dworld · Claude Code plugin <code>img23dscene</code> 0.2.71 · three.js</span>
-  <span><a href="https://github.com/ForeverTTT/image23dworld">github.com/ForeverTTT/image23dworld</a></span>
+  <span>image23dworld · Claude Code plugin <code>img23dscene</code> 0.2.72 · three.js</span>
+  <span><a href="https://github.com/ForeverTTT/image23dworld"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>github.com/ForeverTTT/image23dworld</a></span>
 </div></footer>
 
 <script>
