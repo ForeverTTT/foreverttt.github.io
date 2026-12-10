@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>image23dworld</title>
-<meta name="claude:search" content="Academic project page for image23dworld, an agent harness that turns one photo into an explorable three.js 3D scene. Visitors compare the original photo with videos of a scene written without the harness and one built with it, then see a pipeline figure and its intermediate products. Light research-paper style with a dark hero and looping videos.">
+<title>WorldHarness</title>
+<meta name="claude:search" content="Academic project page for WorldHarness (LLM + harness = a world model), which reconstructs a whole scene from a single image into an explorable three.js 3D scene. Visitors compare the original photo with videos of a scene written without the harness and one built with it, then see a pipeline figure and its intermediate products. Light research-paper style with a dark hero and looping videos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,6 +35,7 @@ nav a.l:hover{color:var(--blue)}
 .hero h1{font:400 clamp(44px,7.4vw,92px)/1.0 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 22px;max-width:19ch;text-wrap:balance}
 .hero h1 i{color:#9fb8ff}
 .hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#c3c8d3;max-width:62ch;margin:0 0 26px}
+.hero p.lead b{color:#fff;font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(30px,4vw,48px)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid #3a3f4b;color:#eef0f4;background:#16181f}
 .btn.p{background:#eef0f4;color:#0b0c10;border-color:#eef0f4}
@@ -144,7 +145,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 </svg>
 <nav><div class="wrap">
-  <a class="brand" href="#top">image<b>23d</b>world</a>
+  <a class="brand" href="#top">World<b>Harness</b></a>
   <a class="l opt" href="#highlights">Highlights</a>
   <a class="l" href="#results">Results</a>
   <a class="l" href="#scores">Scores</a>
@@ -156,8 +157,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <h1>One photo in. <i>A world</i> you can fly through.</h1>
-  <p class="lead">An agent harness that turns a single photo into a three.js scene, checked against the photo at every step. It runs in Claude Code.</p>
+  <h1>From an LLM harness to <i>an explorable 3D world</i>.</h1>
+  <p class="lead"><b>LLM + harness = a world model.</b> From a <b>single image</b>, WorldHarness reconstructs the whole scene as a 3D world you can fly through, in the photo's own style.</p>
   <div class="btns">
     <a class="btn p" href="https://github.com/ForeverTTT/image23dworld"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>Code on GitHub<svg class="ic o" aria-hidden="true"><use href="#i-out"/></svg></a>
     <a class="btn" href="#results"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Watch the comparison</a>
@@ -185,8 +186,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band alt" id="results"><div class="wrap">
   <p class="kick">Results</p>
   <h2>Same photo, with and without the harness</h2>
-  <p class="intro">Without harness: the agent writes three.js code straight from the photo. With harness: the same photo through image23dworld.</p>
-  <div class="legend"><span><i style="background:var(--muted)"></i>Original photo</span><span><i style="background:var(--orange)"></i>Without harness</span><span><i style="background:var(--blue)"></i>With harness (image23dworld)</span></div>
+  <p class="intro">Without harness: the agent writes three.js code straight from the photo. With harness: the same photo through WorldHarness.</p>
+  <div class="legend"><span><i style="background:var(--muted)"></i>Original photo</span><span><i style="background:var(--orange)"></i>Without harness</span><span><i style="background:var(--blue)"></i>With harness (WorldHarness)</span></div>
 
   <article class="scene">
     <header><h3>Living room</h3><span class="facts">6 objects · 5 Tripo models</span><button class="replay" type="button">Replay both</button></header>
@@ -628,7 +629,7 @@ claude plugin install img23dscene@img23dscene --config workspace_dir=img23dscene
 </div></section>
 
 <footer><div class="wrap">
-  <span>image23dworld · agent harness <code>img23dscene</code> 0.2.72 · three.js</span>
+  <span>WorldHarness · agent harness <code>img23dscene</code> 0.2.72 · three.js</span>
   <span><a href="https://github.com/ForeverTTT/image23dworld"><svg class="ic" aria-hidden="true"><use href="#i-gh"/></svg>github.com/ForeverTTT/image23dworld</a></span>
 </div></footer>
 
