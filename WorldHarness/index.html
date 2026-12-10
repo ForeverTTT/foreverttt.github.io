@@ -43,7 +43,16 @@ nav a.l:hover{color:var(--blue)}
 .ic{width:18px;height:18px;flex:none}
 .btn .ic.o{width:14px;height:14px;opacity:.6;margin-left:-2px}
 nav a.gh{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line);border-radius:999px}
-nav a.gh:hover{border-color:var(--blue)}nav a.gh .ic{width:16px;height:16px}
+nav a.gh:hover{border-color:var(--blue)}
+nav a.live{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--blue);color:#fff}nav a.live:hover{color:#fff;filter:brightness(1.1)}nav a.live .ic{width:16px;height:16px}
+.worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.world{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.world:hover{border-color:var(--blue);transform:translateY(-2px)}
+.world img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.world div{padding:14px 16px 16px;display:flex;align-items:center;gap:10px}
+.world b{font-weight:600;font-size:17px}.world small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.world span.go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500;font-size:14px;white-space:nowrap}.world span.go .ic{width:16px;height:16px}
+@media(max-width:900px){.worlds{grid-template-columns:minmax(0,1fr)}}nav a.gh .ic{width:16px;height:16px}
 .btns.lt .btn{border-color:var(--line);color:var(--ink);background:var(--card)}.btns.lt .btn:hover{border-color:var(--blue);color:var(--blue)}.btns.lt{margin:20px 0 0}
 footer a{display:inline-flex;align-items:center;gap:7px}footer .ic{width:16px;height:16px}
 .teaser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -151,6 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </svg>
 <nav><div class="wrap">
   <a class="brand" href="#top">World<b>Harness</b></a>
+  <a class="l live" href="#play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a>
   <a class="l opt" href="#highlights">Highlights</a>
   <a class="l" href="#results">Results</a>
   <a class="l" href="#scores">Scores</a>
@@ -171,12 +181,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <a class="btn" href="#method"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg>How it works</a>
   </div>
   <div class="teaser">
-    <figure><a class="shot" href="play/living-room/" aria-label="Play Living room in your browser"><video src="assets/indoor-b.mp4" poster="assets/posters/indoor-b.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Living room<a href="play/living-room/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
+    <figure><a class="shot" href="play/living-room/" aria-label="Play Living room in your browser"><video src="assets/indoor-c.mp4" poster="assets/posters/indoor-c.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Living room<a href="play/living-room/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
     <figure><a class="shot" href="play/isel/" aria-label="Play Floating isles in your browser"><video src="assets/isel3-b.mp4" poster="assets/posters/isel3-b.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Floating isles<a href="play/isel/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
     <figure><a class="shot" href="play/sunset/" aria-label="Play Sunset lake in your browser"><video src="assets/sunset.mp4" poster="assets/posters/sunset.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Sunset lake<a href="play/sunset/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
   </div>
   <p class="playnote">Each world opens in the viewer at the photo's camera: right-drag to look, W A S D to fly, the wheel moves forward. It loads 60 to 160 MB; a desktop browser with a graphics card works best.</p>
 </div></header>
+
+<section class="band" id="play"><div class="wrap">
+  <p class="kick">Play live</p>
+  <h2>Fly through the three worlds in your browser</h2>
+  <p class="intro">The worlds the harness built, as they are: each opens at the photo's camera. Right-drag to look, W A S D to fly, the wheel moves forward; the small picture in the corner is the original photo.</p>
+  <div class="worlds">
+    <a class="world" href="play/living-room/"><img src="assets/posters/indoor-c.jpg" alt="Living room, rendered from the photo's camera" loading="lazy"><div><span><b>Living room</b><small>about 60 MB to load</small></span><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</span></div></a>
+    <a class="world" href="play/isel/"><img src="assets/posters/isel3-b.jpg" alt="Floating isles, rendered from the photo's camera" loading="lazy"><div><span><b>Floating isles</b><small>about 90 MB to load</small></span><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</span></div></a>
+    <a class="world" href="play/sunset/"><img src="assets/posters/sunset.jpg" alt="Sunset lake, rendered from the photo's camera" loading="lazy"><div><span><b>Sunset lake</b><small>about 160 MB to load</small></span><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</span></div></a>
+  </div>
+</div></section>
 
 <section class="band" id="highlights"><div class="wrap">
   <p class="kick">Highlights</p>
@@ -202,7 +223,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="trio">
       <figure><img src="assets/photos/indoor.jpg" alt="Original photo of a living room at golden hour" loading="lazy"><span class="tag t0">Photo</span></figure>
       <figure><video src="assets/image23d-indoor.mp4" poster="assets/posters/image23d-indoor.jpg" muted loop playsinline preload="none"></video><span class="tag t1">Without harness</span></figure>
-      <figure><video src="assets/indoor-b.mp4" poster="assets/posters/indoor-b.jpg" muted loop playsinline preload="none"></video><span class="tag t2">With harness</span></figure>
+      <figure><video src="assets/indoor-c.mp4" poster="assets/posters/indoor-c.jpg" muted loop playsinline preload="none"></video><span class="tag t2">With harness</span></figure>
     </div>
   </article>
 
