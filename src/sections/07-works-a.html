@@ -30,13 +30,16 @@
 <p style="[[slo]]">From an LLM harness to an explorable 3D world.</p>
 <div style="[[tags]]"><span style="[[tag]]">Agent / LLM</span><span style="[[tag]]">3D</span></div>
 <p style="[[sec]]">项目介绍</p>
-<p style="[[p]];font-size:15.5px">只要一张图片，WorldHarness 就能把整个场景重建成一个可以飞进去探索的 3D 世界，风格与原图一致，一打开就站在拍照的位置。它自己不训练、不微调任何模型——是一套运行在 Claude Code 里的智能体 harness：LLM 智能体负责看图和做判断，gpt-image-2 补背景、画物体，Tripo 把物体建成带贴图的 3D 模型，测量、摆放和验收全部交给不调用模型的确定性工具。</p>
+<p style="[[p]];font-size:15.5px">从 LLM 到 3D 世界模型。输入一张照片，输出一个可以自由漫游的 3D 场景，风格与原图一致，初始相机就在拍摄位置。系统不训练、不微调任何模型：它是一套运行在 Claude Code 里的智能体 harness，LLM 智能体负责感知与决策，gpt-image-2 负责背景与物体正面图，Tripo 负责带贴图的 3D 建模，测量、求解、摆放与验收全部由不调用模型的确定性工具完成。</p>
 <p style="[[sec]]">项目要点</p>
 <div style="[[ul]]">
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">物体图谱</span>：智能体给出每个物体的远近与关系，再用最小二乘法解出 3D 布局，照片里挨着的物体在 3D 里也挨着。</p>
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">背景只画不建模</span>：把物体占的位置补成背景，外扩成 360° 全景，再按远近切成几层。</p>
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">自己检查、自己纠正</span>：检查没通过流程就停下，智能体看对照图、改一个文件、再继续；每个测量值、阈值和决定都记进 trace 日志。</p>
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">花钱有闸门</span>：每个物体只建模一次，建模前先给出计划，确认后才花钱。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Object 图谱</span>：以物体为节点，以「支撑、跨越、附着、遮挡」为边；LLM 给出每个物体的远近与关系，工具测出 2D 接触点和地面射线深度，再用最小二乘求解全局 3D 布局。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">位姿估计</span>：逐个物体把模型对齐到照片中的轮廓，并保证图谱里相连的物体在 3D 中真正接触。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">点云验收</span>：把每对接触物体采样成点云，由 LLM 判定「贴合、悬空、穿插」，再对比原视角渲染图。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">分层背景</span>：背景只生成、不建模。补全物体遮挡的区域，外扩成 360° 全景球，再按深度切成多层。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">自反馈闭环</span>：任何一项检查未通过，流程就停下；智能体对照原图读评审图，只改一个 JSON 文件，然后继续，直到全部通过。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Trace 轨迹记录</span>：每次工具调用、模型调用、闸门检查（测量值与阈值）、停止和决策都写成一行 trace 日志，可回放，也可对比两次运行。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">成本闸门</span>：每个物体只建模一次，建模前先给出计划，确认后才产生费用。</p>
 <p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：三个场景的原视角整图相似分 <span style="[[g]]">8.2 / 6.0 / 8.8</span>，直接手写 three.js 的对照组是 3.4 / 5.3 / 4.1；30 对分数里 <span style="[[g]]">18</span> 对更高、5 对更低、7 对相同。</p>
 </div>
 <p style="[[stack]]">Claude Code 插件 · Python · three.js · TypeScript · gpt-image-2 · Tripo v3.1 · Real-ESRGAN</p>
@@ -63,18 +66,19 @@
 <p style="[[slo]];font-style:normal;[[song]];font-size:21px">每一幕，都由你决定</p>
 <div style="[[tags]]"><span style="[[tag]]">Agent / LLM</span><span style="[[tag]]">全栈产品</span></div>
 <p style="[[sec]]">项目介绍</p>
-<p style="[[p]];font-size:15.5px">写下一句开场，AI 整理角色、搭出分支剧情、画出每一幕，几分钟变成一部可以玩的互动影像；发布之后，每位玩家的选择都会实时回到作者的故事地图上。企业培训还可以挂上自己的制度文档，让对错带出处。港中大（深圳）IBA6316 / MDS5370 课程项目。</p>
+<p style="[[p]];font-size:15.5px">全栈 AI 互动内容产品：前端 Next.js 14 / React 18 / TypeScript，后端 FastAPI + Redis 任务队列 + Postgres，生成部分是基于 LangGraph 的 Multi-Agent 流水线。写下一句开场，系统生成角色、分支剧情和每一幕画面，几分钟得到一部可以玩的互动影像；发布之后，每位玩家的选择都会实时回到作者的故事地图上。企业培训可以挂上私有化知识库，让每个对错都带出处。港中大（深圳）IBA6316 / MDS5370 课程项目。</p>
 <p style="[[sec]]">项目要点</p>
 <div style="[[ul]]">
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">四个 Agent 子系统</span>：意图 → 角色 → 故事 → 画面，分成三个后台任务运行；子系统之间传递经 Pydantic 校验的带类型产物，格式不对就直接报错。</p>
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">两道人工确认</span>：流水线在角色生成后、故事地图生成后各停一次。AI 起草，作者批准或修改。</p>
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">小修改不重跑</span>：补全一个角色、重画一张头像、补写一个节点、重绘一个场景，都走独立的 fast 队列。</p>
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">先用代码修，再让模型修</span>：故事图由确定性校验器检查（无环、可达、每幕 2–4 个选项、至少两个结局）；修复有轮数上限。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">LangGraph Multi-Agent 流水线</span>：意图 → 角色 → 故事 → 画面四个子系统，分三个后台任务运行；子系统内各 Agent 共享有类型的图状态，角色与场景并行生成，「写 → 审 → 改」是带轮数上限的条件边。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">类型化产物衔接</span>：子系统之间只传带版本、经 Pydantic 校验的产物，存入 Postgres，下游只读；同一套契约导出为 TypeScript 类型供前端使用。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Human-in-the-loop</span>：流水线在角色生成后、故事地图生成后各停一次，由作者批准或修改；状态全部落库，隔几天回来也能继续。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">私有化知识库（RAG）</span>：制度文档按章节切块，用 text-embedding-3-small 向量化后存入 pgvector；生成每一幕时只在作者选中的知识点范围内做 embedding 召回；写进场景的制度原话必须能在原文对上，对不上就删掉重写。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">确定性校验 + 有限修复</span>：故事图由代码校验（无环、可达、每幕 2–4 个选项、至少两个结局）；先让模型打最小补丁，仍不通过再用机械修复兜底。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">增量任务与实时进度</span>：补一个角色、重画一张头像、重绘一个场景走独立的 fast 队列；生成进度通过 SSE 实时推到 React 前端的故事地图。</p>
 <p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">模型分档路由</span>：情节架构用强模型，润色用轻模型；生成一个故事约 <span style="[[g]]">4–5 元</span>，游玩时<span style="[[g]]">不调用任何模型</span>。</p>
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">私有知识库</span>：基于 pgvector，每一幕只在选中的知识点内检索；写进场景的制度原话必须能在原文对上。</p>
 <p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：每个故事约 <span style="[[g]]">16</span> 个场景、<span style="[[g]]">4–5</span> 个结局；15 个测试想法 <span style="[[g]]">15 / 15</span> 生成成功且结构正确；人工评分 <span style="[[g]]">4.18 / 5</span>。</p>
 </div>
-<p style="[[stack]]">Next.js 14 · FastAPI · LangGraph · Postgres 17 + pgvector · Redis / arq · OpenAI / OpenRouter</p>
+<p style="[[stack]]">Next.js 14 · React 18 · TypeScript · FastAPI · LangGraph · Postgres 17 + pgvector · Redis / arq · OpenAI / OpenRouter</p>
 <div style="[[links]]">
 <a href="https://github.com/ForeverTTT/InPlay_Commercial_AI_Interactive_Content_Creation_and_Operation_Engine" style="[[wl]]">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
 <a href="#lightbox" style="[[wl]]">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>

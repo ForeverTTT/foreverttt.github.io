@@ -48,7 +48,7 @@
 <p style="[[sec]]">项目要点</p>
 <div style="[[ul]]">
 <p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Agent 架构</span>：用户问题带着人设进入 IntentParser + Orchestrator，被并行分发给 ForecastAgent、ContextAgent、SearchAgent；最后由 GenerationAgent 汇总成一条可解释的出行建议。</p>
-<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">预测模型</span>：读取 <span style="[[g]]">60+</span> 特征（历史、日历、节假日、天气、站点），输出带 P10–P90 区间的流量预测。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">预测模型</span>：CatBoost 梯度提升树（Gradient Boosting）。读取 <span style="[[g]]">60+</span> 特征（历史、日历、节假日、天气、站点），输出 P50 预测值和 P10–P90 区间；特征重要性里历史规律占 63%、日历 18%、节假日 8%、天气 5%；在 12 个站点 2023–2025 年的数据上验证。</p>
 <p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">三个界面</span>：拥堵日历、实时走廊地图、出行计划（所选时段对比全天，早走能省几分钟）。</p>
 </div>
 <p style="[[stack]]">团队：Hanyan Chen · Kerui Ren · Linhan Li · Xiansheng Huang · Yiru Li</p>
