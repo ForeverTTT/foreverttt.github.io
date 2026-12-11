@@ -1,0 +1,162 @@
+<div style="[[root]];padding:120px 0 0">
+<div style="[[c]]">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="[[mono]]">06 / Works</span>
+<span style="[[mono]]">8 Selected · 3 Research</span>
+</div>
+<h1 style="[[h2]]">作品集</h1>
+<p style="[[sub]]">Things that shipped.</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:56px">
+<button type="button" style="[[tag]];min-height:44px;padding:0 18px;background:#D9B77E;color:#05070D;border-color:#D9B77E;font-weight:500;cursor:pointer">全部 · 11</button>
+<button type="button" style="[[tag]];min-height:44px;padding:0 18px;background:transparent;cursor:pointer">Agent / LLM</button>
+<button type="button" style="[[tag]];min-height:44px;padding:0 18px;background:transparent;cursor:pointer">全栈产品</button>
+<button type="button" style="[[tag]];min-height:44px;padding:0 18px;background:transparent;cursor:pointer">机器学习</button>
+<button type="button" style="[[tag]];min-height:44px;padding:0 18px;background:transparent;cursor:pointer">3D</button>
+<button type="button" style="[[tag]];min-height:44px;padding:0 18px;background:transparent;cursor:pointer">研究</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:170px;margin-top:110px">
+
+<article id="work-01" data-cat="3d agent" style="[[proj]]">
+<div style="[[media]]">
+<a href="#lightbox" style="[[shot]]"><img src="[[img:wh_cmp]]" alt="WorldHarness 对比图：原图、不用 harness、用 harness 三列" style="display:block;width:100%;height:auto"></a>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:wh_arch]]" alt="WorldHarness 的 Agent 架构图：物体图谱、背景、物体、组装与验收四大块" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. 01-A — Agent Architecture · 点击放大</figcaption></figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">01</p>
+<h2 style="[[pt]]">WorldHarness</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">从一张照片到可以飞进去的 3D 世界</p>
+<p style="[[slo]]">From an LLM harness to an explorable 3D world.</p>
+<div style="[[tags]]"><span style="[[tag]]">Agent / LLM</span><span style="[[tag]]">3D</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">只要一张图片，WorldHarness 就能把整个场景重建成一个可以飞进去探索的 3D 世界，风格与原图一致，一打开就站在拍照的位置。它自己不训练、不微调任何模型——是一套运行在 Claude Code 里的智能体 harness：LLM 智能体负责看图和做判断，gpt-image-2 补背景、画物体，Tripo 把物体建成带贴图的 3D 模型，测量、摆放和验收全部交给不调用模型的确定性工具。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">物体图谱</span>：智能体给出每个物体的远近与关系，再用最小二乘法解出 3D 布局，照片里挨着的物体在 3D 里也挨着。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">背景只画不建模</span>：把物体占的位置补成背景，外扩成 360° 全景，再按远近切成几层。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">自己检查、自己纠正</span>：检查没通过流程就停下，智能体看对照图、改一个文件、再继续；每个测量值、阈值和决定都记进 trace 日志。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">花钱有闸门</span>：每个物体只建模一次，建模前先给出计划，确认后才花钱。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：三个场景的原视角整图相似分 <span style="[[g]]">8.2 / 6.0 / 8.8</span>，直接手写 three.js 的对照组是 3.4 / 5.3 / 4.1；30 对分数里 <span style="[[g]]">18</span> 对更高、5 对更低、7 对相同。</p>
+</div>
+<p style="[[stack]]">Claude Code 插件 · Python · three.js · TypeScript · gpt-image-2 · Tripo v3.1 · Real-ESRGAN</p>
+<div style="[[links]]">
+<a href="https://foreverttt.github.io/WorldHarness/" style="[[btn]]">进入场景 <span aria-hidden="true">→</span></a>
+<a href="https://foreverttt.github.io/WorldHarness/" style="[[wl]]">项目主页 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#lightbox" style="[[wl]]">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-02" data-cat="agent fullstack" style="[[proj]];flex-direction:row-reverse">
+<div style="[[media]]">
+<a href="#lightbox" style="[[shot]]"><img src="[[img:ip_main]]" alt="InPlay 首页" style="display:block;width:100%;height:auto"></a>
+<div style="display:flex;flex-direction:column;gap:22px">
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:ip_sys]]" alt="InPlay 系统架构图：用户、Next.js 前端、FastAPI 后端、LangGraph Agent 引擎、模型 API 与 Postgres + pgvector" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. 02-A — System Architecture</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:ip_agent]]" alt="InPlay Agent 架构图：意图、角色、故事、画面四个 LangGraph 子系统，两道作者确认，知识库 RAG 接入规划与写作" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. 02-B — Agent Architecture</figcaption></figure>
+</div>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">02</p>
+<h2 style="[[pt]]">InPlay</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">商业化 AI 互动内容创作与运营引擎</p>
+<p style="[[slo]];font-style:normal;[[song]];font-size:21px">每一幕，都由你决定</p>
+<div style="[[tags]]"><span style="[[tag]]">Agent / LLM</span><span style="[[tag]]">全栈产品</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">写下一句开场，AI 整理角色、搭出分支剧情、画出每一幕，几分钟变成一部可以玩的互动影像；发布之后，每位玩家的选择都会实时回到作者的故事地图上。企业培训还可以挂上自己的制度文档，让对错带出处。港中大（深圳）IBA6316 / MDS5370 课程项目。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">四个 Agent 子系统</span>：意图 → 角色 → 故事 → 画面，分成三个后台任务运行；子系统之间传递经 Pydantic 校验的带类型产物，格式不对就直接报错。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">两道人工确认</span>：流水线在角色生成后、故事地图生成后各停一次。AI 起草，作者批准或修改。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">小修改不重跑</span>：补全一个角色、重画一张头像、补写一个节点、重绘一个场景，都走独立的 fast 队列。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">先用代码修，再让模型修</span>：故事图由确定性校验器检查（无环、可达、每幕 2–4 个选项、至少两个结局）；修复有轮数上限。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">模型分档路由</span>：情节架构用强模型，润色用轻模型；生成一个故事约 <span style="[[g]]">4–5 元</span>，游玩时<span style="[[g]]">不调用任何模型</span>。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">私有知识库</span>：基于 pgvector，每一幕只在选中的知识点内检索；写进场景的制度原话必须能在原文对上。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：每个故事约 <span style="[[g]]">16</span> 个场景、<span style="[[g]]">4–5</span> 个结局；15 个测试想法 <span style="[[g]]">15 / 15</span> 生成成功且结构正确；人工评分 <span style="[[g]]">4.18 / 5</span>。</p>
+</div>
+<p style="[[stack]]">Next.js 14 · FastAPI · LangGraph · Postgres 17 + pgvector · Redis / arq · OpenAI / OpenRouter</p>
+<div style="[[links]]">
+<a href="https://github.com/ForeverTTT/InPlay_Commercial_AI_Interactive_Content_Creation_and_Operation_Engine" style="[[wl]]">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#lightbox" style="[[wl]]">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-03" data-cat="agent fullstack" style="[[proj]]">
+<div style="[[media]]">
+<a href="#lightbox" style="[[shot]]"><img src="[[img:cm_home]]" alt="CUHKSZ-Mate 首页：蓝天下的教学楼与标语" style="display:block;width:100%;height:auto"></a>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:cm_a2a]]" alt="两位用户各自的 Dialogue Agent 通过 A2A 协议对话" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. 03-A — Agent-to-Agent Dialogue</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:cm_arch]]" alt="CUHKSZ-Mate 的 Agent 架构图：问卷、Persona、Dialogue、Score、契合度图与最大权匹配" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. 03-B — Agent Architecture</figcaption></figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">03</p>
+<h2 style="[[pt]]">CUHKSZ-Mate</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">校园交友匹配平台</p>
+<p style="[[slo]];font-style:normal;[[song]];font-size:21px">从同一座校园，走向一次真实相遇</p>
+<div style="[[tags]]"><span style="[[tag]]">Agent / LLM</span><span style="[[tag]]">全栈产品</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">港中大（深圳）交换期间的作品。AI 驱动的校园交友与兴趣匹配平台：不是拿问卷直接算相似度，而是让代表两位用户的智能体先替主人聊一轮，再根据这段对话判断合不合适。覆盖注册、个人资料、个性化匹配、社交互动与活动组织的完整功能，已正式上线。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Persona Agent</span>：把每位用户的问卷整理成结构化人设。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Dialogue Agent + A2A 协议</span>：两位用户各自的 Dialogue Agent 带着人设记忆和对话工具，通过 Agent-to-Agent 协议直接对话。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Score Agent</span>：按评分细则对这段对话打出结构化的契合度分。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">全局最优配对</span>：所有两两分数构成契合度图，用最大权匹配算法求出整体最优的配对，而不是各自贪心挑最高分。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">端到端交付</span>：负责前后端开发、匹配算法、数据库设计、CI/CD、云端部署与线上运维；累计用户 <span style="[[g]]">1,000+</span> 并持续增长。</p>
+</div>
+<p style="[[stack]]">React · TypeScript · Node.js · A2A 协议 · 图匹配算法</p>
+<div style="[[links]]">
+<a href="https://cuhkmate.cn/home" style="[[btn]]">在线访问 <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/ScarletDream/CampusMesh" style="[[wl]]">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-04" data-cat="agent fullstack" style="[[proj]];flex-direction:row-reverse">
+<div style="[[media]]">
+<a href="#lightbox" style="[[shot]]"><img src="[[img:fl_hero]]" alt="FlowLab 首页：AI 沉浸式面试，练到开口不卡壳" style="display:block;width:100%;height:auto"></a>
+<figure style="margin:0">
+<div style="[[plate]];padding:20px;[[sans]]">
+<div style="[[frow]]"><p style="[[fttl]]">① 前端 · 面试房间</p><div style="display:flex;gap:8px"><div style="[[fbox]];background:#F1F0EA;border-color:#2A2A28">语音面试</div><div style="[[fbox]];background:#F1F0EA;border-color:#2A2A28">练习面板</div><div style="[[fbox]];background:#F1F0EA;border-color:#2A2A28">结束面试 / 报告页</div></div></div>
+<p aria-hidden="true" style="[[farr]]">↓</p>
+<div style="[[frow]]"><p style="[[fttl]]">② 接入层 · Harness：鉴权 · 业务规则 · 输出闸门 · 幂等认领</p><div style="display:flex;gap:8px"><div style="[[fbox]]">WebSocket</div><div style="[[fbox]]">REST</div><div style="[[fbox]]">SSE</div><div style="[[fbox]]">Finalize</div></div></div>
+<p aria-hidden="true" style="[[farr]]">↓</p>
+<div style="[[frow]]"><p style="[[fttl]]">③ Agent</p><div style="display:flex;flex-wrap:wrap;gap:8px"><div style="[[fbox]];flex-basis:26%;font-weight:600">面试官 Agent<br><span style="font-weight:400;font-size:11px;color:#5B564A">Gemini Live 实时语音</span></div><div style="[[fbox]];flex-basis:26%;font-weight:600">出题 Agent</div><div style="[[fbox]];flex-basis:26%;font-weight:600">教练 Agent</div><div style="[[fbox]];flex-basis:26%;font-weight:600">提示 Agent</div><div style="[[fbox]];flex-basis:26%;font-weight:600">LangGraph 面试图</div><div style="[[fbox]];flex-basis:26%;font-weight:600">报告 Agent</div></div></div>
+<p aria-hidden="true" style="[[farr]]">↓</p>
+<div style="[[frow]]"><p style="[[fttl]]">④ 模型调用</p><div style="display:flex;gap:8px"><div style="[[fbox]];background:#EAF1E4;border-color:#5E8C4A">Gemini Live API</div><div style="[[fbox]];background:#EAF1E4;border-color:#5E8C4A">invokeGemini · 超时 · 配额降级</div><div style="[[fbox]];background:#EAF1E4;border-color:#5E8C4A">LangChain LLM</div></div></div>
+<p aria-hidden="true" style="[[farr]]">↓</p>
+<div style="[[frow]]"><p style="[[fttl]]">⑤ 会话存储层</p><div style="display:flex;gap:8px"><div style="[[fbox]]">幂等认领</div><div style="[[fbox]]">乐观锁 + 单事务提交</div><div style="[[fbox]]">报告生成锁</div></div></div>
+<p aria-hidden="true" style="[[farr]]">↓</p>
+<div style="[[fbox]];background:#E6F1F2;border-color:#3F7F86;padding:10px">⑥ Supabase PostgreSQL</div>
+</div>
+<figcaption style="[[cap]]">Fig. 04-A — Agent Architecture</figcaption>
+</figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">04</p>
+<h2 style="[[pt]]">FlowLab 不卡壳实验室</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">AI 全真模拟面试官</p>
+<p style="[[slo]];font-style:normal;[[song]];font-size:21px">AI 沉浸式面试，练到开口不卡壳</p>
+<div style="[[tags]]"><span style="[[tag]]">Agent / LLM</span><span style="[[tag]]">全栈产品</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">面向赴德实习、Werkstudent、校招与升学面试的 AI 求职陪练。贴上目标岗位 JD 和简历，用中文、英语或德语与 AI 面试官语音对练，它会顺着你的回答继续追问；练完逐题复盘，答不好的题收藏成闪卡。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">多 Agent 分工</span>：面试官 Agent（实时语音，自主提问与追问）、出题 Agent、教练 Agent（打分、给证据和改进点）、提示 Agent（逐级发放）、报告 Agent（五维评分与逐题复盘）。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">LangGraph 面试图</span>：分析器、开场、经历深挖、技术、行为、反馈六个角色节点，按面试计划动态路由下一个提问类型。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Harness 约束模型</span>：模型只负责「想」，什么能被用户看到、什么能写进数据库，由包在外面的接入层决定。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">可恢复、不重复扣费</span>：每轮从数据库读出状态 → 调用模型 → 校验输出 → 在一个事务里写回，配合幂等认领与乐观锁，断线刷新都能接着来。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">简历 × JD 双向理解</span>：题目、追问和评分都基于候选人的经历和目标岗位生成。</p>
+</div>
+<p style="[[stack]]">LangGraph · RAG · Gemini Live · React 18 + Vite · Node.js 22 + Express · Supabase · Firebase Hosting · Google Cloud Run</p>
+<div style="[[links]]">
+<a href="https://global.flowlab-career.com" style="[[btn]]">在线体验 <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/ForeverTTT/ai_interviewer_frontend" style="[[wl]]">GitHub 前端 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://github.com/ForeverTTT/ai_interviewer_backend" style="[[wl]]">GitHub 后端 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</div>

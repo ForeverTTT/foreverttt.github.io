@@ -1,26 +1,1037 @@
----
-layout: default
-title : Homepage
-navbar_title: Home
----
-{% include widgets/profile_card.html %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李林翰 Linhan Li — 构建会协作、会自我修正的智能体系统</title>
+<meta name="description" content="李林翰（Linhan Li），慕尼黑工业大学「机器人、认知与智能」硕士在读。做多智能体系统、Graph RAG 与面向软件工程的 AI。">
+<meta name="theme-color" content="#05070D">
+<meta property="og:title" content="李林翰 Linhan Li">
+<meta property="og:description" content="构建会协作、会自我修正的智能体系统。Multi-Agent Systems · Graph RAG · AI for Software Engineering">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/blackhole.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305070D'/%3E%3Cellipse cx='32' cy='33' rx='25' ry='7' fill='none' stroke='%23D9B77E' stroke-width='3' transform='rotate(-12 32 33)'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%2305070D' stroke='%23D9B77E' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- web fonts must never hold up the first paint: the page is readable in system fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=LXGW+WenKai+TC:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=LXGW+WenKai+TC:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+/* decide before first paint whether the opening sequence will play */
+(function () {
+  try {
+    var seen = localStorage.getItem('lf-intro') === '1';
+    if (/[?&]intro\b/.test(location.search)) seen = false;      /* ?intro replays it */
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!seen && !calm) document.documentElement.classList.add('intro', 'intro-pre');
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#about">跳到正文</a>
+<canvas id="stars" aria-hidden="true"></canvas>
 
-{% if site.data.display.homepage.show_experience %}
-    {% include widgets/experience_card.html %}
-{% endif %}
+<header id="site-header">
+<a class="brand" href="#hero">Linhan Li</a>
+<nav id="site-nav" aria-label="主导航">
+<a href="#about">About</a>
+<a href="#journey">Journey</a>
+<a href="#experience">Experience</a>
+<a href="#research">Research</a>
+<a href="#works">Works</a>
+<a href="#life">Life</a>
+<a href="#contact">Contact</a>
+</nav>
+<button type="button" id="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+</header>
 
-{% if site.data.display.homepage.show_news %}
-    {% assign count_news = site.news | size %}
-    {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-    {% endif %}
-{% endif %}
+<ol id="ticks" aria-hidden="true"></ol>
 
-{% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-    %}
-{% endif %}
+<div id="intro-ui">
+<button type="button" id="intro-skip">跳过 Skip</button>
+<div class="intro-bar">
+<span class="intro-coord">31.23° N 121.47° E</span>
+<span class="intro-track"><span id="intro-fill"></span></span>
+<span class="intro-label">Entering Field <b id="intro-pct">000</b></span>
+</div>
+</div>
+
+<main>
+<section id="hero" class="sec">
+<div class="hero" style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column">
+<canvas class="gl" data-bh="hero" aria-hidden="true"></canvas>
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.5) 0%,rgba(5,7,13,.12) 40%,rgba(5,7,13,0) 60%);pointer-events:none" aria-hidden="true"></div>
+
+
+
+<div class="x-chrome" style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:104px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">00 / DEEP FIELD</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">31.23° N 121.47° E <span style="color:#D9B77E">→</span> 48.26° N 11.67° E</span>
+</div>
+
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;padding-top:40px;padding-bottom:40px" class="hero-copy">
+<h1 class="x-name" style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(72px,11.5vw,168px);line-height:1;letter-spacing:.16em;margin:0;color:#E9EEF7;white-space:nowrap">李林翰</h1>
+<p class="x-sub" style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:clamp(18px,1.9vw,28px);line-height:1.1;margin:30px 0 0 6px;color:#C5CCDA;letter-spacing:.62em;text-transform:uppercase">Linhan Li</p>
+<div class="x-sub" style="width:132px;height:1px;background:#D9B77E;margin:40px 0 28px" aria-hidden="true"></div>
+<p class="x-sub" style="font-size:clamp(18px,1.6vw,23px);line-height:1.6;margin:0;color:#E9EEF7;max-width:22em">构建会协作、会自我修正的智能体系统。</p>
+<p class="x-sub" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:14px 0 0;line-height:1.9">Multi-Agent Systems · Graph RAG · AI for Software Engineering</p>
+<div class="x-enter" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:46px">
+<a href="#works" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px;font-size:14px;letter-spacing:.04em;box-sizing:border-box;min-height:50px;padding:0 28px;font-size:15px">查看作品 <span aria-hidden="true">→</span></a>
+<a href="#contact" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;font-size:15px;border-bottom:1px solid rgba(233,238,247,.3);min-height:0;padding:12px 0">联系我 <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+
+<div class="x-chrome" style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding-bottom:34px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Scroll ↓</span>
+<span style="display:inline-flex;align-items:center;gap:12px;font-size:13px;color:#C5CCDA;letter-spacing:.02em"><span style="width:8px;height:8px;border-radius:50%;background:#E8845C;box-shadow:0 0 0 5px rgba(232,132,92,.16)" aria-hidden="true"></span>目前：TUM 硕士在读 · 港中大（深圳）交换中</span>
+</div>
+
+
+
+</div>
+</section>
+
+<section id="about" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;padding:120px 0 140px">
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:72px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">01 / About</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Field → Constellation</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:56px 88px;align-items:flex-start">
+<figure style="flex:5 1 340px;max-width:480px;margin:0;position:relative">
+<div style="position:relative;aspect-ratio:4 / 5;border:1px solid rgba(233,238,247,.14);border-radius:4px;overflow:hidden;background:#0A0F1C">
+<img src="assets/img/venice.jpg" alt="李林翰在威尼斯运河边" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%" loading="lazy" decoding="async" width="889" height="1600">
+</div>
+<figcaption style="display:flex;justify-content:space-between;gap:16px;margin-top:14px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px">Linhan Li · B. 2002 · Shanghai</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px">Venezia</span>
+</figcaption>
+</figure>
+
+<div style="flex:7 1 480px;min-width:0">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:clamp(44px,5.5vw,76px);line-height:1.05;margin:0;letter-spacing:.04em">李林翰</h2>
+<p style="font-size:clamp(18px,1.55vw,22px);line-height:1.8;color:#E9EEF7;margin:34px 0 0;max-width:30em;text-wrap:pretty">慕尼黑工业大学「机器人、认知与智能」硕士在读，本科同校计算机科学，辅修数学。</p>
+<p style="font-size:clamp(18px,1.55vw,22px);line-height:1.8;color:#C5CCDA;margin:6px 0 0;max-width:30em;text-wrap:pretty">曾在牛津大学 Lady Margaret Hall、香港中文大学（深圳）交流。</p>
+
+<div style="margin-top:52px;border-top:1px solid rgba(233,238,247,.1)">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;flex:0 0 96px">方向</span>
+<span style="flex:1 1 300px;font-size:17px;color:#E9EEF7">Agent 与大模型算法 <span style="color:#566079">·</span> 知识图谱</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:16px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;flex:0 0 96px">实习</span>
+<div style="flex:1 1 300px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px">
+<a href="#exp-siemens" style="display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#E9EEF7;font-size:16px">西门子</a>
+<a href="#exp-mercura" style="display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#E9EEF7;font-size:16px">Mercura AI<span style="color:#8B96AB;font-size:14px">（硅谷初创）</span></a>
+<a href="#exp-infineon" style="display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#E9EEF7;font-size:16px">英飞凌</a>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:20px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;flex:0 0 96px">研究之外</span>
+<span style="flex:1 1 300px;font-size:17px;color:#E9EEF7">唱歌 <span style="color:#566079">·</span> 滑雪 <span style="color:#566079">·</span> 摄影</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;flex:0 0 96px">小红书</span>
+<a href="https://www.xiaohongshu.com/user/profile/5fc10277000000000101c588" target="_blank" rel="noopener" style="flex:1 1 300px;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px;color:#E9EEF7">小红书主页 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:36px 24px;margin-top:104px;padding-top:44px;border-top:1px solid rgba(233,238,247,.1)">
+<div><p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:60px;line-height:1;margin:0;color:#D9B77E">1.7</p><p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;margin-top:14px">硕士 GPA<br>德制，1.0 最高</p></div>
+<div><p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:60px;line-height:1;margin:0;color:#D9B77E"><span style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:34px">前</span> 5%</p><p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;margin-top:14px">德国国家奖学金</p></div>
+<div><p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:60px;line-height:1;margin:0;color:#D9B77E">1 + 3</p><p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;margin-top:14px">已发表论文<br>+ 在审 / 撰写中</p></div>
+<div><p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:60px;line-height:1;margin:0;color:#D9B77E">3</p><p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;margin-top:14px">专利<br>Siemens AG</p></div>
+<div><p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:60px;line-height:1;margin:0;color:#D9B77E">1,000+</p><p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;margin-top:14px">CUHKSZ-Mate<br>真实用户</p></div>
+<div><p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:60px;line-height:1;margin:0;color:#D9B77E">25,000+</p><p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;margin-top:14px">留子模拟器<br>单平台浏览</p></div>
+</div>
+
+<div style="margin-top:96px;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;flex:0 0 132px;padding-top:7px">编程</span>
+<div style="flex:1 1 420px;display:flex;flex-wrap:wrap;gap:8px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;color:#D9B77E;border-color:rgba(217,183,126,.5)">Python</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">C++</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">C</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Java</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">R</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">SQL</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">HTML</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;flex:0 0 132px;padding-top:7px">框架与工具</span>
+<div style="flex:1 1 420px;display:flex;flex-wrap:wrap;gap:8px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;color:#D9B77E;border-color:rgba(217,183,126,.5)">PyTorch</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;color:#D9B77E;border-color:rgba(217,183,126,.5)">LangChain / LangGraph</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Neo4j</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Docker</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Git</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">CI/CD</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Linux</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">TensorBoard</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Jupyter</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">LaTeX</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Coding Agent</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Harness Engineering</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;flex:0 0 132px;padding-top:7px">语言</span>
+<div style="flex:1 1 420px;display:flex;flex-wrap:wrap;gap:8px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">普通话 · 母语</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">德语 · DSH-2 / C1</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">英语 · C1</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">韩语 · 初级</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="journey" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;padding:120px 0 150px">
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">02 / Journey</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Orbit · 4 Stars</span>
+</div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7">轨迹</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0">Education, in orbit.</p>
+
+<div style="position:relative;margin-top:110px">
+<div aria-hidden="true" style="position:absolute;left:50%;top:-40px;bottom:-60px;width:1px;background:linear-gradient(180deg,rgba(127,178,255,0),rgba(127,178,255,.55) 6%,rgba(127,178,255,.28) 80%,rgba(127,178,255,0))"></div>
+
+<article style="display:flex;flex-wrap:wrap;align-items:center;gap:36px 0;position:relative">
+<figure style="flex:1 1 440px;min-width:0;margin:0">
+<div style="aspect-ratio:4 / 3;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/tum.jpg" alt="TUM Garching 数学与信息学院中庭的两条抛物线滑梯" style="display:block;width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async" width="1600" height="1200"></div>
+<figcaption style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:20px;line-height:1.6;color:#8B96AB;margin-top:16px;max-width:26em">「从四楼滑到一楼的那两条滑梯，是这栋楼里唯一不讲效率的东西。」</figcaption>
+</figure>
+<div aria-hidden="true" style="flex:0 0 112px;display:flex;justify-content:center"><span style="display:block;width:13px;height:13px;border-radius:50%;background:#D9B77E;box-shadow:0 0 0 7px rgba(217,183,126,.14),0 0 30px 6px rgba(217,183,126,.5)"></span></div>
+<div style="flex:1 1 440px;min-width:0">
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:0">TUM · Garching &nbsp; 48.2626° N 11.6679° E</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:10px 0 0;color:#D9B77E">2024.10 — 2027.08（预计）</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:38px;line-height:1.25;margin:22px 0 0">慕尼黑工业大学 · 硕士</h2>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;margin-top:12px">机器人、认知、智能 <span style="color:#8B96AB">Robotics, Cognition, Intelligence</span> · 理学硕士 · QS 22</p>
+<div style="display:flex;align-items:baseline;gap:14px;margin-top:28px"><span style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:68px;line-height:1;color:#D9B77E">1.7</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">GPA / 1.0 最高</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:30px 0 12px">核心课程</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">深度学习</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">机器学习</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">R 语言与数据分析</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">自然语言处理</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">深度生成模型</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">计算机视觉</span></div>
+</div>
+</article>
+
+<article style="display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;align-items:center;gap:36px 0;position:relative;margin-top:150px">
+<figure style="flex:1 1 440px;min-width:0;margin:0">
+<div style="aspect-ratio:4 / 3;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/cuhksz.jpg" alt="香港中文大学（深圳）校园的水景与教学楼" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(.7) brightness(.8)" loading="lazy" decoding="async" width="1056" height="1600"></div>
+</figure>
+<div aria-hidden="true" style="flex:0 0 112px;display:flex;justify-content:center"><span style="display:block;width:9px;height:9px;border-radius:50%;background:#E9EEF7;box-shadow:0 0 0 6px rgba(233,238,247,.07)"></span></div>
+<div style="flex:1 1 440px;min-width:0">
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:0">CUHK-Shenzhen &nbsp; 22.69° N 114.21° E</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:10px 0 0;color:#C5CCDA">2026.08 — 2026.12</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:38px;line-height:1.25;margin:22px 0 0">香港中文大学（深圳）· 交换学期</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:30px 0 12px">课程</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">计算神经科学</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">AI 与金融科技</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">生成式 AI 应用</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">AI 与市场营销</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:30px 0 6px">这学期做出来的东西</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 22px"><a href="#work-03" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7;font-size:17px">CUHKSZ-Mate <span aria-hidden="true" style="color:#D9B77E">→</span></a><a href="#work-02" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7;font-size:17px">InPlay <span aria-hidden="true" style="color:#D9B77E">→</span></a></div>
+</div>
+</article>
+
+<article style="display:flex;flex-wrap:wrap;align-items:center;gap:36px 0;position:relative;margin-top:150px">
+<figure style="flex:1 1 440px;min-width:0;margin:0;display:flex;justify-content:flex-end">
+<div style="width:min(100%,400px);aspect-ratio:3 / 4;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/oxford.jpg" alt="牛津 Radcliffe Camera 的穹顶" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.7) brightness(.8)" loading="lazy" decoding="async" width="720" height="1280"></div>
+</figure>
+<div aria-hidden="true" style="flex:0 0 112px;display:flex;justify-content:center"><span style="display:block;width:9px;height:9px;border-radius:50%;background:#E9EEF7;box-shadow:0 0 0 6px rgba(233,238,247,.07)"></span></div>
+<div style="flex:1 1 440px;min-width:0">
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:0">Oxford &nbsp; 51.7534° N 1.2540° W</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:10px 0 0;color:#C5CCDA">2025.08</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:38px;line-height:1.25;margin:22px 0 0">牛津大学 Lady Margaret Hall · 暑期交流</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:30px 0 12px">课程</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">进阶机器学习：自然语言处理</span></div>
+</div>
+</article>
+
+<article style="display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;align-items:center;gap:36px 0;position:relative;margin-top:150px">
+<figure style="flex:1 1 440px;min-width:0;margin:0">
+<div style="width:min(100%,460px);aspect-ratio:1 / 1;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/tum2.jpg" alt="TUM Garching 滑梯的近景" style="display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.8)" loading="lazy" decoding="async" width="990" height="1280"></div>
+</figure>
+<div aria-hidden="true" style="flex:0 0 112px;display:flex;justify-content:center"><span style="display:block;width:9px;height:9px;border-radius:50%;background:#E9EEF7;box-shadow:0 0 0 6px rgba(233,238,247,.07)"></span></div>
+<div style="flex:1 1 440px;min-width:0">
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:0">TUM · Garching &nbsp; 48.2626° N 11.6679° E</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:10px 0 0;color:#C5CCDA">2021.10 — 2024.08</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:38px;line-height:1.25;margin:22px 0 0">慕尼黑工业大学 · 本科</h2>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;margin-top:12px">计算机科学与技术，辅修数学 · 理学学士</p>
+<div style="display:flex;align-items:baseline;gap:14px;margin-top:28px"><span style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:68px;line-height:1;color:#D9B77E">1.8</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">GPA / 1.0 最高</span></div>
+<div style="margin-top:28px;padding:20px 22px;background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box">
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:0;display:flex;justify-content:space-between;gap:12px"><span>毕业论文</span><span style="color:#D9B77E">1.0 / 1.0</span></p>
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:400;font-size:21px;line-height:1.4;margin:12px 0 0;color:#E9EEF7">Reinforcement Learning in Shadow Mode for Combustion Engine Control</p>
+<p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;margin-top:8px">影子模式下的深度强化学习在内燃机控制中的应用 · 导师 Prof. Matthias Althoff</p>
+</div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:30px 0 12px">核心课程</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:0 28px">
+<p style="display:flex;justify-content:space-between;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid rgba(233,238,247,.08);font-size:15px;color:#C5CCDA"><span>算法与数据结构</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;color:#D9B77E">1.0</span></p>
+<p style="display:flex;justify-content:space-between;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid rgba(233,238,247,.08);font-size:15px;color:#C5CCDA"><span>统计学</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;color:#D9B77E">1.0</span></p>
+<p style="display:flex;justify-content:space-between;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid rgba(233,238,247,.08);font-size:15px;color:#C5CCDA"><span>云软件工程</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;color:#D9B77E">1.0</span></p>
+<p style="display:flex;justify-content:space-between;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid rgba(233,238,247,.08);font-size:15px;color:#C5CCDA"><span>人工智能基础</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;color:#D9B77E">1.3</span></p>
+<p style="display:flex;justify-content:space-between;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid rgba(233,238,247,.08);font-size:15px;color:#C5CCDA"><span>概率论</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;color:#D9B77E">1.3</span></p>
+<p style="display:flex;justify-content:space-between;gap:12px;margin:0;padding:10px 0;border-bottom:1px solid rgba(233,238,247,.08);font-size:15px;color:#C5CCDA"><span>高级算法</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;color:#D9B77E">1.3</span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<section id="experience" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;padding:120px 0 150px">
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">03 / Experience</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">2023 — 2026</span>
+</div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7">工作经历</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0">Where the work happened.</p>
+
+<div style="display:flex;flex-direction:column;gap:40px;margin-top:96px">
+
+<article id="exp-siemens" style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;display:flex;flex-wrap:wrap;overflow:hidden">
+<div style="flex:5 1 380px;min-height:420px;position:relative"><img src="assets/img/siemens.jpg" alt="Siemens Technology Center Garching，楼顶并列着 TUM 与 SIEMENS 的标志" style="display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:42% 20%" loading="lazy" decoding="async" width="1600" height="900"></div>
+<div style="flex:7 1 480px;min-width:0;padding:40px 44px 36px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;color:#D9B77E;border-color:rgba(217,183,126,.5)">Research Intern</span>
+</div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:32px;line-height:1.25;margin:28px 0 0">西门子股份公司 <span style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:30px;color:#8B96AB">Siemens AG</span></h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">生成式人工智能应用实习生（研究型）</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0">2026.02 — 2026.08 · Garching, Munich</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>主导构建基于 <span style="color:#D9B77E;font-weight:500">Graph RAG 与 Neo4j</span> 的复杂知识检索系统。针对 <span style="color:#D9B77E;font-weight:500">10K+</span> 异构软件文档设计完整的知识抽取管线；引入大模型驱动的实体消歧与对齐机制，实体链接准确率提升至 <span style="color:#D9B77E;font-weight:500">92%+</span>，支撑复杂的多跳推理查询。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>基于 <span style="color:#D9B77E;font-weight:500">LangGraph 状态机</span>设计 Multi-Agent 工作流，实现基于意图的自主任务拆解和动态路由；通过条件边与断点恢复、动态上下文裁剪与摘要，解决长链路任务的上下文溢出与 Agent 死循环。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>基于 <span style="color:#D9B77E;font-weight:500">RAGAS、DeepEval</span> 搭建覆盖「检索—规划—生成」全链路的自动化评测体系。Context Precision、Recall、F1、EM 等指标较 Baseline 提升 <span style="color:#D9B77E;font-weight:500">18%–30%</span>；通过 Trace 分析将无效工具循环降低约 <span style="color:#D9B77E;font-weight:500">30%</span>。</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(233,238,247,.08)">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin-right:8px">产出</span>
+<a href="#paper-agent4re" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;color:#C5CCDA">Agent4RE · ACM POVC '26</a><a href="#paper-madrag" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;color:#C5CCDA">MAD-RAG</a><a href="#paper-seta" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;color:#C5CCDA">SETA</a><a href="#patents" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;color:#C5CCDA">3 项专利</a>
+</div>
+</div>
+</article>
+
+<article id="exp-mercura" style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;display:flex;flex-wrap:wrap;overflow:hidden">
+<div style="flex:5 1 380px;min-height:420px;position:relative"><img src="assets/img/mercura.jpg" alt="蓝调时刻亮着灯的办公楼" style="display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:50% 62%" loading="lazy" decoding="async" width="720" height="1280"></div>
+<div style="flex:7 1 480px;min-width:0;padding:40px 44px 36px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">AI Engineering</span>
+</div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:32px;line-height:1.25;margin:28px 0 0">Mercura AI <span style="font-family:inherit;font-weight:500;font-size:16px;color:#8B96AB;letter-spacing:.04em">硅谷初创公司</span></h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">AI 软件开发实习生</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0">2025.09 — 2025.11</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>负责 RAG 全链路数据工程与 Agent 上下文组装优化。设计数据抓取与精细化清洗管线；实现<span style="color:#D9B77E;font-weight:500">分层记忆机制</span>（短期滑动窗口 + 长期向量归档），降低 <span style="color:#D9B77E;font-weight:500">30%</span> Token 开销，同时缓解长对话幻觉。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>基于 Transformer 架构微调<span style="color:#D9B77E;font-weight:500">双塔 Embedding 与 Cross-Encoder 重排序模型</span>，引入 InfoNCE Loss 与 Hard Negative Mining，核心业务模型召回率达到 <span style="color:#D9B77E;font-weight:500">90%+</span>。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>基于 HuggingFace Endpoint 部署大模型微服务，实现 SSE 流式输出与标准化 API 集成；用 Neo4j 完成图谱落库与可视化看板，支持跨域知识检索与实体路径追溯。</p>
+</div>
+</div>
+</article>
+
+<article id="exp-infineon" style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;display:flex;flex-wrap:wrap;overflow:hidden">
+<div style="flex:5 1 380px;min-height:400px;position:relative"><img src="assets/img/infineon.jpg" alt="英飞凌园区建筑与楼顶的 infineon 标志" style="display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;object-position:30% 50%" loading="lazy" decoding="async" width="1600" height="900"></div>
+<div style="flex:7 1 480px;min-width:0;padding:40px 44px 36px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">CI/CD</span>
+</div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:32px;line-height:1.25;margin:28px 0 0">英飞凌科技 <span style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:30px;color:#8B96AB">Infineon Technologies AG</span></h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">软件测试与持续集成部署实习生</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0">2025.03 — 2025.09 · Munich</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>使用 Jenkins 构建自动化部署管线，上线效率提升 <span style="color:#D9B77E;font-weight:500">40%</span>，版本交付周期缩短约 <span style="color:#D9B77E;font-weight:500">25%</span>。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>利用 Tessy 与 Ceedling 编写与执行单元测试，测试覆盖率提升至 <span style="color:#D9B77E;font-weight:500">95%</span> 以上，缺陷率降低 <span style="color:#D9B77E;font-weight:500">20%</span>。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>维护 GitLab 仓库与 CI/CD 流程，参与软件版本迁移与回归测试。</p>
+</div>
+</div>
+</article>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px">
+<article style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;flex:1 1 440px;min-width:0;padding:40px 44px 36px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Teaching</span>
+</div>
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:104px;line-height:1;margin:36px 0 0;color:#D9B77E">1000+</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:10px 0 0">覆盖学生</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:28px;line-height:1.3;margin:32px 0 0">慕尼黑工业大学 · 课程助教</h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">《算法与数据结构》《人工智能导论》</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0">2023.10 — 2024.09</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:24px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>独立设计 12 周课程内容，涵盖动态规划、数据结构、图论等核心算法，覆盖 <span style="color:#D9B77E;font-weight:500">100+</span> 学生，课程满意度 <span style="color:#D9B77E;font-weight:500">4.8 / 5.0</span>。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>主导设计 Python 编程项目（贝叶斯网络推理、约束满足问题等），为 <span style="color:#D9B77E;font-weight:500">1000+</span> 学生提供代码模板与单元测试用例，题库复用率 <span style="color:#D9B77E;font-weight:500">40%</span>。</p>
+</div>
+</article>
+
+<article style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;flex:1 1 440px;min-width:0;padding:40px 44px 36px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Lab</span>
+</div>
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:104px;line-height:1;margin:36px 0 0;color:#D9B77E">−30%</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:10px 0 0">接口 P99 延迟</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:28px;line-height:1.3;margin:32px 0 0">慕尼黑工业大学 · 云软件工程实验室</h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">单元测试 · 系统性能</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0">2023.10 — 2024.02 · 成绩 <span style="color:#D9B77E">1.0</span></p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:24px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>负责大规模 Java 系统的性能诊断，基于 Async Profiler 定位 CPU / 内存热点，重构核心模块并引入 LRU 缓存与策略模式。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>建立单元测试 + Mock 测试质量门禁；应用生成式大模型改进 Codamosa 工具，测试通过率维持 <span style="color:#D9B77E;font-weight:500">100%</span>。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span>集成 Address Sanitizer 与静态分析工具到 CI Pipeline，提前发现内存泄漏与未定义行为。</p>
+</div>
+<a href="https://github.com/ForeverTTT/AsyncProfiler" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;margin-top:14px;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</article>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="research" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;padding:120px 0 150px">
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">04 / Research</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">5 Papers · 3 Patents</span>
+</div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7">研究与发表</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0">Papers, in their own figures.</p>
+
+<div style="margin-top:96px;border-top:1px solid rgba(233,238,247,.1)">
+
+<article id="paper-agent4re" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="assets/img/fig_a4re.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/fig_a4re.jpg" alt="Agent4RE 系统总览：内层生成回路与外层重构回路" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="2000" height="1073"></a>
+<figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 1 — System Overview<span data-lb-more></span></figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;background:#D9B77E;color:#05070D;border-radius:2px;font-weight:500">Published</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">2026</span></div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">Agent4RE: A Self-Refining Multi-agent Framework for End-to-End Software Requirements Engineering and Benchmarking</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0">Yongjian Tang, <span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span>, Thomas Runkler</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0;line-height:1.8">ACM · POVC '26 · Munich · pp. 25–32</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:16px;margin-top:18px;max-width:44em">一个带两层迭代改进回路的多智能体需求工程系统，并构建了首个端到端需求工程基准 RE-E2E；在 8 个大模型上，文本指标平均超过基线 <span style="color:#D9B77E;font-weight:500">8%</span>，LLM 评审与人工评分高出约 <span style="color:#D9B77E;font-weight:500">0.8</span> 分（4 分制）。</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px">
+<a href="https://doi.org/10.1145/3843779.3844634" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">DOI <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://github.com/markustyj/Agent4RE_ASE-2026" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">Code <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="paper-madrag" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="assets/img/fig_mad.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/fig_mad.jpg" alt="MAD-RAG 框架总览：双知识图谱构建与多智能体检索" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="2000" height="1051"></a>
+<figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 1 — MAD-RAG Framework<span data-lb-more></span></figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:5px 10px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px">Under Review</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Siemens AG</span></div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">MAD-RAG: Multi-agent GraphRAG with Dual Pipelines for Structural Information Retrieval</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0"><span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span>（一作）, Yongjian Tang, Steffen Klepke, Thomas Runkler</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:16px;margin-top:18px;max-width:44em">从数据库分别构建语义知识图谱与结构知识图谱，由专门的智能体分两条管线检索并跨管线汇总；在结构化信息检索任务上，9 项评估指标平均超过 5 个 RAG 基线约 <span style="color:#D9B77E;font-weight:500">50%</span>，并在 5 个前沿大模型上表现一致。</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px">
+<a href="https://openreview.net/forum?id=DCnMNhz8hZ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">OpenReview <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="paper-seta" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="assets/img/fig_seta_kg.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block" data-lb-extra="assets/img/fig_seta_arch.jpg|Fig. 2 — SETA 总体架构：A 至 F 六个模块"><img src="assets/img/fig_seta_kg.jpg" alt="SETA 的仓库知识图谱示意：快照、包、文件、类、函数、方法、分支、测试与外部依赖九类节点，三种边分别表示 AST 结构、推断出的调用关系和实测覆盖" style="display:block;width:auto;max-width:100%;max-height:520px;height:auto;margin:0 auto" loading="lazy" decoding="async" width="1799" height="2219"></a>
+<figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 3 — Repository Knowledge Graph<span data-lb-more></span></figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:5px 10px;border:1px solid rgba(233,238,247,.3);color:#8B96AB;border-radius:2px">Manuscript</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Siemens AG / TUM</span></div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">SETA: A Graph-Guided Self-Evolving Test Agent for Software Repositories</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0">Yongjian Tang, <span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span>, Thomas Runkler</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:16px;margin-top:18px;max-width:44em">从带版本的代码知识图谱推导测试目标，经多级校验、失败引导修复与套件级精炼生成仓库级测试；在 ProjectTest 上达到 <span style="color:#D9B77E;font-weight:500">98.8%</span> 行覆盖、<span style="color:#D9B77E;font-weight:500">96.9%</span> 分支覆盖；增量维护只需约 <span style="color:#D9B77E;font-weight:500">1.9%</span> 的初始 Token。</p>
+</div>
+</article>
+
+<article id="paper-vit" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="assets/img/vit_arch.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/vit_arch.jpg" alt="基于 Vision Transformer 的超分辨率模型结构图" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1517" height="889"></a>
+<figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. — Model Architecture<span data-lb-more></span></figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:5px 10px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px">Under Review</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">TUM · Data Science in Earth Observation</span></div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">Integrating Microwave Remote Sensing Data for Enhanced Monitoring using Deep Learning</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0">Aziz Banna, <span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span>, Julian Schmitt, Yahya Hefnawi, Yueli Chen <span style="color:#8B96AB">· 同等贡献</span></p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:16px;margin-top:18px;max-width:44em">用 Vision Transformer 做多源遥感影像超分辨率重建，PSNR 平均提升约 <span style="color:#D9B77E;font-weight:500">3 dB</span>，并验证跨时间、跨区域的可迁移性。</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px">
+<a href="https://github.com/ForeverTTT/Integrating-Microwave-Remote-Sensing-Data-for-Enhanced-Monitoring-using-Deep-Learning" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="paper-thesis" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="assets/img/thesis_fw.png" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/thesis_fw.png" alt="影子模式框架图：环境模型、RL agent、基线 agent 与影子模式决策的闭环" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="906" height="540"></a>
+<figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. — Shadow Mode Framework<span data-lb-more></span></figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:5px 10px;border:1px solid rgba(233,238,247,.3);color:#8B96AB;border-radius:2px">Thesis</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">2024 · 成绩 <span style="color:#D9B77E">1.0</span></span></div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">Reinforcement Learning in Shadow Mode for Combustion Engine Control</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0"><span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span> · 学士学位论文</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0;line-height:1.8">TUM · Chair of Robotics, AI and Real-time Systems</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px">
+<a href="https://github.com/ForeverTTT/Reinforcement-Learning-in-Shadow-Mode-for-Combustion-Engine-Control" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+</div>
+
+<div id="patents" style="margin-top:110px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:36px;margin:0">专利</h2>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Siemens AG · Linhan Li, Yongjian Tang</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:36px">
+<div style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;padding:28px 28px 26px;display:flex;flex-direction:column;gap:40px;justify-content:space-between">
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:0;display:flex;justify-content:space-between"><span style="color:#D9B77E">Patent</span><span>2026.04</span></p>
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:23px;line-height:1.3;margin:0;color:#E9EEF7">An Agentic-RAG System with Dual-pipelines for Structural and Semantic API Information Retrieval</p>
+</div>
+<div style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;padding:28px 28px 26px;display:flex;flex-direction:column;gap:40px;justify-content:space-between">
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:0;display:flex;justify-content:space-between"><span style="color:#D9B77E">Patent</span><span>2026.07</span></p>
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:23px;line-height:1.3;margin:0;color:#E9EEF7">Decentralized Agent-to-Agent Network Platform for Enterprise</p>
+</div>
+<div style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;padding:28px 28px 26px;display:flex;flex-direction:column;gap:40px;justify-content:space-between">
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:0;display:flex;justify-content:space-between"><span style="color:#D9B77E">Patent</span><span>2026.07</span></p>
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:23px;line-height:1.3;margin:0;color:#E9EEF7">SETA – Self-Evolving Testing Agent System</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="awards" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;padding:120px 0 150px">
+<div aria-hidden="true" style="position:absolute;right:9%;top:300px;bottom:190px;width:1px;background:linear-gradient(180deg,rgba(127,178,255,0),rgba(127,178,255,.3) 20%,rgba(127,178,255,.3) 80%,rgba(127,178,255,0))"></div>
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">05 / Awards</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">5 Stars, Lit in Order</span>
+</div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7">奖项</h2>
+
+<div style="margin-top:80px;border-top:1px solid rgba(233,238,247,.1)">
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 48px;padding:34px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:96px;line-height:1;margin:0;color:#D9B77E;flex:0 0 250px">2024<span style="font-size:36px;color:#D9B77E">.10</span></p>
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:30px;line-height:1.35;margin:0;color:#E9EEF7">德国国家奖学金 <span style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:30px">Deutschlandstipendium</span></h2>
+<p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;font-size:15px;margin-top:8px;color:#C5CCDA">2025 年度 · 前 <span style="color:#D9B77E;font-weight:500">5%</span> 学生</p>
+</div>
+<span aria-hidden="true" style="display:block;width:13px;height:13px;border-radius:50%;background:#D9B77E;box-shadow:0 0 0 7px rgba(217,183,126,.14),0 0 30px 6px rgba(217,183,126,.5);margin-right:calc(9% - 86px)"></span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 48px;padding:34px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:96px;line-height:1;margin:0;color:#566079;flex:0 0 250px">2023<span style="font-size:36px">.01</span></p>
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:30px;line-height:1.35;margin:0;color:#8B96AB">ICPC Winter Contest 第 13 名</h2>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 48px;padding:34px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:96px;line-height:1;margin:0;color:#566079;flex:0 0 250px">2022<span style="font-size:36px">.06</span></p>
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:30px;line-height:1.35;margin:0;color:#8B96AB">GCPC 德国大学生程序设计竞赛 铜牌</h2>
+<p style="font-size:14px;line-height:1.7;color:#8B96AB;margin:0;font-size:15px;margin-top:8px">慕尼黑工业大学第一名</p>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 48px;padding:34px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:96px;line-height:1;margin:0;color:#566079;flex:0 0 250px">2022<span style="font-size:36px">.01</span></p>
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:30px;line-height:1.35;margin:0;color:#8B96AB">ICPC Winter Contest 第 17 名</h2>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 48px;padding:34px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:96px;line-height:1;margin:0;color:#566079;flex:0 0 250px">2019<span style="font-size:36px">.12</span></p>
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:30px;line-height:1.35;margin:0;color:#8B96AB">NOIP 全国青少年信息学奥林匹克联赛 一等奖</h2>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="works" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;padding:120px 0 0">
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">06 / Works</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">8 Selected · 3 Research</span>
+</div>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7">作品集</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0">Things that shipped.</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:56px">
+<button type="button" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;min-height:44px;padding:0 18px;background:#D9B77E;color:#05070D;border-color:#D9B77E;font-weight:500;cursor:pointer">全部 · 11</button>
+<button type="button" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;min-height:44px;padding:0 18px;background:transparent;cursor:pointer">Agent / LLM</button>
+<button type="button" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;min-height:44px;padding:0 18px;background:transparent;cursor:pointer">全栈产品</button>
+<button type="button" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;min-height:44px;padding:0 18px;background:transparent;cursor:pointer">机器学习</button>
+<button type="button" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;min-height:44px;padding:0 18px;background:transparent;cursor:pointer">3D</button>
+<button type="button" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap;min-height:44px;padding:0 18px;background:transparent;cursor:pointer">研究</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:170px;margin-top:110px">
+
+<article id="work-01" data-cat="3d agent" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<a href="assets/img/wh_cmp.jpg" data-lb style="display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/wh_cmp.jpg" alt="WorldHarness 对比图：原图、不用 harness、用 harness 三列" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1840" height="1108"></a>
+<figure style="margin:0"><a href="assets/img/wh_arch.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/wh_arch.jpg" alt="WorldHarness 的 Agent 架构图：物体图谱、背景、物体、组装与验收四大块" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="2000" height="1350"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 01-A — Agent Architecture · 点击放大</figcaption></figure>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">01</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">WorldHarness</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">从一张照片到可以飞进去的 3D 世界</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;color:#D9B77E;margin:14px 0 0">From an LLM harness to an explorable 3D world.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Agent / LLM</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">3D</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">只要一张图片，WorldHarness 就能把整个场景重建成一个可以飞进去探索的 3D 世界，风格与原图一致，一打开就站在拍照的位置。它自己不训练、不微调任何模型——是一套运行在 Claude Code 里的智能体 harness：LLM 智能体负责看图和做判断，gpt-image-2 补背景、画物体，Tripo 把物体建成带贴图的 3D 模型，测量、摆放和验收全部交给不调用模型的确定性工具。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">物体图谱</span>：智能体给出每个物体的远近与关系，再用最小二乘法解出 3D 布局，照片里挨着的物体在 3D 里也挨着。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">背景只画不建模</span>：把物体占的位置补成背景，外扩成 360° 全景，再按远近切成几层。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">自己检查、自己纠正</span>：检查没通过流程就停下，智能体看对照图、改一个文件、再继续；每个测量值、阈值和决定都记进 trace 日志。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">花钱有闸门</span>：每个物体只建模一次，建模前先给出计划，确认后才花钱。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">结果</span>：三个场景的原视角整图相似分 <span style="color:#D9B77E;font-weight:500">8.2 / 6.0 / 8.8</span>，直接手写 three.js 的对照组是 3.4 / 5.3 / 4.1；30 对分数里 <span style="color:#D9B77E;font-weight:500">18</span> 对更高、5 对更低、7 对相同。</p>
+</div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:13px;line-height:1.9;margin:26px 0 0;text-transform:none;letter-spacing:.06em">Claude Code 插件 · Python · three.js · TypeScript · gpt-image-2 · Tripo v3.1 · Real-ESRGAN</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://foreverttt.github.io/WorldHarness/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px;font-size:14px;letter-spacing:.04em;box-sizing:border-box">进入场景 <span aria-hidden="true">→</span></a>
+<a href="https://foreverttt.github.io/WorldHarness/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">项目主页 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#" data-lb-first hidden style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-02" data-cat="agent fullstack" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;flex-direction:row-reverse">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<a href="assets/img/ip_main.jpg" data-lb style="display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/ip_main.jpg" alt="InPlay 首页" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1400" height="750"></a>
+<div style="display:flex;flex-direction:column;gap:22px">
+<figure style="margin:0"><a href="assets/img/ip_sys.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/ip_sys.jpg" alt="InPlay 系统架构图：用户、Next.js 前端、FastAPI 后端、LangGraph Agent 引擎、模型 API 与 Postgres + pgvector" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="2200" height="1028"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 02-A — System Architecture</figcaption></figure>
+<figure style="margin:0"><a href="assets/img/ip_agent.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/ip_agent.jpg" alt="InPlay Agent 架构图：意图、角色、故事、画面四个 LangGraph 子系统，两道作者确认，知识库 RAG 接入规划与写作" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="2200" height="1148"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 02-B — Agent Architecture</figcaption></figure>
+</div>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">02</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">InPlay</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">商业化 AI 互动内容创作与运营引擎</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;color:#D9B77E;margin:14px 0 0;font-style:normal;font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:21px">每一幕，都由你决定</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Agent / LLM</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">全栈产品</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">写下一句开场，AI 整理角色、搭出分支剧情、画出每一幕，几分钟变成一部可以玩的互动影像；发布之后，每位玩家的选择都会实时回到作者的故事地图上。企业培训还可以挂上自己的制度文档，让对错带出处。港中大（深圳）IBA6316 / MDS5370 课程项目。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">四个 Agent 子系统</span>：意图 → 角色 → 故事 → 画面，分成三个后台任务运行；子系统之间传递经 Pydantic 校验的带类型产物，格式不对就直接报错。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">两道人工确认</span>：流水线在角色生成后、故事地图生成后各停一次。AI 起草，作者批准或修改。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">小修改不重跑</span>：补全一个角色、重画一张头像、补写一个节点、重绘一个场景，都走独立的 fast 队列。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">先用代码修，再让模型修</span>：故事图由确定性校验器检查（无环、可达、每幕 2–4 个选项、至少两个结局）；修复有轮数上限。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">模型分档路由</span>：情节架构用强模型，润色用轻模型；生成一个故事约 <span style="color:#D9B77E;font-weight:500">4–5 元</span>，游玩时<span style="color:#D9B77E;font-weight:500">不调用任何模型</span>。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">私有知识库</span>：基于 pgvector，每一幕只在选中的知识点内检索；写进场景的制度原话必须能在原文对上。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">结果</span>：每个故事约 <span style="color:#D9B77E;font-weight:500">16</span> 个场景、<span style="color:#D9B77E;font-weight:500">4–5</span> 个结局；15 个测试想法 <span style="color:#D9B77E;font-weight:500">15 / 15</span> 生成成功且结构正确；人工评分 <span style="color:#D9B77E;font-weight:500">4.18 / 5</span>。</p>
+</div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:13px;line-height:1.9;margin:26px 0 0;text-transform:none;letter-spacing:.06em">Next.js 14 · FastAPI · LangGraph · Postgres 17 + pgvector · Redis / arq · OpenAI / OpenRouter</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://github.com/ForeverTTT/InPlay_Commercial_AI_Interactive_Content_Creation_and_Operation_Engine" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#" data-lb-first hidden style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-03" data-cat="agent fullstack" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<a href="assets/img/cm_home.jpg" data-lb style="display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/cm_home.jpg" alt="CUHKSZ-Mate 首页：蓝天下的教学楼与标语" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1153" height="616"></a>
+<figure style="margin:0"><a href="assets/img/cm_a2a.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/cm_a2a.jpg" alt="两位用户各自的 Dialogue Agent 通过 A2A 协议对话" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1739" height="452"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 03-A — Agent-to-Agent Dialogue</figcaption></figure>
+<figure style="margin:0"><a href="assets/img/cm_arch.png" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/cm_arch.png" alt="CUHKSZ-Mate 的 Agent 架构图：问卷、Persona、Dialogue、Score、契合度图与最大权匹配" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1518" height="827"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 03-B — Agent Architecture</figcaption></figure>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">03</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">CUHKSZ-Mate</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">校园交友匹配平台</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;color:#D9B77E;margin:14px 0 0;font-style:normal;font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:21px">从同一座校园，走向一次真实相遇</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Agent / LLM</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">全栈产品</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">港中大（深圳）交换期间的作品。AI 驱动的校园交友与兴趣匹配平台：不是拿问卷直接算相似度，而是让代表两位用户的智能体先替主人聊一轮，再根据这段对话判断合不合适。覆盖注册、个人资料、个性化匹配、社交互动与活动组织的完整功能，已正式上线。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">Persona Agent</span>：把每位用户的问卷整理成结构化人设。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">Dialogue Agent + A2A 协议</span>：两位用户各自的 Dialogue Agent 带着人设记忆和对话工具，通过 Agent-to-Agent 协议直接对话。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">Score Agent</span>：按评分细则对这段对话打出结构化的契合度分。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">全局最优配对</span>：所有两两分数构成契合度图，用最大权匹配算法求出整体最优的配对，而不是各自贪心挑最高分。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">端到端交付</span>：负责前后端开发、匹配算法、数据库设计、CI/CD、云端部署与线上运维；累计用户 <span style="color:#D9B77E;font-weight:500">1,000+</span> 并持续增长。</p>
+</div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:13px;line-height:1.9;margin:26px 0 0;text-transform:none;letter-spacing:.06em">React · TypeScript · Node.js · A2A 协议 · 图匹配算法</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://cuhkmate.cn/home" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px;font-size:14px;letter-spacing:.04em;box-sizing:border-box">在线访问 <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/ScarletDream/CampusMesh" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-04" data-cat="agent fullstack" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;flex-direction:row-reverse">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<a href="assets/img/fl_hero.jpg" data-lb style="display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/fl_hero.jpg" alt="FlowLab 首页：AI 沉浸式面试，练到开口不卡壳" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1800" height="1125"></a>
+<figure style="margin:0">
+<div style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block;padding:20px;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif">
+<div style="border:1px solid #D9D2C2;background:#F8F6F0;border-radius:4px;padding:10px 12px 12px"><p style="font-size:11.5px;color:#8A5A12;margin:0 0 8px;text-align:center;letter-spacing:.02em">① 前端 · 面试房间</p><div style="display:flex;gap:8px"><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;background:#F1F0EA;border-color:#2A2A28">语音面试</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;background:#F1F0EA;border-color:#2A2A28">练习面板</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;background:#F1F0EA;border-color:#2A2A28">结束面试 / 报告页</div></div></div>
+<p aria-hidden="true" style="text-align:center;color:#6B6558;font-size:14px;line-height:1;margin:5px 0">↓</p>
+<div style="border:1px solid #D9D2C2;background:#F8F6F0;border-radius:4px;padding:10px 12px 12px"><p style="font-size:11.5px;color:#8A5A12;margin:0 0 8px;text-align:center;letter-spacing:.02em">② 接入层 · Harness：鉴权 · 业务规则 · 输出闸门 · 幂等认领</p><div style="display:flex;gap:8px"><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0">WebSocket</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0">REST</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0">SSE</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0">Finalize</div></div></div>
+<p aria-hidden="true" style="text-align:center;color:#6B6558;font-size:14px;line-height:1;margin:5px 0">↓</p>
+<div style="border:1px solid #D9D2C2;background:#F8F6F0;border-radius:4px;padding:10px 12px 12px"><p style="font-size:11.5px;color:#8A5A12;margin:0 0 8px;text-align:center;letter-spacing:.02em">③ Agent</p><div style="display:flex;flex-wrap:wrap;gap:8px"><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;flex-basis:26%;font-weight:600">面试官 Agent<br><span style="font-weight:400;font-size:11px;color:#5B564A">Gemini Live 实时语音</span></div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;flex-basis:26%;font-weight:600">出题 Agent</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;flex-basis:26%;font-weight:600">教练 Agent</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;flex-basis:26%;font-weight:600">提示 Agent</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;flex-basis:26%;font-weight:600">LangGraph 面试图</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;flex-basis:26%;font-weight:600">报告 Agent</div></div></div>
+<p aria-hidden="true" style="text-align:center;color:#6B6558;font-size:14px;line-height:1;margin:5px 0">↓</p>
+<div style="border:1px solid #D9D2C2;background:#F8F6F0;border-radius:4px;padding:10px 12px 12px"><p style="font-size:11.5px;color:#8A5A12;margin:0 0 8px;text-align:center;letter-spacing:.02em">④ 模型调用</p><div style="display:flex;gap:8px"><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;background:#EAF1E4;border-color:#5E8C4A">Gemini Live API</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;background:#EAF1E4;border-color:#5E8C4A">invokeGemini · 超时 · 配额降级</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;background:#EAF1E4;border-color:#5E8C4A">LangChain LLM</div></div></div>
+<p aria-hidden="true" style="text-align:center;color:#6B6558;font-size:14px;line-height:1;margin:5px 0">↓</p>
+<div style="border:1px solid #D9D2C2;background:#F8F6F0;border-radius:4px;padding:10px 12px 12px"><p style="font-size:11.5px;color:#8A5A12;margin:0 0 8px;text-align:center;letter-spacing:.02em">⑤ 会话存储层</p><div style="display:flex;gap:8px"><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0">幂等认领</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0">乐观锁 + 单事务提交</div><div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0">报告生成锁</div></div></div>
+<p aria-hidden="true" style="text-align:center;color:#6B6558;font-size:14px;line-height:1;margin:5px 0">↓</p>
+<div style="background:#FBF3DF;border:1.5px solid #A88432;border-radius:3px;padding:8px 10px;font-size:12.5px;line-height:1.4;color:#1B1A17;text-align:center;flex:1 1 0;min-width:0;background:#E6F1F2;border-color:#3F7F86;padding:10px">⑥ Supabase PostgreSQL</div>
+</div>
+<figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 04-A — Agent Architecture</figcaption>
+</figure>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">04</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">FlowLab 不卡壳实验室</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">AI 全真模拟面试官</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;color:#D9B77E;margin:14px 0 0;font-style:normal;font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:21px">AI 沉浸式面试，练到开口不卡壳</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Agent / LLM</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">全栈产品</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">面向赴德实习、Werkstudent、校招与升学面试的 AI 求职陪练。贴上目标岗位 JD 和简历，用中文、英语或德语与 AI 面试官语音对练，它会顺着你的回答继续追问；练完逐题复盘，答不好的题收藏成闪卡。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">多 Agent 分工</span>：面试官 Agent（实时语音，自主提问与追问）、出题 Agent、教练 Agent（打分、给证据和改进点）、提示 Agent（逐级发放）、报告 Agent（五维评分与逐题复盘）。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">LangGraph 面试图</span>：分析器、开场、经历深挖、技术、行为、反馈六个角色节点，按面试计划动态路由下一个提问类型。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">Harness 约束模型</span>：模型只负责「想」，什么能被用户看到、什么能写进数据库，由包在外面的接入层决定。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">可恢复、不重复扣费</span>：每轮从数据库读出状态 → 调用模型 → 校验输出 → 在一个事务里写回，配合幂等认领与乐观锁，断线刷新都能接着来。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">简历 × JD 双向理解</span>：题目、追问和评分都基于候选人的经历和目标岗位生成。</p>
+</div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:13px;line-height:1.9;margin:26px 0 0;text-transform:none;letter-spacing:.06em">LangGraph · RAG · Gemini Live · React 18 + Vite · Node.js 22 + Express · Supabase · Firebase Hosting · Google Cloud Run</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://global.flowlab-career.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px;font-size:14px;letter-spacing:.04em;box-sizing:border-box">在线体验 <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/ForeverTTT/ai_interviewer_frontend" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub 前端 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://github.com/ForeverTTT/ai_interviewer_backend" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub 后端 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="works-more" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;padding:170px 0 160px">
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative">
+
+
+<div style="display:flex;flex-direction:column;gap:170px">
+
+<article id="work-05" data-cat="fullstack" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;align-items:center">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px;flex:8 1 560px">
+<a href="assets/img/sv_title.jpg" data-lb style="display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/sv_title.jpg" alt="德区留子生存模拟器标题画面：雪中的红色 S-Bahn" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1226" height="773"></a>
+</div>
+<div style="flex:5 1 360px;min-width:0;flex:4 1 340px">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0;font-weight:400">05</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">德区留子生存模拟器</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">互动剧情游戏</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;color:#D9B77E;margin:14px 0 0;font-style:normal;font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:21px">你能挺到毕业吗？</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">全栈产品</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">面向海外留学生真实生活场景，独立构思并全栈开发的沉浸式互动剧情游戏。把学业、经济、签证、住房、社交抽象为动态变化的游戏状态——在这里重新经历（或提前预演）那段充满德铁延误、外管局噩梦和硬面包的留德岁月。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">多维状态系统</span>：ECTS、Money、Sanity 三条数值随选择动态变化。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">非线性剧情</span>：剧情分支 + 地图节点回溯机制，用户的选择驱动剧情演化。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">AI 场景内容生成</span>，以及本地持久化存档。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">传播</span>：发布帖最高单平台浏览 <span style="color:#D9B77E;font-weight:500">25,000+</span>，分享 <span style="color:#D9B77E;font-weight:500">2,200+</span>。</p>
+</div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:13px;line-height:1.9;margin:26px 0 0;text-transform:none;letter-spacing:.06em">TypeScript · Vite · Node.js</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://github.com/ForeverTTT/survive_in_germany" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub 游戏 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://github.com/ForeverTTT/survive-in-germany-map-frontend" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub 地图前端 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#" data-lb-first hidden style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-06" data-cat="agent fullstack" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;flex-direction:row-reverse">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<a href="assets/img/af_hero.jpg" data-lb style="display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/af_hero.jpg" alt="AlpineFlow 标题页" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1024" height="526"></a>
+<figure style="margin:0"><a href="assets/img/af_agent.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/af_agent.jpg" alt="AlpineFlow 的 Agent 架构图：意图解析、三个并行 Agent、工具与知识层、生成 Agent" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain" loading="lazy" decoding="async" width="1600" height="1600"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. 06-A — Agent Architecture</figcaption></figure>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">06</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">AlpineFlow</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">高速公路交通流量预测与 Agent 辅助系统</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;color:#D9B77E;margin:14px 0 0">Weekend peaks are a calendar, not a surprise.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">机器学习</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Agent / LLM</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">面向慕尼黑—萨尔茨堡方向 A8 东段与 A93 南段阿尔卑斯走廊的长程、可解释交通预测。从交通数据清洗、特征工程、模型训练到 Agent 应用集成与部署端到端完成；用户可以用自然语言查询路况与预测，并得到「哪个小时出发真正省时间」的建议。Autobahn Hackathon 作品。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">Agent 架构</span>：用户问题带着人设进入 IntentParser + Orchestrator，被并行分发给 ForecastAgent、ContextAgent、SearchAgent；最后由 GenerationAgent 汇总成一条可解释的出行建议。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">预测模型</span>：读取 <span style="color:#D9B77E;font-weight:500">60+</span> 特征（历史、日历、节假日、天气、站点），输出带 P10–P90 区间的流量预测。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">三个界面</span>：拥堵日历、实时走廊地图、出行计划（所选时段对比全天，早走能省几分钟）。</p>
+</div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:13px;line-height:1.9;margin:26px 0 0;text-transform:none;letter-spacing:.06em">团队：Hanyan Chen · Kerui Ren · Linhan Li · Xiansheng Huang · Yiru Li</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://github.com/ForeverTTT/Autobahn-hackathon" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#" data-lb-first hidden style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-07" data-cat="ml" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;align-items:center">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<a href="assets/img/tiny.jpg" data-lb style="display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/tiny.jpg" alt="TinyML 警报声源方向识别的混淆矩阵：准确率 82.5%，F1 83.5%" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1060" height="673"></a>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">07</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">嵌入式机器学习警报声源方向识别</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">TinyML · EESTEC Challenge</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">机器学习</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">面向嵌入式设备上的警报声源方向识别，构建「数据采集 → DSP 特征提取 → 深度学习训练 → INT8 量化 → C 代码生成 → 芯片部署 → 实时推理」的端到端 TinyML 系统。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">采集与特征</span>：双麦克风阵列采集不同方向的警报声；FFT + Log-Mel Spectrogram 提取时频特征。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">模型</span>：轻量级 Conv1D 网络做五分类方向识别。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">部署</span>：针对 PSoC Edge CM55 做模型压缩和 INT8 推理优化；用 DEEPCRAFT Studio 生成 C/C++ 推理代码并烧录至开发板。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">结果</span>：测试集准确率 <span style="color:#D9B77E;font-weight:500">82.5%</span>，F1 <span style="color:#D9B77E;font-weight:500">83.5%</span>。</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://github.com/ForeverTTT/EESTEC_Challenge" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-08" data-cat="fullstack" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;flex-direction:row-reverse;align-items:center">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<a href="assets/img/food.jpg" data-lb style="display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)"><img src="assets/img/food.jpg" alt="慕尼黑美食地图小程序的三张手机截图" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1154" height="680"></a>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">08</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">慕尼黑美食地图</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">微信小程序</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">全栈产品</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">面向在慕尼黑生活的华人用户的本地餐厅发现与推荐小程序，降低在陌生城市寻找中餐及本地餐厅的信息获取成本。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">结构化美食地图</span>：围绕餐厅分类、菜系、价格、营业时间、交通信息组织数据。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">完整用户闭环</span>：餐厅详情、收藏、浏览历史，以及微信好友 / 朋友圈分享。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">端到端实现</span>：微信小程序原生框架 JavaScript + 本地 Storage + 云资源。</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://github.com/ForeverTTT/munich-food-map-1.0.0-released" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<div data-research-head style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 24px;padding-top:56px;border-top:1px solid rgba(233,238,247,.1)">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:clamp(34px,4vw,56px);margin:0">研究项目</h2>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">主图取自论文原图</span>
+</div>
+
+<article id="work-r1" data-cat="research agent" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;margin-top:-70px">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<figure style="margin:0"><a href="assets/img/fig_mad.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/fig_mad.jpg" alt="MAD-RAG 框架总览：上半部分是双图谱构建，下半部分是两条多智能体检索管线" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="2000" height="1051"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. R1-A — Agent Architecture（论文 Figure 1）<span data-lb-more></span></figcaption></figure>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">R1</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">MAD-RAG</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">双管线多智能体 GraphRAG · Siemens</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">研究</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Agent / LLM</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">传统 RAG 擅长非结构化文本，却抓不住结构化数据里的关系；GraphRAG 类方法补上了这一块，但会漏掉隐含关系，数据库一更新还要重建整张图。MAD-RAG 从数据库分别构建语义图谱和结构图谱，让专门的智能体分两条管线检索、再跨管线汇总。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">第一阶段 · 双知识图谱构建</span>：抽取「实体—描述」与「属性类型—属性」建成结构知识图谱；同时把文档切块，由大模型抽取实体与关系并向量化，建成带向量索引的语义知识图谱。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">第二阶段 · 多智能体检索</span>：Query Router 判断问题类型。结构管线：Entity Manager → Cypher Writer → Cypher Executor → Answer Formulator；语义管线：Orchestrator → Retriever → Answer Generator。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">跨管线增强</span>：结构管线的结果回灌到语义管线，保证结构事实正确的同时保持语义完整。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">支持增量更新图谱</span>，不必整图重建。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">结果</span>：9 项指标平均超过 5 个 RAG 基线约 <span style="color:#D9B77E;font-weight:500">50%</span>；在 5 个前沿大模型上表现一致。</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://openreview.net/forum?id=DCnMNhz8hZ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">OpenReview <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#paper-madrag" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">论文 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-r2" data-cat="research ml" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start;flex-direction:row-reverse">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<figure style="margin:0"><a href="assets/img/vit_arch.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/vit_arch.jpg" alt="基于 Vision Transformer 的超分辨率模型结构图" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1517" height="889"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. R2-A — Model Architecture</figcaption></figure>
+<figure style="margin:0"><a href="assets/img/vit_result.jpg" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/vit_result.jpg" alt="重建结果：低分辨率输入、高分辨率真值、重建结果与像素值直方图" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1585" height="396"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. R2-B — Reconstruction · Nu621P2 · 2020-09-01</figcaption></figure>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">R2</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">基于 Vision Transformer 的遥感影像超分辨率重建</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0">2025.04 — 2025.08 · 成绩 <span style="color:#D9B77E">1.0</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">研究</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">机器学习</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">把低分辨率的微波遥感影像重建成高分辨率影像，用于更精细的地表监测。TUM 地球观测数据科学教席的项目。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">模型</span>：低分辨率影像与条件影像一起切成图块，经线性投影送入 Vision Transformer，再投影回图像空间；除位置嵌入外，还加入对比嵌入与旋转嵌入。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">数据</span>：遥感数据预处理与清洗，实现多源遥感数据融合。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">迁移学习</span>：在多区域、多时序任务中开展空间与时间迁移学习训练。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">结果</span>：平均 PSNR 提升约 <span style="color:#D9B77E;font-weight:500">3 dB</span>，SSIM 提升 <span style="color:#D9B77E;font-weight:500">0.04–0.07</span>。</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://github.com/ForeverTTT/Integrating-Microwave-Remote-Sensing-Data-for-Enhanced-Monitoring-using-Deep-Learning" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#paper-vit" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">论文 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-r3" data-cat="research ml" style="display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start">
+<div style="flex:7 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<figure style="margin:0"><a href="assets/img/thesis_fw.png" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/thesis_fw.png" alt="影子模式框架图" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain" loading="lazy" decoding="async" width="906" height="540"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. R3-A — Shadow Mode Framework</figcaption></figure>
+<figure style="margin:0"><a href="assets/img/thesis_curve.png" data-lb style="background:#F4F5F7;padding:16px;border-radius:4px;box-sizing:border-box;display:block"><img src="assets/img/thesis_curve.png" alt="影子模式与普通训练的爆震率对比曲线" style="display:block;width:100%;height:auto" loading="lazy" decoding="async" width="1329" height="565"></a><figcaption style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin:10px 0 0">Fig. R3-B — Knocking Rate · Shadow Mode vs. Normal Training</figcaption></figure>
+</div>
+<div style="flex:5 1 360px;min-width:0">
+<p style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0">R3</p>
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7">影子模式下的深度强化学习在内燃机控制中的应用</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:12px 0 0">2024.03 — 2024.08 · 学士论文 · 成绩 <span style="color:#D9B77E">1.0</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">研究</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">机器学习</span></div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目介绍</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:15.5px">用强化学习训练内燃机控制器，在提高发动机效率的同时把爆震率压在很低的水平；并用「影子模式」让训练过程本身更安全。导师 Prof. Matthias Althoff。</p>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;margin:34px 0 12px">项目要点</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">环境模型</span>：基于 PyTorch 用监督学习训练环境模型，用 OpenAI Gym 设计模拟发动机动态的交互环境，并构建多个基线控制器。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">控制器</span>：用 DDPG、SAC 等算法训练，爆震率控制在 <span style="color:#D9B77E;font-weight:500">2%</span> 左右，发动机效率比传统控制器高 <span style="color:#D9B77E;font-weight:500">5%–15%</span>。</p>
+<p style="font-size:15px;line-height:1.75;color:#C5CCDA;margin:0;padding-left:18px;position:relative;text-wrap:pretty"><span aria-hidden="true" style="position:absolute;left:0;top:11px;width:5px;height:5px;background:#566079"></span><span style="color:#E9EEF7;font-weight:500">影子模式</span>：RL agent 与基线 agent 同时给出动作，由影子模式决定实际执行哪一个；可减少约 <span style="color:#D9B77E;font-weight:500">40%</span> 的爆震事件。</p>
+</div>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:13px;line-height:1.9;margin:26px 0 0;text-transform:none;letter-spacing:.06em">PyTorch · OpenAI Gymnasium · Stable Baselines 3 · TensorBoard</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin-top:22px">
+<a href="https://github.com/ForeverTTT/Reinforcement-Learning-in-Shadow-Mode-for-Combustion-Engine-Control" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#paper-thesis" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7">论文 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+</div>
+
+<div style="margin-top:150px;padding-top:36px;border-top:1px solid rgba(233,238,247,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;align-items:center">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">更多在 GitHub</span>
+<a href="https://github.com/ForeverTTT" target="_blank" rel="noopener" style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:clamp(20px,5.6vw,34px);color:#E9EEF7;max-width:100%;min-height:44px;display:inline-flex;align-items:center;gap:14px">github.com/ForeverTTT <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="life" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;padding:120px 0 150px">
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">07 / Life</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Back on the ground</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 64px">
+<div style="flex:1 1 420px;min-width:0">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7">研究之外</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0">Beyond the field.</p>
+</div>
+<div style="flex:0 1 420px;min-width:0">
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;font-size:19px;color:#E9EEF7">唱歌、滑雪、摄影。代码写久了，就去山上待一会儿。</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px"><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Singing</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Ski</span><span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;padding:6px 10px;border:1px solid rgba(233,238,247,.16);border-radius:2px;color:#8B96AB;white-space:nowrap">Photography</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:48px 56px;margin-top:100px;padding:0 12px">
+<figure style="margin:0;flex:0 1 330px;transform:rotate(-2deg);background:#F4F5F7;box-sizing:border-box;padding:12px 12px 14px;border-radius:2px;box-shadow:0 30px 60px rgba(0,0,0,.55)">
+<div style="aspect-ratio:3 / 4;overflow:hidden"><img src="assets/img/venice.jpg" alt="威尼斯运河边" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%" loading="lazy" decoding="async" width="889" height="1600"></div>
+<figcaption style="display:flex;justify-content:space-between;margin-top:12px;font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;color:#3B4254"><span>Venezia</span><span>01</span></figcaption>
+</figure>
+<figure style="margin:76px 0 0;flex:0 1 300px;transform:rotate(1.6deg);background:#F4F5F7;box-sizing:border-box;padding:12px 12px 14px;border-radius:2px;box-shadow:0 30px 60px rgba(0,0,0,.55)">
+<div style="aspect-ratio:3 / 4;overflow:hidden"><img src="assets/img/ski.jpg" alt="雪山前的滑雪照" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%" loading="lazy" decoding="async" width="764" height="1259"></div>
+<figcaption style="display:flex;justify-content:space-between;margin-top:12px;font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;color:#3B4254"><span>Dolomiti</span><span>02</span></figcaption>
+</figure>
+<figure style="margin:18px 0 0;flex:0 1 360px;transform:rotate(-1deg);background:#F4F5F7;box-sizing:border-box;padding:12px 12px 14px;border-radius:2px;box-shadow:0 30px 60px rgba(0,0,0,.55)">
+<div style="aspect-ratio:3 / 4;overflow:hidden"><img src="assets/img/paris.jpg" alt="巴黎埃菲尔铁塔下" style="display:block;width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async" width="1200" height="1600"></div>
+<figcaption style="display:flex;justify-content:space-between;margin-top:12px;font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;color:#3B4254"><span>Paris</span><span>03</span></figcaption>
+</figure>
+</div>
+
+<a href="https://www.xiaohongshu.com/user/profile/5fc10277000000000101c588" target="_blank" rel="noopener" style="background:rgba(17,26,46,.72);border:1px solid rgba(233,238,247,.08);border-radius:4px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:26px 32px;margin-top:110px;color:#E9EEF7">
+<span aria-hidden="true" style="flex:0 0 52px;height:52px;border-radius:12px;border:1px solid rgba(233,238,247,.2);display:flex;align-items:center;justify-content:center;font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:15px;color:#E9EEF7;line-height:1.1;text-align:center">小红<br>书</span>
+<span style="flex:1 1 320px;min-width:0">
+<span style="display:block;font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-size:24px">在小红书看更多日常</span>
+<span style="display:block;font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;margin-top:8px;text-transform:none;letter-spacing:.04em;word-break:break-all">xiaohongshu.com/user/profile/5fc10277000000000101c588</span>
+</span>
+<span aria-hidden="true" style="font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300;font-size:38px;color:#D9B77E">→</span>
+</a>
+</div>
+</div>
+</section>
+
+<section id="twin" class="sec">
+<div class="bgfull-twin" style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;min-height:900px;display:flex;flex-direction:column;background-position:58% center">
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.86) 0%,rgba(5,7,13,.5) 34%,rgba(5,7,13,0) 56%)"></div>
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:120px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">08 / Twin</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Point Cloud · ±8°</span>
+</div>
+
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:40px">
+<div style="max-width:410px">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7">数字分身</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0;color:#D9B77E;font-size:13px;letter-spacing:.22em;white-space:nowrap">A version of me you can talk to.</p>
+<p style="font-size:17px;line-height:1.75;color:#C5CCDA;margin:0;text-wrap:pretty;margin-top:34px">正在训练中。它会读过我写的每一篇论文，记得我做过的每一个项目，也知道我周末去了哪座山。</p>
+<p style="display:flex;align-items:center;gap:14px;margin:40px 0 0;font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;color:#C5CCDA">
+<span aria-hidden="true" style="display:inline-flex;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#E8845C"></span><span style="width:7px;height:7px;border-radius:50%;background:#E8845C;opacity:.6"></span><span style="width:7px;height:7px;border-radius:50%;background:#E8845C;opacity:.3"></span></span>
+Coalescing <span style="color:#566079">——</span> 敬请期待
+</p>
+</div>
+</div>
+
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;padding-bottom:64px">
+<form style="display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto;padding:8px 8px 8px 24px;background:rgba(10,15,28,.78);border:1px solid rgba(233,238,247,.14);border-radius:4px">
+<label for="twin-ask" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">向数字分身提问</label>
+<input id="twin-ask" type="text" disabled placeholder="问我点什么……（即将开放）" style="flex:1;min-width:0;height:48px;background:transparent;border:0;outline:0;color:#8B96AB;font-size:16px;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:10px;white-space:nowrap">Coming Soon</span>
+<button type="button" disabled aria-label="发送（即将开放）" style="flex:0 0 48px;height:48px;border-radius:2px;border:1px solid rgba(233,238,247,.14);background:rgba(233,238,247,.05);color:#7E89A0;font-size:18px">↑</button>
+</form>
+</div>
+</div>
+</section>
+
+<section id="contact" class="sec">
+<div style="width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;min-height:900px;display:flex;flex-direction:column;background-position:center 58%">
+<canvas class="gl" data-bh="far" aria-hidden="true"></canvas>
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:72px">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">09 / Contact</span>
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0">Receding</span>
+</div>
+
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:56px">
+<h2 style="font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400;font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7;font-size:clamp(40px,5.4vw,78px)">一起做点<span style="color:#D9B77E">会思考</span>的东西。</h2>
+<p style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0">Let's build something that thinks together.</p>
+<div aria-hidden="true" style="flex:1 1 150px;min-height:150px"></div>
+<button type="button" data-copy="lilinhan2021@163.com" style="display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px;font-size:14px;letter-spacing:.04em;box-sizing:border-box;min-height:60px;padding:0 34px;font-size:19px;background:rgba(5,7,13,.6);cursor:pointer;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;letter-spacing:.02em">lilinhan2021@163.com <span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:10px;color:#D9B77E;margin-left:8px">点击复制</span></button>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 52px;margin-top:40px">
+<a href="https://github.com/ForeverTTT" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7;font-size:16px">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://www.linkedin.com/in/linhan-li-027baa26b" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7;font-size:16px">LinkedIn <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://www.xiaohongshu.com/user/profile/5fc10277000000000101c588" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#C5CCDA;font-size:14px;letter-spacing:.02em;color:#E9EEF7;font-size:16px">小红书 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+
+<div style="max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative;width:100%;padding-top:56px;padding-bottom:34px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding-top:22px;border-top:1px solid rgba(233,238,247,.1)">
+<span style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px">© 2026 Linhan Li · 上海 → 慕尼黑 → 深圳</span>
+<span style="display:inline-flex;gap:28px"><button type="button" data-replay style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;color:#C5CCDA;min-height:44px;background:transparent;border:0;cursor:pointer;padding:0">重播片头</button><a href="#hero" style="font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0;font-size:11px;color:#C5CCDA;min-height:44px;display:inline-flex;align-items:center">回到顶部 ↑</a></span>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="图片查看" hidden>
+<div class="lb-top">
+<p id="lb-cap"></p>
+<div class="lb-tools">
+<span id="lb-count"></span>
+<button type="button" id="lb-out" aria-label="缩小">−</button>
+<span id="lb-zoom">100%</span>
+<button type="button" id="lb-in" aria-label="放大">+</button>
+<button type="button" id="lb-close" aria-label="关闭">✕</button>
+</div>
+</div>
+<div class="lb-stage">
+<button type="button" id="lb-prev" aria-label="上一张">←</button>
+<div id="lb-view"><img id="lb-img" alt=""></div>
+<button type="button" id="lb-next" aria-label="下一张">→</button>
+</div>
+<p class="lb-hint">滚轮缩放 · 拖拽平移 · Esc 关闭</p>
+</div>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

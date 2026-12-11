@@ -1,0 +1,103 @@
+<div style="[[root]];padding:120px 0 150px">
+<div style="[[c]]">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="[[mono]]">03 / Experience</span>
+<span style="[[mono]]">2023 — 2026</span>
+</div>
+<h1 style="[[h2]]">工作经历</h1>
+<p style="[[sub]]">Where the work happened.</p>
+
+<div style="display:flex;flex-direction:column;gap:40px;margin-top:96px">
+
+<article id="exp-siemens" style="[[card]];display:flex;flex-wrap:wrap;overflow:hidden">
+<div style="flex:5 1 380px;min-height:420px;position:relative"><img src="[[img:siemens]]" alt="Siemens Technology Center Garching，楼顶并列着 TUM 与 SIEMENS 的标志" style="[[img]];position:absolute;inset:0;object-position:42% 20%"></div>
+<div style="flex:7 1 480px;min-width:0;padding:40px 44px 36px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="[[tag]];color:#D9B77E;border-color:rgba(217,183,126,.5)">Research Intern</span>
+</div>
+<h2 style="[[song]];font-size:32px;line-height:1.25;margin:28px 0 0">西门子股份公司 <span style="[[serif]];font-size:30px;color:#8B96AB">Siemens AG</span></h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">生成式人工智能应用实习生（研究型）</p>
+<p style="[[mono]];margin:12px 0 0">2026.02 — 2026.08 · Garching, Munich</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>主导构建基于 <span style="[[g]]">Graph RAG 与 Neo4j</span> 的复杂知识检索系统。针对 <span style="[[g]]">10K+</span> 异构软件文档设计完整的知识抽取管线；引入大模型驱动的实体消歧与对齐机制，实体链接准确率提升至 <span style="[[g]]">92%+</span>，支撑复杂的多跳推理查询。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>基于 <span style="[[g]]">LangGraph 状态机</span>设计 Multi-Agent 工作流，实现基于意图的自主任务拆解和动态路由；通过条件边与断点恢复、动态上下文裁剪与摘要，解决长链路任务的上下文溢出与 Agent 死循环。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>基于 <span style="[[g]]">RAGAS、DeepEval</span> 搭建覆盖「检索—规划—生成」全链路的自动化评测体系。Context Precision、Recall、F1、EM 等指标较 Baseline 提升 <span style="[[g]]">18%–30%</span>；通过 Trace 分析将无效工具循环降低约 <span style="[[g]]">30%</span>。</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(233,238,247,.08)">
+<span style="[[mono]];margin-right:8px">产出</span>
+<a href="#paper-agent4re" style="[[tag]];color:#C5CCDA">Agent4RE · ACM POVC '26</a><a href="#paper-madrag" style="[[tag]];color:#C5CCDA">MAD-RAG</a><a href="#paper-seta" style="[[tag]];color:#C5CCDA">SETA</a><a href="#patents" style="[[tag]];color:#C5CCDA">3 项专利</a>
+</div>
+</div>
+</article>
+
+<article id="exp-mercura" style="[[card]];display:flex;flex-wrap:wrap;overflow:hidden">
+<div style="flex:5 1 380px;min-height:420px;position:relative"><img src="[[img:mercura]]" alt="蓝调时刻亮着灯的办公楼" style="[[img]];position:absolute;inset:0;object-position:50% 62%"></div>
+<div style="flex:7 1 480px;min-width:0;padding:40px 44px 36px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="[[tag]]">AI Engineering</span>
+</div>
+<h2 style="[[song]];font-size:32px;line-height:1.25;margin:28px 0 0">Mercura AI <span style="font-family:inherit;font-weight:500;font-size:16px;color:#8B96AB;letter-spacing:.04em">硅谷初创公司</span></h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">AI 软件开发实习生</p>
+<p style="[[mono]];margin:12px 0 0">2025.09 — 2025.11</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>负责 RAG 全链路数据工程与 Agent 上下文组装优化。设计数据抓取与精细化清洗管线；实现<span style="[[g]]">分层记忆机制</span>（短期滑动窗口 + 长期向量归档），降低 <span style="[[g]]">30%</span> Token 开销，同时缓解长对话幻觉。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>基于 Transformer 架构微调<span style="[[g]]">双塔 Embedding 与 Cross-Encoder 重排序模型</span>，引入 InfoNCE Loss 与 Hard Negative Mining，核心业务模型召回率达到 <span style="[[g]]">90%+</span>。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>基于 HuggingFace Endpoint 部署大模型微服务，实现 SSE 流式输出与标准化 API 集成；用 Neo4j 完成图谱落库与可视化看板，支持跨域知识检索与实体路径追溯。</p>
+</div>
+</div>
+</article>
+
+<article id="exp-infineon" style="[[card]];display:flex;flex-wrap:wrap;overflow:hidden">
+<div style="flex:5 1 380px;min-height:400px;position:relative"><img src="[[img:infineon]]" alt="英飞凌园区建筑与楼顶的 infineon 标志" style="[[img]];position:absolute;inset:0;object-position:30% 50%"></div>
+<div style="flex:7 1 480px;min-width:0;padding:40px 44px 36px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="[[tag]]">CI/CD</span>
+</div>
+<h2 style="[[song]];font-size:32px;line-height:1.25;margin:28px 0 0">英飞凌科技 <span style="[[serif]];font-size:30px;color:#8B96AB">Infineon Technologies AG</span></h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">软件测试与持续集成部署实习生</p>
+<p style="[[mono]];margin:12px 0 0">2025.03 — 2025.09 · Munich</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>使用 Jenkins 构建自动化部署管线，上线效率提升 <span style="[[g]]">40%</span>，版本交付周期缩短约 <span style="[[g]]">25%</span>。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>利用 Tessy 与 Ceedling 编写与执行单元测试，测试覆盖率提升至 <span style="[[g]]">95%</span> 以上，缺陷率降低 <span style="[[g]]">20%</span>。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>维护 GitLab 仓库与 CI/CD 流程，参与软件版本迁移与回归测试。</p>
+</div>
+</div>
+</article>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px">
+<article style="[[card]];flex:1 1 440px;min-width:0;padding:40px 44px 36px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="[[tag]]">Teaching</span>
+</div>
+<p style="[[serif]];font-size:104px;line-height:1;margin:36px 0 0;color:#D9B77E">1000+</p>
+<p style="[[mono]];margin:10px 0 0">覆盖学生</p>
+<h2 style="[[song]];font-size:28px;line-height:1.3;margin:32px 0 0">慕尼黑工业大学 · 课程助教</h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">《算法与数据结构》《人工智能导论》</p>
+<p style="[[mono]];margin:12px 0 0">2023.10 — 2024.09</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:24px">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>独立设计 12 周课程内容，涵盖动态规划、数据结构、图论等核心算法，覆盖 <span style="[[g]]">100+</span> 学生，课程满意度 <span style="[[g]]">4.8 / 5.0</span>。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>主导设计 Python 编程项目（贝叶斯网络推理、约束满足问题等），为 <span style="[[g]]">1000+</span> 学生提供代码模板与单元测试用例，题库复用率 <span style="[[g]]">40%</span>。</p>
+</div>
+</article>
+
+<article style="[[card]];flex:1 1 440px;min-width:0;padding:40px 44px 36px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<span style="[[tag]]">Lab</span>
+</div>
+<p style="[[serif]];font-size:104px;line-height:1;margin:36px 0 0;color:#D9B77E">−30%</p>
+<p style="[[mono]];margin:10px 0 0">接口 P99 延迟</p>
+<h2 style="[[song]];font-size:28px;line-height:1.3;margin:32px 0 0">慕尼黑工业大学 · 云软件工程实验室</h2>
+<p style="font-size:16px;color:#E9EEF7;margin:8px 0 0">单元测试 · 系统性能</p>
+<p style="[[mono]];margin:12px 0 0">2023.10 — 2024.02 · 成绩 <span style="color:#D9B77E">1.0</span></p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:24px">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>负责大规模 Java 系统的性能诊断，基于 Async Profiler 定位 CPU / 内存热点，重构核心模块并引入 LRU 缓存与策略模式。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>建立单元测试 + Mock 测试质量门禁；应用生成式大模型改进 Codamosa 工具，测试通过率维持 <span style="[[g]]">100%</span>。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span>集成 Address Sanitizer 与静态分析工具到 CI Pipeline，提前发现内存泄漏与未定义行为。</p>
+</div>
+<a href="https://github.com/ForeverTTT/AsyncProfiler" style="[[lnk]];margin-top:14px;color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</article>
+</div>
+
+</div>
+</div>
+</div>

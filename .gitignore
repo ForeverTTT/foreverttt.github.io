@@ -8,3 +8,10 @@ vendor/
 Gemfile.lock
 
 .DS_Store
+
+# source material: paper PDFs, resume, ID photo. Never publish.
+assets/资料/
+
+# local tooling
+.claude/
+__pycache__/

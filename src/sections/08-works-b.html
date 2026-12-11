@@ -1,0 +1,199 @@
+<div style="[[root]];padding:170px 0 160px">
+<div style="[[c]]">
+
+
+<div style="display:flex;flex-direction:column;gap:170px">
+
+<article id="work-05" data-cat="fullstack" style="[[proj]];align-items:center">
+<div style="[[media]];flex:8 1 560px">
+<a href="#lightbox" style="[[shot]]"><img src="[[img:sv_title]]" alt="德区留子生存模拟器标题画面：雪中的红色 S-Bahn" style="display:block;width:100%;height:auto"></a>
+</div>
+<div style="[[text]];flex:4 1 340px">
+<p style="[[no]];font-weight:400">05</p>
+<h2 style="[[pt]]">德区留子生存模拟器</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">互动剧情游戏</p>
+<p style="[[slo]];font-style:normal;[[song]];font-size:21px">你能挺到毕业吗？</p>
+<div style="[[tags]]"><span style="[[tag]]">全栈产品</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">面向海外留学生真实生活场景，独立构思并全栈开发的沉浸式互动剧情游戏。把学业、经济、签证、住房、社交抽象为动态变化的游戏状态——在这里重新经历（或提前预演）那段充满德铁延误、外管局噩梦和硬面包的留德岁月。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">多维状态系统</span>：ECTS、Money、Sanity 三条数值随选择动态变化。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">非线性剧情</span>：剧情分支 + 地图节点回溯机制，用户的选择驱动剧情演化。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">AI 场景内容生成</span>，以及本地持久化存档。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">传播</span>：发布帖最高单平台浏览 <span style="[[g]]">25,000+</span>，分享 <span style="[[g]]">2,200+</span>。</p>
+</div>
+<p style="[[stack]]">TypeScript · Vite · Node.js</p>
+<div style="[[links]]">
+<a href="https://github.com/ForeverTTT/survive_in_germany" style="[[wl]]">GitHub 游戏 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://github.com/ForeverTTT/survive-in-germany-map-frontend" style="[[wl]]">GitHub 地图前端 <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#lightbox" style="[[wl]]">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-06" data-cat="agent fullstack" style="[[proj]];flex-direction:row-reverse">
+<div style="[[media]]">
+<a href="#lightbox" style="[[shot]]"><img src="[[img:af_hero]]" alt="AlpineFlow 标题页" style="display:block;width:100%;height:auto"></a>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:af_agent]]" alt="AlpineFlow 的 Agent 架构图：意图解析、三个并行 Agent、工具与知识层、生成 Agent" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain"></a><figcaption style="[[cap]]">Fig. 06-A — Agent Architecture</figcaption></figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">06</p>
+<h2 style="[[pt]]">AlpineFlow</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">高速公路交通流量预测与 Agent 辅助系统</p>
+<p style="[[slo]]">Weekend peaks are a calendar, not a surprise.</p>
+<div style="[[tags]]"><span style="[[tag]]">机器学习</span><span style="[[tag]]">Agent / LLM</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">面向慕尼黑—萨尔茨堡方向 A8 东段与 A93 南段阿尔卑斯走廊的长程、可解释交通预测。从交通数据清洗、特征工程、模型训练到 Agent 应用集成与部署端到端完成；用户可以用自然语言查询路况与预测，并得到「哪个小时出发真正省时间」的建议。Autobahn Hackathon 作品。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">Agent 架构</span>：用户问题带着人设进入 IntentParser + Orchestrator，被并行分发给 ForecastAgent、ContextAgent、SearchAgent；最后由 GenerationAgent 汇总成一条可解释的出行建议。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">预测模型</span>：读取 <span style="[[g]]">60+</span> 特征（历史、日历、节假日、天气、站点），输出带 P10–P90 区间的流量预测。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">三个界面</span>：拥堵日历、实时走廊地图、出行计划（所选时段对比全天，早走能省几分钟）。</p>
+</div>
+<p style="[[stack]]">团队：Hanyan Chen · Kerui Ren · Linhan Li · Xiansheng Huang · Yiru Li</p>
+<div style="[[links]]">
+<a href="https://github.com/ForeverTTT/Autobahn-hackathon" style="[[wl]]">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#lightbox" style="[[wl]]">更多图 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-07" data-cat="ml" style="[[proj]];align-items:center">
+<div style="[[media]]">
+<a href="#lightbox" style="[[shot]]"><img src="[[img:tiny]]" alt="TinyML 警报声源方向识别的混淆矩阵：准确率 82.5%，F1 83.5%" style="display:block;width:100%;height:auto"></a>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">07</p>
+<h2 style="[[pt]]">嵌入式机器学习警报声源方向识别</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">TinyML · EESTEC Challenge</p>
+<div style="[[tags]]"><span style="[[tag]]">机器学习</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">面向嵌入式设备上的警报声源方向识别，构建「数据采集 → DSP 特征提取 → 深度学习训练 → INT8 量化 → C 代码生成 → 芯片部署 → 实时推理」的端到端 TinyML 系统。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">采集与特征</span>：双麦克风阵列采集不同方向的警报声；FFT + Log-Mel Spectrogram 提取时频特征。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">模型</span>：轻量级 Conv1D 网络做五分类方向识别。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">部署</span>：针对 PSoC Edge CM55 做模型压缩和 INT8 推理优化；用 DEEPCRAFT Studio 生成 C/C++ 推理代码并烧录至开发板。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：测试集准确率 <span style="[[g]]">82.5%</span>，F1 <span style="[[g]]">83.5%</span>。</p>
+</div>
+<div style="[[links]]">
+<a href="https://github.com/ForeverTTT/EESTEC_Challenge" style="[[wl]]">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-08" data-cat="fullstack" style="[[proj]];flex-direction:row-reverse;align-items:center">
+<div style="[[media]]">
+<a href="#lightbox" style="[[shot]]"><img src="[[img:food]]" alt="慕尼黑美食地图小程序的三张手机截图" style="display:block;width:100%;height:auto"></a>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">08</p>
+<h2 style="[[pt]]">慕尼黑美食地图</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">微信小程序</p>
+<div style="[[tags]]"><span style="[[tag]]">全栈产品</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">面向在慕尼黑生活的华人用户的本地餐厅发现与推荐小程序，降低在陌生城市寻找中餐及本地餐厅的信息获取成本。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结构化美食地图</span>：围绕餐厅分类、菜系、价格、营业时间、交通信息组织数据。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">完整用户闭环</span>：餐厅详情、收藏、浏览历史，以及微信好友 / 朋友圈分享。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">端到端实现</span>：微信小程序原生框架 JavaScript + 本地 Storage + 云资源。</p>
+</div>
+<div style="[[links]]">
+<a href="https://github.com/ForeverTTT/munich-food-map-1.0.0-released" style="[[wl]]">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<div data-research-head style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 24px;padding-top:56px;border-top:1px solid rgba(233,238,247,.1)">
+<h2 style="[[song]];font-size:clamp(34px,4vw,56px);margin:0">研究项目</h2>
+<span style="[[mono]]">主图取自论文原图</span>
+</div>
+
+<article id="work-r1" data-cat="research agent" style="[[proj]];margin-top:-70px">
+<div style="[[media]]">
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:fig_mad]]" alt="MAD-RAG 框架总览：上半部分是双图谱构建，下半部分是两条多智能体检索管线" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R1-A — Agent Architecture（论文 Figure 1）· 另有 3 张 →</figcaption></figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">R1</p>
+<h2 style="[[pt]]">MAD-RAG</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">双管线多智能体 GraphRAG · Siemens</p>
+<div style="[[tags]]"><span style="[[tag]]">研究</span><span style="[[tag]]">Agent / LLM</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">传统 RAG 擅长非结构化文本，却抓不住结构化数据里的关系；GraphRAG 类方法补上了这一块，但会漏掉隐含关系，数据库一更新还要重建整张图。MAD-RAG 从数据库分别构建语义图谱和结构图谱，让专门的智能体分两条管线检索、再跨管线汇总。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">第一阶段 · 双知识图谱构建</span>：抽取「实体—描述」与「属性类型—属性」建成结构知识图谱；同时把文档切块，由大模型抽取实体与关系并向量化，建成带向量索引的语义知识图谱。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">第二阶段 · 多智能体检索</span>：Query Router 判断问题类型。结构管线：Entity Manager → Cypher Writer → Cypher Executor → Answer Formulator；语义管线：Orchestrator → Retriever → Answer Generator。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">跨管线增强</span>：结构管线的结果回灌到语义管线，保证结构事实正确的同时保持语义完整。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">支持增量更新图谱</span>，不必整图重建。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：9 项指标平均超过 5 个 RAG 基线约 <span style="[[g]]">50%</span>；在 5 个前沿大模型上表现一致。</p>
+</div>
+<div style="[[links]]">
+<a href="https://openreview.net/forum?id=DCnMNhz8hZ" style="[[wl]]">OpenReview <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#paper-madrag" style="[[wl]]">论文 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-r2" data-cat="research ml" style="[[proj]];flex-direction:row-reverse">
+<div style="[[media]]">
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:vit_arch]]" alt="基于 Vision Transformer 的超分辨率模型结构图" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R2-A — Model Architecture</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:vit_result]]" alt="重建结果：低分辨率输入、高分辨率真值、重建结果与像素值直方图" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R2-B — Reconstruction · Nu621P2 · 2020-09-01</figcaption></figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">R2</p>
+<h2 style="[[pt]]">基于 Vision Transformer 的遥感影像超分辨率重建</h2>
+<p style="[[mono]];margin:12px 0 0">2025.04 — 2025.08 · 成绩 <span style="color:#D9B77E">1.0</span></p>
+<div style="[[tags]]"><span style="[[tag]]">研究</span><span style="[[tag]]">机器学习</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">把低分辨率的微波遥感影像重建成高分辨率影像，用于更精细的地表监测。TUM 地球观测数据科学教席的项目。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">模型</span>：低分辨率影像与条件影像一起切成图块，经线性投影送入 Vision Transformer，再投影回图像空间；除位置嵌入外，还加入对比嵌入与旋转嵌入。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">数据</span>：遥感数据预处理与清洗，实现多源遥感数据融合。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">迁移学习</span>：在多区域、多时序任务中开展空间与时间迁移学习训练。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：平均 PSNR 提升约 <span style="[[g]]">3 dB</span>，SSIM 提升 <span style="[[g]]">0.04–0.07</span>。</p>
+</div>
+<div style="[[links]]">
+<a href="https://github.com/ForeverTTT/Integrating-Microwave-Remote-Sensing-Data-for-Enhanced-Monitoring-using-Deep-Learning" style="[[wl]]">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#paper-vit" style="[[wl]]">论文 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-r3" data-cat="research ml" style="[[proj]]">
+<div style="[[media]]">
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:thesis_fw]]" alt="影子模式框架图" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain"></a><figcaption style="[[cap]]">Fig. R3-A — Shadow Mode Framework</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:thesis_curve]]" alt="影子模式与普通训练的爆震率对比曲线" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R3-B — Knocking Rate · Shadow Mode vs. Normal Training</figcaption></figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">R3</p>
+<h2 style="[[pt]]">影子模式下的深度强化学习在内燃机控制中的应用</h2>
+<p style="[[mono]];margin:12px 0 0">2024.03 — 2024.08 · 学士论文 · 成绩 <span style="color:#D9B77E">1.0</span></p>
+<div style="[[tags]]"><span style="[[tag]]">研究</span><span style="[[tag]]">机器学习</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">用强化学习训练内燃机控制器，在提高发动机效率的同时把爆震率压在很低的水平；并用「影子模式」让训练过程本身更安全。导师 Prof. Matthias Althoff。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">环境模型</span>：基于 PyTorch 用监督学习训练环境模型，用 OpenAI Gym 设计模拟发动机动态的交互环境，并构建多个基线控制器。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">控制器</span>：用 DDPG、SAC 等算法训练，爆震率控制在 <span style="[[g]]">2%</span> 左右，发动机效率比传统控制器高 <span style="[[g]]">5%–15%</span>。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">影子模式</span>：RL agent 与基线 agent 同时给出动作，由影子模式决定实际执行哪一个；可减少约 <span style="[[g]]">40%</span> 的爆震事件。</p>
+</div>
+<p style="[[stack]]">PyTorch · OpenAI Gymnasium · Stable Baselines 3 · TensorBoard</p>
+<div style="[[links]]">
+<a href="https://github.com/ForeverTTT/Reinforcement-Learning-in-Shadow-Mode-for-Combustion-Engine-Control" style="[[wl]]">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#paper-thesis" style="[[wl]]">论文 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+</div>
+
+<div style="margin-top:150px;padding-top:36px;border-top:1px solid rgba(233,238,247,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;align-items:center">
+<span style="[[mono]]">更多在 GitHub</span>
+<a href="https://github.com/ForeverTTT" style="[[serif]];font-size:clamp(20px,5.6vw,34px);color:#E9EEF7;max-width:100%;min-height:44px;display:inline-flex;align-items:center;gap:14px">github.com/ForeverTTT <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</div>

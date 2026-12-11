@@ -1,0 +1,113 @@
+<div style="[[root]];padding:120px 0 150px">
+<div style="[[c]]">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:56px">
+<span style="[[mono]]">04 / Research</span>
+<span style="[[mono]]">5 Papers · 3 Patents</span>
+</div>
+<h1 style="[[h2]]">研究与发表</h1>
+<p style="[[sub]]">Papers, in their own figures.</p>
+
+<div style="margin-top:96px;border-top:1px solid rgba(233,238,247,.1)">
+
+<article id="paper-agent4re" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="#lightbox" style="[[plate]]"><img src="[[img:fig_a4re]]" alt="Agent4RE 系统总览：内层生成回路与外层重构回路" style="display:block;width:100%;height:auto"></a>
+<figcaption style="[[cap]]">Fig. 1 — System Overview · 另有 2 张 →</figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="[[mono]];font-size:11px;padding:6px 10px;background:#D9B77E;color:#05070D;border-radius:2px;font-weight:500">Published</span><span style="[[mono]]">2026</span></div>
+<h2 style="[[serif]];font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">Agent4RE: A Self-Refining Multi-agent Framework for End-to-End Software Requirements Engineering and Benchmarking</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0">Yongjian Tang, <span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span>, Thomas Runkler</p>
+<p style="[[mono]];margin:12px 0 0;line-height:1.8">ACM · POVC '26 · Munich · pp. 25–32</p>
+<p style="[[p]];font-size:16px;margin-top:18px;max-width:44em">一个带两层迭代改进回路的多智能体需求工程系统，并构建了首个端到端需求工程基准 RE-E2E；在 8 个大模型上，文本指标平均超过基线 <span style="[[g]]">8%</span>，LLM 评审与人工评分高出约 <span style="[[g]]">0.8</span> 分（4 分制）。</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px">
+<a href="https://doi.org/10.1145/3843779.3844634" style="[[lnk]];color:#E9EEF7">DOI <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://github.com/markustyj/Agent4RE_ASE-2026" style="[[lnk]];color:#E9EEF7">Code <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="paper-madrag" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="#lightbox" style="[[plate]]"><img src="[[img:fig_mad]]" alt="MAD-RAG 框架总览：双知识图谱构建与多智能体检索" style="display:block;width:100%;height:auto"></a>
+<figcaption style="[[cap]]">Fig. 1 — MAD-RAG Framework · 另有 3 张 →</figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="[[mono]];font-size:11px;padding:5px 10px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px">Under Review</span><span style="[[mono]]">Siemens AG</span></div>
+<h2 style="[[serif]];font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">MAD-RAG: Multi-agent GraphRAG with Dual Pipelines for Structural Information Retrieval</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0"><span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span>（一作）, Yongjian Tang, Steffen Klepke, Thomas Runkler</p>
+<p style="[[p]];font-size:16px;margin-top:18px;max-width:44em">从数据库分别构建语义知识图谱与结构知识图谱，由专门的智能体分两条管线检索并跨管线汇总；在结构化信息检索任务上，9 项评估指标平均超过 5 个 RAG 基线约 <span style="[[g]]">50%</span>，并在 5 个前沿大模型上表现一致。</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px">
+<a href="https://openreview.net/forum?id=DCnMNhz8hZ" style="[[lnk]];color:#E9EEF7">OpenReview <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="paper-seta" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="#lightbox" style="[[plate]]" data-lb-extra="[[img:fig_seta_arch]]|Fig. 2 — SETA 总体架构：A 至 F 六个模块"><img src="[[img:fig_seta_kg]]" alt="SETA 的仓库知识图谱示意：快照、包、文件、类、函数、方法、分支、测试与外部依赖九类节点，三种边分别表示 AST 结构、推断出的调用关系和实测覆盖" style="display:block;width:auto;max-width:100%;max-height:520px;height:auto;margin:0 auto"></a>
+<figcaption style="[[cap]]">Fig. 3 — Repository Knowledge Graph · 另有 3 张 →</figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="[[mono]];font-size:11px;padding:5px 10px;border:1px solid rgba(233,238,247,.3);color:#8B96AB;border-radius:2px">Manuscript</span><span style="[[mono]]">Siemens AG / TUM</span></div>
+<h2 style="[[serif]];font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">SETA: A Graph-Guided Self-Evolving Test Agent for Software Repositories</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0">Yongjian Tang, <span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span>, Thomas Runkler</p>
+<p style="[[p]];font-size:16px;margin-top:18px;max-width:44em">从带版本的代码知识图谱推导测试目标，经多级校验、失败引导修复与套件级精炼生成仓库级测试；在 ProjectTest 上达到 <span style="[[g]]">98.8%</span> 行覆盖、<span style="[[g]]">96.9%</span> 分支覆盖；增量维护只需约 <span style="[[g]]">1.9%</span> 的初始 Token。</p>
+</div>
+</article>
+
+<article id="paper-vit" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="#lightbox" style="[[plate]]"><img src="[[img:vit_arch]]" alt="基于 Vision Transformer 的超分辨率模型结构图" style="display:block;width:100%;height:auto"></a>
+<figcaption style="[[cap]]">Fig. — Model Architecture · 另有 1 张 →</figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="[[mono]];font-size:11px;padding:5px 10px;border:1px solid #D9B77E;color:#D9B77E;border-radius:2px">Under Review</span><span style="[[mono]]">TUM · Data Science in Earth Observation</span></div>
+<h2 style="[[serif]];font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">Integrating Microwave Remote Sensing Data for Enhanced Monitoring using Deep Learning</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0">Aziz Banna, <span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span>, Julian Schmitt, Yahya Hefnawi, Yueli Chen <span style="color:#8B96AB">· 同等贡献</span></p>
+<p style="[[p]];font-size:16px;margin-top:18px;max-width:44em">用 Vision Transformer 做多源遥感影像超分辨率重建，PSNR 平均提升约 <span style="[[g]]">3 dB</span>，并验证跨时间、跨区域的可迁移性。</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px">
+<a href="https://github.com/ForeverTTT/Integrating-Microwave-Remote-Sensing-Data-for-Enhanced-Monitoring-using-Deep-Learning" style="[[lnk]];color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+
+<article id="paper-thesis" style="display:flex;flex-wrap:wrap;gap:32px 56px;padding:56px 0;border-bottom:1px solid rgba(233,238,247,.1)">
+<figure style="flex:4 1 340px;min-width:0;margin:0">
+<a href="#lightbox" style="[[plate]]"><img src="[[img:thesis_fw]]" alt="影子模式框架图：环境模型、RL agent、基线 agent 与影子模式决策的闭环" style="display:block;width:100%;height:auto"></a>
+<figcaption style="[[cap]]">Fig. — Shadow Mode Framework · 另有 2 张 →</figcaption>
+</figure>
+<div style="flex:8 1 480px;min-width:0">
+<div style="display:flex;align-items:center;gap:14px"><span style="[[mono]];font-size:11px;padding:5px 10px;border:1px solid rgba(233,238,247,.3);color:#8B96AB;border-radius:2px">Thesis</span><span style="[[mono]]">2024 · 成绩 <span style="color:#D9B77E">1.0</span></span></div>
+<h2 style="[[serif]];font-size:30px;line-height:1.25;margin:20px 0 0;color:#E9EEF7">Reinforcement Learning in Shadow Mode for Combustion Engine Control</h2>
+<p style="font-size:15px;color:#C5CCDA;margin:16px 0 0"><span style="color:#E9EEF7;border-bottom:1px solid #D9B77E;padding-bottom:1px">Linhan Li</span> · 学士学位论文</p>
+<p style="[[mono]];margin:12px 0 0;line-height:1.8">TUM · Chair of Robotics, AI and Real-time Systems</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:14px">
+<a href="https://github.com/ForeverTTT/Reinforcement-Learning-in-Shadow-Mode-for-Combustion-Engine-Control" style="[[lnk]];color:#E9EEF7">GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+</div>
+</div>
+</article>
+</div>
+
+<div id="patents" style="margin-top:110px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap">
+<h2 style="[[song]];font-size:36px;margin:0">专利</h2>
+<span style="[[mono]]">Siemens AG · Linhan Li, Yongjian Tang</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:36px">
+<div style="[[card]];padding:28px 28px 26px;display:flex;flex-direction:column;gap:40px;justify-content:space-between">
+<p style="[[mono]];margin:0;display:flex;justify-content:space-between"><span style="color:#D9B77E">Patent</span><span>2026.04</span></p>
+<p style="[[serif]];font-size:23px;line-height:1.3;margin:0;color:#E9EEF7">An Agentic-RAG System with Dual-pipelines for Structural and Semantic API Information Retrieval</p>
+</div>
+<div style="[[card]];padding:28px 28px 26px;display:flex;flex-direction:column;gap:40px;justify-content:space-between">
+<p style="[[mono]];margin:0;display:flex;justify-content:space-between"><span style="color:#D9B77E">Patent</span><span>2026.07</span></p>
+<p style="[[serif]];font-size:23px;line-height:1.3;margin:0;color:#E9EEF7">Decentralized Agent-to-Agent Network Platform for Enterprise</p>
+</div>
+<div style="[[card]];padding:28px 28px 26px;display:flex;flex-direction:column;gap:40px;justify-content:space-between">
+<p style="[[mono]];margin:0;display:flex;justify-content:space-between"><span style="color:#D9B77E">Patent</span><span>2026.07</span></p>
+<p style="[[serif]];font-size:23px;line-height:1.3;margin:0;color:#E9EEF7">SETA – Self-Evolving Testing Agent System</p>
+</div>
+</div>
+</div>
+</div>
+</div>
