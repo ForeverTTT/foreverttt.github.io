@@ -258,7 +258,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <p class="kick">Method</p>
   <h2>Four stages, one agent, every step checked</h2>
   <p class="intro">Thumbnails are real outputs of the floating-isles scene.</p>
-  <div class="figcard"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: input photo, A object graph, B background, C objects, D assemble and check, with the LLM agent deciding at stops and the trace logging every check" viewBox="0 0 1800 1005" font-family="'Times New Roman', Times, 'Liberation Serif', serif">
+  <div class="figcard"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline: input photo, A object graph, B background, C objects, D assemble and check, with the LLM agent deciding at stops and the trace logging every check" viewBox="0 0 1800 1215" font-family="'Times New Roman', Times, 'Liberation Serif', serif">
 <defs>
 <pattern id="hb" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#e7eefb"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9cdf0" stroke-width="1.6"/></pattern>
 <pattern id="ho" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff0e4"/><line x1="0" y1="0" x2="0" y2="7" stroke="#f9cba6" stroke-width="1.6"/></pattern>
@@ -267,7 +267,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
 <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
 </defs>
-<rect width="1800" height="1005" fill="#ffffff"/>
+<rect width="1800" height="1215" fill="#ffffff"/>
 <text x="102" y="250" font-size="25" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">Input</text>
 <image href="assets/pipeline/input.jpg" x="15" y="268" width="175" height="98" preserveAspectRatio="xMidYMid slice"/>
 <rect x="15" y="268" width="175" height="98" fill="none" stroke="#c0392b" stroke-width="1.6"/>
@@ -276,7 +276,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="102.0" y="432.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">camera &amp; sun</text>
 <text x="102.0" y="449.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">estimated by the LLM</text>
 <path d="M190,317 L213,317" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="215" y="55" width="435" height="690" rx="16" fill="#fbeadf" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
+<rect x="215" y="55" width="435" height="900" rx="16" fill="#fbeadf" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
 <text x="432.5" y="91" font-size="23" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">A · Object graph</text>
 <rect x="232" y="137" width="120" height="52" rx="5" fill="#ffffff" stroke="#7b4fb3" stroke-width="2"/>
 <text x="292.0" y="159.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM draws</text>
@@ -291,29 +291,96 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="565.0" y="220" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">object masks</text>
 <path d="M580,228 L580,260" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="528" y="262" width="104" height="52" rx="5" fill="url(#ho)" stroke="#e0782c" stroke-width="1.6"/>
-<text x="580.0" y="284.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">measure.py</text>
-<text x="580.0" y="301.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">2D contacts</text>
+<text x="580" y="278" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">measure.py</text>
+<text x="580" y="293" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">2D contacts,</text>
+<text x="580" y="308" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">ground-ray depth</text>
 <path d="M528,288 L512,288" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <image href="assets/pipeline/graph.jpg" x="360" y="246" width="150" height="85" preserveAspectRatio="xMidYMid slice"/>
 <rect x="360" y="246" width="150" height="85" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <text x="435.0" y="349" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">candidate graph</text>
 <path d="M360,288 L344,288" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="232" y="262" width="110" height="52" rx="5" fill="#ffffff" stroke="#7b4fb3" stroke-width="2"/>
-<text x="287.0" y="284.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM: depth,</text>
-<text x="287.0" y="301.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">size, relation</text>
-<path d="M287,314 L287,418" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="232" y="420" width="110" height="52" rx="5" fill="url(#ho)" stroke="#e0782c" stroke-width="1.6"/>
-<text x="287.0" y="442.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">solve.py</text>
-<text x="287.0" y="459.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">least squares</text>
-<path d="M342,446 L358,446" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<image href="assets/pipeline/layout-top.jpg" x="360" y="392" width="105" height="109" preserveAspectRatio="xMidYMid slice"/>
-<rect x="360" y="392" width="105" height="109" fill="none" stroke="#c0392b" stroke-width="1.6"/>
-<text x="412.5" y="519" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">3D layout (top view)</text>
-<path d="M465,446 L481,446" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="483" y="420" width="150" height="52" rx="5" fill="#ffffff" stroke="#7b4fb3" stroke-width="2"/>
-<text x="558.0" y="442.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM: does each pair</text>
-<text x="558.0" y="459.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">touch in the photo?</text>
-<path d="M558,472 L558,541" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="287" y="278" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM: hover,</text>
+<text x="287" y="293" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">near–far depth,</text>
+<text x="287" y="308" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">relations</text>
+<path d="M287,314 L287,370" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="232" y="372" width="110" height="52" rx="5" fill="url(#ho)" stroke="#e0782c" stroke-width="1.6"/>
+<text x="287.0" y="394.3" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">solve.py</text>
+<text x="287.0" y="411.3" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">least squares</text>
+<path d="M342,398 L356,398" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="287" y="448" font-size="11.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">residual RMS</text>
+<path d="M258,458 L258,540 L336,540" fill="none" stroke="#555" stroke-width="1"/>
+<path d="M255,473.8 L258,473.8" fill="none" stroke="#555" stroke-width="1"/>
+<text x="253" y="477.3" font-size="9.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">1</text>
+<path d="M258,473.8 L336,473.8" fill="none" stroke="#e3d6cc" stroke-width="0.8" stroke-dasharray="2 3"/>
+<path d="M255,506.9 L258,506.9" fill="none" stroke="#555" stroke-width="1"/>
+<text x="253" y="510.4" font-size="9.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">0.1</text>
+<path d="M258,506.9 L336,506.9" fill="none" stroke="#e3d6cc" stroke-width="0.8" stroke-dasharray="2 3"/>
+<path d="M255,540.0 L258,540.0" fill="none" stroke="#555" stroke-width="1"/>
+<text x="253" y="543.5" font-size="9.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#555">0.01</text>
+<path d="M258,540.0 L336,540.0" fill="none" stroke="#e3d6cc" stroke-width="0.8" stroke-dasharray="2 3"/>
+<polyline points="258.0,462.5 260.1,518.9 262.1,521.4 264.2,521.5 266.2,521.5 268.3,521.5 270.3,521.6 272.4,521.6 274.4,521.7 276.5,521.9 278.5,522.2 280.6,522.4 282.6,522.5 284.7,522.6 286.7,522.7 288.8,523.1 290.8,523.7 292.9,524.7 294.9,525.8 297.0,527.2 299.1,530.1 301.1,530.5 303.2,530.6 305.2,530.7 307.3,530.8 309.3,530.8 311.4,530.8 313.4,530.8 315.5,530.8 317.5,530.8 319.6,530.8 321.6,530.8 323.7,530.8 325.7,530.8 327.8,530.8 329.8,530.8 331.9,530.8 333.9,530.8 336.0,530.8" fill="none" stroke="#e0782c" stroke-width="2"/>
+<circle cx="258.0" cy="462.5" r="2.6" fill="#e0782c"/>
+<circle cx="336.0" cy="530.8" r="2.6" fill="#e0782c"/>
+<text x="264.0" y="466.49637062948216" font-size="10" text-anchor="start" font-weight="normal" font-style="normal" fill="#9a4a12">2.19</text>
+<text x="336" y="524.7881411971737" font-size="10" text-anchor="end" font-weight="normal" font-style="normal" fill="#9a4a12">0.019</text>
+<text x="258" y="552" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">0</text>
+<text x="336" y="552" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">38</text>
+<text x="297" y="564" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#444">iteration (39 in all)</text>
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f9"/><stop offset="1" stop-color="#d7e3f0"/></linearGradient><linearGradient id="rockg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4dacb"/><stop offset="1" stop-color="#d3c6b2"/></linearGradient></defs>
+<rect x="358" y="362" width="274" height="258" rx="6" fill="#ffffff" stroke="#c9b9ab" stroke-width="1"/>
+<text x="495" y="380" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">isel · the camera's rays, seen from the side</text>
+<path d="M361,582 q10,-6 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 L629,617 L361,617 z" fill="url(#sea)"/>
+<text x="482" y="597" font-size="9.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#6a86a6">cloud sea, far below</text>
+<path d="M361,428 L478,428 L472,444 L480,468 L466,500 L474,538 L462,580 L361,580 z" fill="url(#rockg)" stroke="#a8977e" stroke-width="0.9"/>
+<path d="M361,428 L478,428" stroke="#9fb983" stroke-width="2.2"/>
+<path d="M478,428 L628,428" fill="none" stroke="#8c8c8c" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="626" y="423" font-size="9.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#666">assumed ground  y = 0</text>
+<path d="M390,404 L560,553.1" fill="none" stroke="#a9a9a9" stroke-width="1"/>
+<path d="M390,404 L548,459.5" fill="none" stroke="#a9a9a9" stroke-width="1"/>
+<path d="M380,409 L377,428 M380,409 L383,428" stroke="#555" stroke-width="1.1"/>
+<rect x="371" y="398" width="16" height="11" rx="2.5" fill="#4a4a4a"/><path d="M387,401 L393,398 L393,409 L387,406 z" fill="#4a4a4a"/>
+<text x="379" y="393" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">camera</text>
+<path d="M448,428 L448,413 Q456,401 464,413 L464,428 L460,428 L460,414 Q456,408 452,414 L452,428 z" fill="#e8d3b0" stroke="#8b6a43" stroke-width="1"/>
+<text x="452" y="396" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#2e7d4f">rune arch ✓</text>
+<rect x="408" y="416" width="12" height="12" rx="1" fill="#ffffff" fill-opacity="0.6" stroke="#6d6d6d" stroke-width="1.1" stroke-dasharray="3 2"/>
+<path d="M466,419 Q474,415 482,419 L477,428 L471,428 z" fill="#ffffff" fill-opacity="0.6" stroke="#6d6d6d" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="414" y="441" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5f5446">12 m</text>
+<text x="474" y="441" font-size="9" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5f5446">22 m</text>
+<path d="M510,448.0 Q526,443.0 542,448.0 L535,460.0 L528,472.0 L520,461.0 z" fill="#e8d3b0" stroke="#8b6a43" stroke-width="1"/>
+<path d="M510,448.0 Q526,443.0 542,448.0 Q526,451.0 510,448.0 z" fill="#a9c58a" stroke="#6f8f52" stroke-width="0.8"/>
+<text x="548" y="451.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#333">floating island</text>
+<text x="548" y="463.0" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#7a5a2e">46–54 m</text>
+<path d="M552,540.2857142857142 L629,536.2857142857142 L629,596.2857142857142 L562,596.2857142857142 L556,568.2857142857142 z" fill="#e8d3b0" stroke="#8b6a43" stroke-width="1"/>
+<path d="M552,540.2857142857142 L629,536.2857142857142 L629,539.2857142857142 L553,543.2857142857142 z" fill="#a9c58a" stroke="#6f8f52" stroke-width="0.8"/>
+<text x="593" y="562.2857142857142" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#333">plateau</text>
+<text x="593" y="574.2857142857142" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#7a5a2e">75–250 m</text>
+<path d="M596,537.2857142857142 l0,-13 l3,-5 l3,5 l0,4 l6,0 l0,-9 l3,-5 l3,5 l0,9 l4,0 l0,9 z" fill="#e8d3b0" stroke="#8b6a43" stroke-width="1"/>
+<text x="593" y="521.2857142857142" font-size="9.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#333">castle:</text>
+<text x="593" y="532.2857142857142" font-size="9.5" text-anchor="end" font-weight="normal" font-style="normal" fill="#7a5a2e">no ray</text>
+<path d="M486,438.3 L507,445.5" fill="none" stroke="#7b4fb3" stroke-width="1.8" marker-end="url(#ap)"/>
+<path d="M424,436.6 L546,541.1" fill="none" stroke="#7b4fb3" stroke-width="1.8" marker-end="url(#ap)"/>
+<rect x="368" y="604" width="12" height="10" rx="1" fill="#ffffff" fill-opacity="0.6" stroke="#6d6d6d" stroke-width="1.1" stroke-dasharray="3 2"/>
+<text x="384" y="613" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">tool: ray meets ground</text>
+<path d="M487,609 L503,609" fill="none" stroke="#7b4fb3" stroke-width="1.8" marker-end="url(#ap)"/>
+<text x="507" y="613" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM moves it back</text>
+<rect x="590" y="604" width="12" height="10" rx="1" fill="#e8d3b0" stroke="#8b6a43" stroke-width="1"/>
+<text x="605" y="613" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">solved</text>
+<path d="M495,620 L495,628 L335,628 L335,636" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="232" y="638" width="205" height="52" rx="5" fill="#ffffff" stroke="#7b4fb3" stroke-width="2"/>
+<text x="334.5" y="660.5" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM: checks it against the photo,</text>
+<text x="334.5" y="676.5" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">fixes once, solves again</text>
+<path d="M232,664 L222,664 L222,398" fill="none" stroke="#7b4fb3" stroke-width="1.4" stroke-dasharray="6 5"/>
+<path d="M222,398 L230,398" fill="none" stroke="#7b4fb3" stroke-width="1.4" marker-end="url(#ap)" stroke-dasharray="6 5"/>
+<text x="0" y="0" font-size="10.5" font-style="italic" fill="#5b3590" text-anchor="middle" transform="translate(219,535) rotate(-90)">at most 2 solves</text>
+<path d="M437,664 L481,664" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="483" y="638" width="150" height="52" rx="5" fill="#ffffff" stroke="#7b4fb3" stroke-width="2"/>
+<text x="558.0" y="660.3" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM: does each pair</text>
+<text x="558.0" y="677.3" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">touch in the photo?</text>
+<text x="240" y="708" font-size="10.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#555">residuals, strongest first: ground &gt; contact &gt;</text>
+<text x="240" y="722" font-size="10.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#555">occlusion &gt; LLM depth &gt; size &gt; background</text>
+<path d="M558,690 L558,744" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<g transform="translate(0,203)">
 <rect x="232" y="543" width="400" height="197" rx="8" fill="#ffffff" stroke="#7a7a7a" stroke-width="1.2"/>
 <text x="432.0" y="564" font-size="16" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">object graph  (graph.json)</text>
 <rect x="236.5" y="585.0" width="66.4" height="72.0" rx="11" fill="#faf5ee" stroke="#a08560" stroke-width="1.2" stroke-dasharray="4 3"/>
@@ -370,10 +437,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="428.375" y="733" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">attached</text>
 <path d="M479.4,729.5 L501.4,729.5" stroke="#9a9a9a" stroke-width="1.3" stroke-dasharray="4 3"/>
 <text x="505.375" y="733" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">occludes (no contact)</text>
-<path d="M632,640 L662,640 L662,212" fill="none" stroke="#222" stroke-width="1.6"/><path d="M662,212 L662,40 L1525,40 L1525,110" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/><rect x="928" y="29" width="334" height="20" fill="#ffffff"/><text x="1095" y="44" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#444">graph.json: each pose and the touching edges</text>
+</g>
+<path d="M632,843 L662,843 L662,212" fill="none" stroke="#222" stroke-width="1.6"/><path d="M662,212 L662,40 L1525,40 L1525,110" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/><rect x="928" y="29" width="334" height="20" fill="#ffffff"/><text x="1095" y="44" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#444">graph.json: each pose and the touching edges</text>
 <path d="M662,212 L673,212" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M662,568 L673,568" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<rect x="675" y="55" width="800" height="325" rx="16" fill="#e7f1df" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M662,778 L673,778" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="675" y="55" width="800" height="535" rx="16" fill="#e7f1df" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
 <text x="1075.0" y="91" font-size="23" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">B · Background — generated, never modelled</text>
 <rect x="695" y="140" width="130" height="52" rx="5" fill="url(#hb)" stroke="#3f63b5" stroke-width="1.6"/>
 <text x="760.0" y="162.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">gpt-image-2</text>
@@ -407,6 +475,53 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="760.0" y="284.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">alerts.py</text>
 <text x="760.0" y="301.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">(no model)</text>
 <path d="M825,288 L843,288" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1075" y="403" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">the layers seen from the side: front · middle · back  (isel)</text>
+<rect x="745.0" y="417" width="230.0" height="118" fill="#f9e3d2" fill-opacity="0.75"/>
+<rect x="1040.0" y="417" width="295.0" height="118" fill="#d6e6f2" fill-opacity="0.8"/>
+<rect x="1362" y="417" width="92" height="118" fill="#f6ecd5" fill-opacity="0.9"/>
+<text x="860.0" y="432" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#9a4a12">FRONT · modelled objects</text>
+<text x="1187.5" y="432" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#2d5d8a">MIDDLE · background layers</text>
+<text x="1408" y="432" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#8a6a1e">BACK · sky</text>
+<path d="M720,500 L1454,500" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1452" y="496" font-size="9.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#777">horizon</text>
+<rect x="708" y="475" width="16" height="12" rx="2" fill="#555"/><path d="M724,478 L732,474 L732,488 L724,484 z" fill="#555"/>
+<text x="718" y="504" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">camera</text>
+<path d="M797.8,512 L801.7,488.0 L809.5,482.0 L818.6,486.5 L823.8,512 z" fill="#b9aa95" stroke="#6b5a48" stroke-width="0.8"/>
+<path d="M856.9,486 L859.3,471.6 L864.1,468.0 L869.7,470.7 L872.9,486 z" fill="#c8b59a" stroke="#6b5a48" stroke-width="0.8"/>
+<path d="M921.5,506 L928.4,485.2 L942.2,480.0 L958.3,483.9 L967.5,506 z" fill="#b9aa95" stroke="#6b5a48" stroke-width="0.8"/>
+<path d="M962.3,480 l0,-12 l3,-5 l3,5 l0,5 l4,0 l0,-9 l3,-5 l3,5 l0,16 z" fill="#8f8070"/>
+<text x="810.7649772298721" y="526" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">spawn cliff</text>
+<text x="864.934202367511" y="497" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">floating island</text>
+<text x="940.4794402788739" y="526" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444">plateau + castle</text>
+<path d="M830.0,441 L830.0,535" fill="none" stroke="#c0392b" stroke-width="1.1" stroke-dasharray="3 3"/>
+<path d="M1040.0,500 L1058.0,478 L1074.0,486 L1100.0,470 L1126.0,480 L1152.0,466 L1180.0,484 L1235.0,500 z" fill="#c9a46a" fill-opacity="0.75" stroke="#9c7a43" stroke-width="1"/>
+<text x="1243.0" y="480" font-size="10.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#5a4320">far peaks</text>
+<text x="1243.0" y="492" font-size="10.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#5a4320">500–2500 m</text>
+<path d="M1080.0,502 L1080.0,506 Q1090.0,504 1100.0,506 Q1110.0,509 1120.0,506 Q1130.0,504 1140.0,506 Q1150.0,509 1160.0,506 Q1170.0,504 1180.0,506 Q1190.0,509 1200.0,506 Q1210.0,504 1220.0,506 Q1230.0,509 1240.0,506 Q1250.0,504 1260.0,506 Q1270.0,509 1280.0,506 Q1290.0,504 1300.0,506 Q1310.0,509 1320.0,506 L1335.0,502 z" fill="#9cb6d4" stroke="#6f8fb5" stroke-width="0.8"/>
+<rect x="1080.0" y="506" width="255.0" height="14" fill="#9cb6d4" fill-opacity="0.55"/>
+<text x="1207.5" y="532" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#2d4f78">cloud sea 700–6000 m (below the horizon)</text>
+<path d="M1380,439 Q1440,481.0 1380,535" fill="none" stroke="#c09a45" stroke-width="2.5"/>
+<text x="1410" y="516" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5a4320">panorama</text>
+<text x="1410" y="528" font-size="10" text-anchor="middle" font-weight="normal" font-style="normal" fill="#5a4320">sphere (∞)</text>
+<path d="M745,547 L1340,547" fill="none" stroke="#555" stroke-width="1"/>
+<path d="M745.0,544 L745.0,550" fill="none" stroke="#555" stroke-width="1"/>
+<text x="745.0" y="561" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">5</text>
+<path d="M830.0,544 L830.0,550" fill="none" stroke="#555" stroke-width="1"/>
+<text x="830.0" y="561" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">30</text>
+<path d="M975.0,544 L975.0,550" fill="none" stroke="#555" stroke-width="1"/>
+<text x="975.0" y="561" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">250</text>
+<path d="M1040.0,544 L1040.0,550" fill="none" stroke="#555" stroke-width="1"/>
+<text x="1040.0" y="561" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">500</text>
+<path d="M1235.0,544 L1235.0,550" fill="none" stroke="#555" stroke-width="1"/>
+<text x="1235.0" y="561" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">2500</text>
+<path d="M1335.0,544 L1335.0,550" fill="none" stroke="#555" stroke-width="1"/>
+<text x="1335.0" y="561" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#555">6000 m</text>
+<text x="1400" y="561" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#555">distance (not to scale)</text>
+<text x="834.0" y="449" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#c0392b">nearer than 30 m:</text>
+<text x="834.0" y="460" font-size="9.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#c0392b">always an object</text>
+<text x="1187.5" y="446" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#2d5d8a">haze shells, a nearer one drawn over a farther one;</text>
+<text x="1187.5" y="457" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#2d5d8a">each ridge snapped to the sphere's skyline</text>
+<g transform="translate(0,210)">
 <rect x="675" y="395" width="800" height="350" rx="16" fill="#dfe8f5" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
 <text x="1075.0" y="431" font-size="23" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">C · Objects — solids by Tripo, fluids as photo sheets</text>
 <rect x="695" y="500" width="125" height="52" rx="5" fill="url(#hb)" stroke="#3f63b5" stroke-width="1.6"/>
@@ -445,26 +560,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="822" y="645" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">the photo on translucent sheets</text>
 <text x="822" y="667" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">or one water surface (fluid.py)</text>
 <text x="822" y="684" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#555">no Tripo</text>
-<rect x="1495" y="55" width="290" height="690" rx="16" fill="#ece4f4" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
+</g>
+<rect x="1495" y="55" width="290" height="900" rx="16" fill="#ece4f4" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
 <text x="1640.0" y="91" font-size="23" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">D · Assemble &amp; check</text>
 <path d="M1475,128 L1510,128" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M1475,526 L1488,526 L1488,146 L1510,146" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1475,736 L1488,736 L1488,146 L1510,146" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="1512" y="112" width="256" height="50" rx="5" fill="url(#ho)" stroke="#e0782c" stroke-width="1.6"/>
 <text x="1640.0" y="133.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">place.py: fit each model to the</text>
 <text x="1640.0" y="150.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">photo, make the contacts touch</text>
 <path d="M1640,162 L1640,174" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
-<image href="assets/pipeline/cloud.jpg" x="1512" y="176" width="256" height="150" preserveAspectRatio="xMidYMid slice"/>
-<rect x="1512" y="176" width="256" height="150" fill="none" stroke="#c0392b" stroke-width="1.6"/>
-<ellipse cx="1570" cy="307" rx="50" ry="9" fill="none" stroke="#3ddc84" stroke-width="2.2"/>
-<path d="M1542,202 L1558,297" stroke="#3ddc84" stroke-width="1.3"/>
-<rect x="1517.0" y="182" width="43.0" height="16" rx="3" fill="#161616" fill-opacity="0.88"/>
-<text x="1522" y="194" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#3ddc84">contact</text>
-<rect x="1695.8" y="182" width="67.2" height="16" rx="3" fill="#161616" fill-opacity="0.88"/>
-<text x="1700.75" y="194" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#8fb3ff">A: rune arch</text>
-<rect x="1720.0" y="306" width="43.0" height="16" rx="3" fill="#161616" fill-opacity="0.88"/>
-<text x="1725.00390625" y="318" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#d6d6d6">B: cliff</text>
-<text x="1640" y="344" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">point clouds of a touching pair (side view)</text>
-<path d="M1640,350 L1640,362" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<image href="assets/pipeline/cloud-top.jpg" x="1512" y="176" width="256" height="190" preserveAspectRatio="xMidYMid slice"/>
+<rect x="1512" y="176" width="256" height="190" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<text x="1546" y="362" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#ffffff" stroke="#161616" stroke-width="2.4" paint-order="stroke">spawn cliff</text>
+<text x="1562" y="283" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#ffffff" stroke="#161616" stroke-width="2.4" paint-order="stroke">walkway</text>
+<text x="1578" y="248" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#ffffff" stroke="#161616" stroke-width="2.4" paint-order="stroke">floating</text>
+<text x="1690" y="294" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#ffffff" stroke="#161616" stroke-width="2.4" paint-order="stroke">plateau</text>
+<text x="1700" y="233" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#ffffff" stroke="#161616" stroke-width="2.4" paint-order="stroke">castle</text>
+<text x="1686" y="334" font-size="10.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#ffffff" stroke="#161616" stroke-width="2.4" paint-order="stroke">right cliff</text>
+<path d="M1517,186 L1543,186" fill="none" stroke="#fff" stroke-width="1.5"/>
+<text x="1530" y="199" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#fff">10 m</text>
+<rect x="1531" y="328" width="20" height="20" fill="none" stroke="#3ddc84" stroke-width="2"/>
+<text x="1640" y="383" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">isel as point clouds (top view)</text>
+<path d="M1531,348 L1512,394" fill="none" stroke="#3ddc84" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M1551,348 L1768,394" fill="none" stroke="#3ddc84" stroke-width="1.2" stroke-dasharray="4 3"/>
+<image href="assets/pipeline/cloud.jpg" x="1512" y="394" width="256" height="150" preserveAspectRatio="xMidYMid slice"/>
+<rect x="1512" y="394" width="256" height="150" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+<ellipse cx="1570" cy="525" rx="50" ry="9" fill="none" stroke="#3ddc84" stroke-width="2.2"/>
+<path d="M1542,420 L1558,515" stroke="#3ddc84" stroke-width="1.3"/>
+<rect x="1517.0" y="400" width="43.0" height="16" rx="3" fill="#161616" fill-opacity="0.88"/>
+<text x="1522" y="412" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#3ddc84">contact</text>
+<rect x="1695.8" y="400" width="67.2" height="16" rx="3" fill="#161616" fill-opacity="0.88"/>
+<text x="1700.75" y="412" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#8fb3ff">A: rune arch</text>
+<rect x="1720.0" y="524" width="43.0" height="16" rx="3" fill="#161616" fill-opacity="0.88"/>
+<text x="1725.00390625" y="536" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#d6d6d6">B: cliff</text>
+<text x="1640" y="562" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">one touching pair, close up (side view)</text>
+<path d="M1640,568 L1640,578" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<g transform="translate(0,214)">
 <rect x="1512" y="364" width="256" height="100" rx="5" fill="#ffffff" stroke="#7b4fb3" stroke-width="2"/>
 <text x="1640" y="384" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM judges each touching pair</text>
 <rect x="1543" y="408" width="26" height="24" rx="2" fill="#5b8def" stroke="#3a64c0" stroke-width="1"/>
@@ -479,7 +610,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <rect x="1690" y="432" width="68" height="12" fill="#a7a7a7" fill-opacity="0.93"/>
 <path d="M1711,432 L1737,432" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="3 2"/>
 <text x="1724" y="458" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#c0392b">sunk ✗</text>
-<path d="M1640,464 L1640,474" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+</g>
+<path d="M1640,678 L1640,686" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
+<g transform="translate(0,212)">
 <rect x="1512" y="476" width="256" height="68" rx="5" fill="url(#ho)" stroke="#e0782c" stroke-width="1.6"/>
 <text x="1640.0" y="498.0" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">calibrate.py + accept.py</text>
 <text x="1640.0" y="515.0" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">colour · shape · edges vs. photo,</text>
@@ -489,8 +622,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <rect x="1512" y="556" width="256" height="134" fill="none" stroke="#c0392b" stroke-width="1.6"/>
 <text x="1640.0" y="708" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">explorable 3D scene (three.js)</text>
 <text x="1640" y="727" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#444">fly from the photo's camera</text>
-<rect x="15" y="762" width="1770" height="162" rx="12" fill="#f5f0fb" stroke="#7b4fb3" stroke-width="1.5" stroke-dasharray="7 5"/>
-<path d="M102,762 L102,466" fill="none" stroke="#7b4fb3" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#ap)"/>
+</g>
+<rect x="15" y="972" width="1770" height="162" rx="12" fill="#f5f0fb" stroke="#7b4fb3" stroke-width="1.5" stroke-dasharray="7 5"/>
+<path d="M102,972 L102,466" fill="none" stroke="#7b4fb3" stroke-width="1.4" marker-end="url(#ap)" stroke-dasharray="6 5"/>
+<g transform="translate(0,210)">
 <path d="M432,762 L432,748" fill="none" stroke="#7b4fb3" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#ap)"/>
 <path d="M950,762 L950,748" fill="none" stroke="#7b4fb3" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#ap)"/>
 <path d="M1640,762 L1640,748" fill="none" stroke="#7b4fb3" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#ap)"/>
@@ -570,6 +705,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="1315" y="976" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">Data</text>
 <path d="M1365,970 L1405,970" stroke="#7b4fb3" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#ap)"/>
 <text x="1415" y="976" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">Decision</text>
+</g>
 </svg></div>
   
   <div class="stages">
