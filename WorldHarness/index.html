@@ -45,15 +45,7 @@ nav a.l:hover{color:var(--blue)}
 nav a.gh{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line);border-radius:999px}
 nav a.gh:hover{border-color:var(--blue)}
 nav a.live{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--blue);color:#fff}nav a.live:hover{color:#fff;filter:brightness(1.1)}nav a.live .ic{width:16px;height:16px}
-.worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.world{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);transition:border-color .15s,transform .15s}.world a{text-decoration:none}
-.world:hover{border-color:var(--blue);transform:translateY(-2px)}
-.world img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.world div{padding:14px 16px 16px;display:flex;align-items:center;gap:10px}
-.world b{font-weight:600;font-size:17px}.world small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
-.world .go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500;font-size:14px;white-space:nowrap}.world .go .ic{width:16px;height:16px}
-.world .dl{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:13.5px;white-space:nowrap}.world .dl:hover{border-color:var(--blue);color:var(--blue)}
-@media(max-width:900px){.worlds{grid-template-columns:minmax(0,1fr)}}nav a.gh .ic{width:16px;height:16px}
+nav a.gh .ic{width:16px;height:16px}
 .btns.lt .btn{border-color:var(--line);color:var(--ink);background:var(--card)}.btns.lt .btn:hover{border-color:var(--blue);color:var(--blue)}.btns.lt{margin:20px 0 0}
 footer a{display:inline-flex;align-items:center;gap:7px}footer .ic{width:16px;height:16px}
 .teaser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -161,7 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </svg>
 <nav><div class="wrap">
   <a class="brand" href="#top">World<b>Harness</b></a>
-  <a class="l live" href="#play"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a>
+  <a class="l live" href="#top"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a>
   <a class="l opt" href="#highlights">Highlights</a>
   <a class="l" href="#results">Results</a>
   <a class="l" href="#scores">Scores</a>
@@ -186,19 +178,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <figure><a class="shot" href="play/isel/" aria-label="Play Floating isles in your browser"><video src="assets/isel3-b.mp4" poster="assets/posters/isel3-b.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Floating isles<a href="play/isel/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
     <figure><a class="shot" href="play/sunset/" aria-label="Play Sunset lake in your browser"><video src="assets/sunset.mp4" poster="assets/posters/sunset.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Sunset lake<a href="play/sunset/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
   </div>
-  <p class="playnote">Each world opens in the viewer at the photo's camera: right-drag to look, W A S D to fly, the wheel moves forward. It loads 20 to 45 MB; a desktop browser with a graphics card works best.</p>
+  <p class="playnote">Each world opens in the viewer at the photo's camera: right-drag to look, W A S D to fly, the wheel moves forward; the <b>.glb</b> button there downloads the whole world as one glTF file. It loads 20 to 45 MB; a desktop browser with a graphics card works best.</p>
 </div></header>
 
-<section class="band" id="play"><div class="wrap">
-  <p class="kick">Play live</p>
-  <h2>Fly through the three worlds in your browser</h2>
-  <p class="intro">The worlds the harness built, as they are: each opens at the photo's camera. Right-drag to look, W A S D to fly, the wheel moves forward; the small picture in the corner is the original photo. The <b>.glb</b> button downloads the whole world as one glTF file for Blender, Unity, Unreal, Godot or three.js.</p>
-  <div class="worlds">
-    <div class="world"><a href="play/living-room/"><img src="assets/posters/indoor-c.jpg" alt="Living room, rendered from the photo's camera" loading="lazy"></a><div><span><b>Living room</b><small>about 20 MB to load</small></span><a class="go" href="play/living-room/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a><a class="dl" href="play/worlds/living-room/scene.glb" download="living-room.glb" title="The whole world as one glTF file (17 MB, Draco-compressed)">.glb 17 MB</a></div></div>
-    <div class="world"><a href="play/isel/"><img src="assets/posters/isel3-b.jpg" alt="Floating isles, rendered from the photo's camera" loading="lazy"></a><div><span><b>Floating isles</b><small>about 26 MB to load</small></span><a class="go" href="play/isel/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a><a class="dl" href="play/worlds/isel/scene.glb" download="isel.glb" title="The whole world as one glTF file (24 MB, Draco-compressed)">.glb 24 MB</a></div></div>
-    <div class="world"><a href="play/sunset/"><img src="assets/posters/sunset.jpg" alt="Sunset lake, rendered from the photo's camera" loading="lazy"></a><div><span><b>Sunset lake</b><small>about 46 MB to load</small></span><a class="go" href="play/sunset/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a><a class="dl" href="play/worlds/sunset/scene.glb" download="sunset.glb" title="The whole world as one glTF file (43 MB, Draco-compressed)">.glb 43 MB</a></div></div>
-  </div>
-</div></section>
 
 <section class="band" id="highlights"><div class="wrap">
   <p class="kick">Highlights</p>
@@ -221,7 +203,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="legend"><span><i style="background:var(--muted)"></i>Original photo</span><span><i style="background:var(--orange)"></i>Without harness</span><span><i style="background:var(--blue)"></i>With harness (WorldHarness)</span></div>
 
   <article class="scene">
-    <header><h3>Living room</h3><span class="facts">6 objects · 5 Tripo models</span><button class="replay" type="button">Replay both</button><a class="replay" href="play/living-room/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></header>
+    <header><h3>Living room</h3><span class="facts">6 objects · 5 Tripo models</span><a class="replay" href="play/living-room/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></header>
     <div class="trio">
       <figure><img src="assets/photos/indoor.jpg" alt="Original photo of a living room at golden hour" loading="lazy"><span class="tag t0">Photo</span></figure>
       <figure><video src="assets/image23d-indoor.mp4" poster="assets/posters/image23d-indoor.jpg" muted loop playsinline preload="none"></video><span class="tag t1">Without harness</span></figure>
@@ -230,7 +212,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </article>
 
   <article class="scene">
-    <header><h3>Floating isles</h3><span class="facts">21 objects · 8 Tripo models</span><button class="replay" type="button">Replay both</button><a class="replay" href="play/isel/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></header>
+    <header><h3>Floating isles</h3><span class="facts">21 objects · 8 Tripo models</span><a class="replay" href="play/isel/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></header>
     <div class="trio">
       <figure><img src="assets/photos/isel.jpg" alt="Original fantasy photo of floating islands, waterfalls and a castle" loading="lazy"><span class="tag t0">Photo</span></figure>
       <figure><video src="assets/image23d-isel.mp4" poster="assets/posters/image23d-isel.jpg" muted loop playsinline preload="none"></video><span class="tag t1">Without harness</span></figure>
@@ -239,7 +221,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </article>
 
   <article class="scene">
-    <header><h3>Sunset lake</h3><span class="facts">15 objects · 6 Tripo models</span><button class="replay" type="button">Replay both</button><a class="replay" href="play/sunset/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></header>
+    <header><h3>Sunset lake</h3><span class="facts">15 objects · 6 Tripo models</span><a class="replay" href="play/sunset/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></header>
     <div class="trio">
       <figure><img src="assets/photos/sunset.jpg" alt="Original photo of a mountain lake with a castle at sunset" loading="lazy"><span class="tag t0">Photo</span></figure>
       <figure><video src="assets/image23d-sunset.mp4" poster="assets/posters/image23d-sunset.jpg" muted loop playsinline preload="none"></video><span class="tag t1">Without harness</span></figure>
@@ -679,7 +661,7 @@ claude plugin install img23dscene@img23dscene --config workspace_dir=img23dscene
       else vids(e.target).forEach(v => v.pause());
     }
   }, { threshold: 0.35 });
-  rows.forEach(r => { io.observe(r); r.querySelector('.replay').addEventListener('click', () => playRow(r, true)); });
+  rows.forEach(r => io.observe(r));
   // keep the two videos of a row on one clock
   rows.forEach(r => {
     const [a, b] = vids(r);
