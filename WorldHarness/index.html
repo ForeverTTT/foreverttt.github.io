@@ -46,12 +46,13 @@ nav a.gh{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:
 nav a.gh:hover{border-color:var(--blue)}
 nav a.live{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--blue);color:#fff}nav a.live:hover{color:#fff;filter:brightness(1.1)}nav a.live .ic{width:16px;height:16px}
 .worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.world{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.world{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);transition:border-color .15s,transform .15s}.world a{text-decoration:none}
 .world:hover{border-color:var(--blue);transform:translateY(-2px)}
 .world img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .world div{padding:14px 16px 16px;display:flex;align-items:center;gap:10px}
 .world b{font-weight:600;font-size:17px}.world small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
-.world span.go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500;font-size:14px;white-space:nowrap}.world span.go .ic{width:16px;height:16px}
+.world .go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500;font-size:14px;white-space:nowrap}.world .go .ic{width:16px;height:16px}
+.world .dl{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:13.5px;white-space:nowrap}.world .dl:hover{border-color:var(--blue);color:var(--blue)}
 @media(max-width:900px){.worlds{grid-template-columns:minmax(0,1fr)}}nav a.gh .ic{width:16px;height:16px}
 .btns.lt .btn{border-color:var(--line);color:var(--ink);background:var(--card)}.btns.lt .btn:hover{border-color:var(--blue);color:var(--blue)}.btns.lt{margin:20px 0 0}
 footer a{display:inline-flex;align-items:center;gap:7px}footer .ic{width:16px;height:16px}
@@ -114,8 +115,8 @@ table.scores tfoot td.wo{color:var(--orange)}table.scores tfoot td.wi{color:var(
 .stage h3{margin:0 0 6px;font-size:18px;font-weight:600}
 .stage h3 span{color:var(--blue);margin-right:6px}
 .stage p{margin:0;color:var(--muted);font-size:15.5px}
-.feats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.feats .stage{grid-column:span 2;padding:0;overflow:hidden}
+.feats{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.feats .stage{grid-column:span 4;padding:0;overflow:hidden}.feats .stage:nth-child(-n+4){grid-column:span 3}
 .feats .ph{position:relative;margin:0}
 .feats .ph img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#1a1c22}
 .feats .lb{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;pointer-events:none}
@@ -144,8 +145,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 .copy{position:absolute;top:12px;right:12px;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid #3a3f4b;background:#1b1e27;color:#e6e9f0;font:500 13px Geist,system-ui,sans-serif;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:900px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.feats .stage{grid-column:span 3}}
-@media(max-width:700px){.feats .stage{grid-column:span 6}.teaser{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.l.opt{display:none}}
+@media(max-width:900px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.feats .stage,.feats .stage:nth-child(-n+4){grid-column:span 6}}
+@media(max-width:700px){.feats .stage,.feats .stage:nth-child(-n+4){grid-column:span 12}.teaser{grid-template-columns:minmax(0,1fr)}.trio{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.l.opt{display:none}}
 @media(max-width:600px){.checks{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:9px 8px}td:first-child{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -185,17 +186,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <figure><a class="shot" href="play/isel/" aria-label="Play Floating isles in your browser"><video src="assets/isel3-b.mp4" poster="assets/posters/isel3-b.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Floating isles<a href="play/isel/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
     <figure><a class="shot" href="play/sunset/" aria-label="Play Sunset lake in your browser"><video src="assets/sunset.mp4" poster="assets/posters/sunset.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Sunset lake<a href="play/sunset/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
   </div>
-  <p class="playnote">Each world opens in the viewer at the photo's camera: right-drag to look, W A S D to fly, the wheel moves forward. It loads 60 to 160 MB; a desktop browser with a graphics card works best.</p>
+  <p class="playnote">Each world opens in the viewer at the photo's camera: right-drag to look, W A S D to fly, the wheel moves forward. It loads 20 to 45 MB; a desktop browser with a graphics card works best.</p>
 </div></header>
 
 <section class="band" id="play"><div class="wrap">
   <p class="kick">Play live</p>
   <h2>Fly through the three worlds in your browser</h2>
-  <p class="intro">The worlds the harness built, as they are: each opens at the photo's camera. Right-drag to look, W A S D to fly, the wheel moves forward; the small picture in the corner is the original photo.</p>
+  <p class="intro">The worlds the harness built, as they are: each opens at the photo's camera. Right-drag to look, W A S D to fly, the wheel moves forward; the small picture in the corner is the original photo. The <b>.glb</b> button downloads the whole world as one glTF file for Blender, Unity, Unreal, Godot or three.js.</p>
   <div class="worlds">
-    <a class="world" href="play/living-room/"><img src="assets/posters/indoor-c.jpg" alt="Living room, rendered from the photo's camera" loading="lazy"><div><span><b>Living room</b><small>about 60 MB to load</small></span><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</span></div></a>
-    <a class="world" href="play/isel/"><img src="assets/posters/isel3-b.jpg" alt="Floating isles, rendered from the photo's camera" loading="lazy"><div><span><b>Floating isles</b><small>about 90 MB to load</small></span><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</span></div></a>
-    <a class="world" href="play/sunset/"><img src="assets/posters/sunset.jpg" alt="Sunset lake, rendered from the photo's camera" loading="lazy"><div><span><b>Sunset lake</b><small>about 160 MB to load</small></span><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</span></div></a>
+    <div class="world"><a href="play/living-room/"><img src="assets/posters/indoor-c.jpg" alt="Living room, rendered from the photo's camera" loading="lazy"></a><div><span><b>Living room</b><small>about 20 MB to load</small></span><a class="go" href="play/living-room/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a><a class="dl" href="play/worlds/living-room/scene.glb" download="living-room.glb" title="The whole world as one glTF file (17 MB, Draco-compressed)">.glb 17 MB</a></div></div>
+    <div class="world"><a href="play/isel/"><img src="assets/posters/isel3-b.jpg" alt="Floating isles, rendered from the photo's camera" loading="lazy"></a><div><span><b>Floating isles</b><small>about 26 MB to load</small></span><a class="go" href="play/isel/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a><a class="dl" href="play/worlds/isel/scene.glb" download="isel.glb" title="The whole world as one glTF file (24 MB, Draco-compressed)">.glb 24 MB</a></div></div>
+    <div class="world"><a href="play/sunset/"><img src="assets/posters/sunset.jpg" alt="Sunset lake, rendered from the photo's camera" loading="lazy"></a><div><span><b>Sunset lake</b><small>about 46 MB to load</small></span><a class="go" href="play/sunset/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play live</a><a class="dl" href="play/worlds/sunset/scene.glb" download="sunset.glb" title="The whole world as one glTF file (43 MB, Draco-compressed)">.glb 43 MB</a></div></div>
   </div>
 </div></section>
 
@@ -209,6 +210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="stage"><figure class="ph"><img src="assets/highlights/faithful.jpg" alt="Left half the sunset photo, right half the scene from the same camera" width="960" height="540" loading="lazy"><div class="lb"><span>Photo</span><span>Scene</span></div></figure><div class="tx"><h3>Faithful to the photo</h3><p>The scene opens at the photo's camera, and every step is compared with the photo. Photo-view likeness scores <b>8.2 / 6.0 / 8.8</b> on the three scenes, against 3.4 / 5.3 / 4.1 for hand-written code (<a href="#scores">scores</a>).</p></div></div>
     <div class="stage"><figure class="ph"><img src="assets/highlights/checks.jpg" alt="Left half the living-room render, right half its colour difference to the photo" width="960" height="540" loading="lazy"><div class="lb"><span>Render</span><span>Difference to photo</span></div></figure><div class="tx"><h3>Checks and corrects itself</h3><p>A failed check stops the run. The agent reads the review picture, corrects that step and goes on, all within the same run. Every value, limit and decision is logged.</p></div></div>
     <div class="stage"><figure class="ph"><img src="assets/highlights/graph.jpg" alt="The photo with every object coloured and lines joining the objects that touch" width="960" height="540" loading="lazy"><div class="lb"><span>Objects and their contacts</span></div></figure><div class="tx"><h3>Object graph</h3><p>The agent gives each object's distance and relations: rests on, spans, attached. A least-squares solve turns them into a 3D layout, so things that touch in the photo also touch in 3D.</p></div></div>
+    <div class="stage"><figure class="ph"><img src="assets/highlights/export.jpg" alt="Left the exported scene.glb of the floating isles opened in plain three.js, right four exported objects: castle, sofa, armchair and rune arch" width="960" height="540" loading="lazy"><div class="lb"><span>scene.glb</span><span>objects/*.glb</span></div></figure><div class="tx"><h3>Reusable 3D assets</h3><p>One command exports a world as standard <b>glTF 2.0</b>: one <b>scene.glb</b> with every object in place, the sky, the sun and the photo's camera, plus one <b>.glb</b> per object, in metres. Take them into Blender, Unity, Unreal, Godot or three.js.</p></div></div>
   </div>
 </div></section>
 
