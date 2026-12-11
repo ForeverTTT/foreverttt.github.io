@@ -20,7 +20,10 @@ SECTIONS = [
     ("10-twin", "twin"), ("11-contact", "contact"),
 ]
 IMG_DIR = os.path.join(ROOT, "assets", "img")
-EXT = {f.rsplit(".", 1)[0]: f for f in os.listdir(IMG_DIR)}
+# when both a .webp and its original exist, the .webp wins
+EXT = {}
+for _f in sorted(os.listdir(IMG_DIR), key=lambda f: f.endswith(".webp")):
+    EXT[_f.rsplit(".", 1)[0]] = _f
 
 try:
     from PIL import Image

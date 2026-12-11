@@ -113,10 +113,36 @@
 
 <article id="work-r1" data-cat="research agent" style="[[proj]];margin-top:-70px">
 <div style="[[media]]">
-<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:fig_mad]]" alt="MAD-RAG 框架总览：上半部分是双图谱构建，下半部分是两条多智能体检索管线" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R1-A — Agent Architecture（论文 Figure 1）· 另有 3 张 →</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:fig_a4re]]" alt="Agent4RE 系统总览：内层生成回路与外层重构回路，三种运行模式分别用蓝、橙、绿标出" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R1-A — System Overview（论文 Figure 1）</figcaption></figure>
 </div>
 <div style="[[text]]">
 <p style="[[no]]">R1</p>
+<h2 style="[[pt]]">Agent4RE</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">会自我改进的多智能体需求工程框架 · Siemens / TUM · ACM POVC '26</p>
+<div style="[[tags]]"><span style="[[tag]]">研究</span><span style="[[tag]]">Agent / LLM</span><span style="[[tag]]">已发表</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">用大模型做需求工程，现有方法多停留在简单提示或初级的智能体协作；公开数据集也只覆盖需求抽取、分类这类孤立子任务，没有一个贯通全流程的基准。Agent4RE 编排一组各司其职的智能体，加上两层迭代改进回路，从需求获取一路做到需求文档生成。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">两层改进回路</span>：内层回路负责生成，外层回路负责重构，产出不达标就退回重做。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">三个版本</span>：基础版之外，还做了自主自我改进版和接入结构化人工反馈的版本，论文比较了它们各自适用的场景。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">RE-E2E 基准</span>：用真实的人工撰写需求规格构建，可以端到端评估整个需求工程流程；数据集与源码一并开源。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：在 8 个大模型上，三个版本的文本指标平均超过带领域上下文的提示基线 <span style="[[g]]">8%</span>；两个增强版在 LLM 评审与人工评分上高出两个需求工程基线约 <span style="[[g]]">0.8</span> 分（4 分制）。</p>
+</div>
+<div style="[[links]]">
+<a href="https://github.com/markustyj/Agent4RE_ASE-2026" style="[[wl]]">代码库 GitHub <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="https://doi.org/10.1145/3843779.3844634" style="[[wl]]">DOI <span aria-hidden="true" style="color:#D9B77E">↗</span></a>
+<a href="#paper-agent4re" style="[[wl]]">论文 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-r2" data-cat="research agent" style="[[proj]];flex-direction:row-reverse">
+<div style="[[media]]">
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:fig_mad]]" alt="MAD-RAG 框架总览：上半部分是双图谱构建，下半部分是两条多智能体检索管线" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R2-A — Agent Architecture（论文 Figure 1）· 另有 3 张 →</figcaption></figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">R2</p>
 <h2 style="[[pt]]">MAD-RAG</h2>
 <p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">双管线多智能体 GraphRAG · Siemens</p>
 <div style="[[tags]]"><span style="[[tag]]">研究</span><span style="[[tag]]">Agent / LLM</span></div>
@@ -137,13 +163,38 @@
 </div>
 </article>
 
-<article id="work-r2" data-cat="research ml" style="[[proj]];flex-direction:row-reverse">
+<article id="work-r3" data-cat="research agent" style="[[proj]]">
 <div style="[[media]]">
-<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:vit_arch]]" alt="基于 Vision Transformer 的超分辨率模型结构图" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R2-A — Model Architecture</figcaption></figure>
-<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:vit_result]]" alt="重建结果：低分辨率输入、高分辨率真值、重建结果与像素值直方图" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R2-B — Reconstruction · Nu621P2 · 2020-09-01</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]" data-lb-extra="[[img:fig_seta_arch]]|Fig. R3-B — SETA 总体架构：A 至 F 六个模块（论文 Fig. 2）"><img src="[[img:fig_seta_kg]]" alt="SETA 的仓库知识图谱示意：九类节点，三种边分别表示 AST 结构、推断出的调用关系和实测覆盖" style="display:block;width:auto;max-width:100%;max-height:560px;height:auto;margin:0 auto"></a><figcaption style="[[cap]]">Fig. R3-A — Repository Knowledge Graph（论文 Fig. 3）· 另有 1 张 →</figcaption></figure>
 </div>
 <div style="[[text]]">
-<p style="[[no]]">R2</p>
+<p style="[[no]]">R3</p>
+<h2 style="[[pt]]">SETA</h2>
+<p style="font-size:17px;color:#C5CCDA;margin:6px 0 0">图引导的自演化测试智能体 · Siemens / TUM</p>
+<div style="[[tags]]"><span style="[[tag]]">研究</span><span style="[[tag]]">Agent / LLM</span></div>
+<p style="[[sec]]">项目介绍</p>
+<p style="[[p]];font-size:15.5px">给整个代码仓库生成测试，测试得能跑、得验证预期行为，还得跟上代码的变化。只看覆盖率，看不出测试有没有真的检查函数契约和调用链。SETA 用一张带版本的代码知识图谱，把行、分支、方法契约、调用链都列为明确的测试目标，并由一套与模型无关的测试协议来约束智能体。</p>
+<p style="[[sec]]">项目要点</p>
+<div style="[[ul]]">
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">仓库知识图谱</span>：九类节点（快照、包、文件、类、函数、方法、分支、测试、外部依赖），三类边分别记录 AST 结构、推断出的调用关系和实测覆盖。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">生成流程</span>：多级校验门把关，失败用例引导修复，最后在整套测试的层面做精炼。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">增量维护</span>：仓库一改动就增量更新图谱，只为改动部分规划测试，复用已通过的用例和历史策略；打一次补丁后覆盖率不掉，只用约 <span style="[[g]]">1.9%</span> 的初始 Token。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">结果</span>：在 20 个 ProjectTest 项目上达到 <span style="[[g]]">98.8%</span> 行覆盖、<span style="[[g]]">96.9%</span> 分支覆盖、98.9% 宏平均通过率，分别超过最强基线 12.4 和 17.7 个百分点；三个工业仓库里有两个覆盖率领先。</p>
+<p style="[[li]]"><span aria-hidden="true" style="[[dot]]"></span><span style="[[b]]">消融</span>：测试修复带来的覆盖率提升最大；知识图谱与完整语法树上下文效果相当，Token 少约 27%。</p>
+</div>
+<div style="[[links]]">
+<a href="#paper-seta" style="[[wl]]">论文 <span aria-hidden="true" style="color:#D9B77E">→</span></a>
+</div>
+</div>
+</article>
+
+<article id="work-r4" data-cat="research ml" style="[[proj]];flex-direction:row-reverse">
+<div style="[[media]]">
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:vit_arch]]" alt="基于 Vision Transformer 的超分辨率模型结构图" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R4-A — Model Architecture</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:vit_result]]" alt="重建结果：低分辨率输入、高分辨率真值、重建结果与像素值直方图" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R4-B — Reconstruction · Nu621P2 · 2020-09-01</figcaption></figure>
+</div>
+<div style="[[text]]">
+<p style="[[no]]">R4</p>
 <h2 style="[[pt]]">基于 Vision Transformer 的遥感影像超分辨率重建</h2>
 <p style="[[mono]];margin:12px 0 0">2025.04 — 2025.08 · 成绩 <span style="color:#D9B77E">1.0</span></p>
 <div style="[[tags]]"><span style="[[tag]]">研究</span><span style="[[tag]]">机器学习</span></div>
@@ -163,13 +214,13 @@
 </div>
 </article>
 
-<article id="work-r3" data-cat="research ml" style="[[proj]]">
+<article id="work-r5" data-cat="research ml" style="[[proj]]">
 <div style="[[media]]">
-<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:thesis_fw]]" alt="影子模式框架图" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain"></a><figcaption style="[[cap]]">Fig. R3-A — Shadow Mode Framework</figcaption></figure>
-<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:thesis_curve]]" alt="影子模式与普通训练的爆震率对比曲线" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R3-B — Knocking Rate · Shadow Mode vs. Normal Training</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:thesis_fw]]" alt="影子模式框架图" style="display:block;width:100%;height:auto;max-height:440px;object-fit:contain"></a><figcaption style="[[cap]]">Fig. R5-A — Shadow Mode Framework</figcaption></figure>
+<figure style="margin:0"><a href="#lightbox" style="[[plate]]"><img src="[[img:thesis_curve]]" alt="影子模式与普通训练的爆震率对比曲线" style="display:block;width:100%;height:auto"></a><figcaption style="[[cap]]">Fig. R5-B — Knocking Rate · Shadow Mode vs. Normal Training</figcaption></figure>
 </div>
 <div style="[[text]]">
-<p style="[[no]]">R3</p>
+<p style="[[no]]">R5</p>
 <h2 style="[[pt]]">影子模式下的深度强化学习在内燃机控制中的应用</h2>
 <p style="[[mono]];margin:12px 0 0">2024.03 — 2024.08 · 学士论文 · 成绩 <span style="color:#D9B77E">1.0</span></p>
 <div style="[[tags]]"><span style="[[tag]]">研究</span><span style="[[tag]]">机器学习</span></div>

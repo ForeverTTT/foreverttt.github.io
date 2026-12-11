@@ -1,0 +1,13 @@
+{
+  "name": "foreverttt.github.io",
+  "private": true,
+  "description": "Build tooling for the personal site. Nothing here is shipped to the browser as-is.",
+  "scripts": {
+    "bundle": "node tools/bundle.mjs",
+    "build": "node tools/bundle.mjs && python tools/build.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.187.0"
+  }
+}

@@ -2,11 +2,12 @@
 :root {
   --void: #05070D; --abyss: #0A0F1C; --star: #E9EEF7; --soft: #C5CCDA; --mist: #8B96AB;
   --label: #7E89A0; --aurum: #D9B77E; --line: rgba(233, 238, 247, .1);
-  --jost: Jost, 'Noto Sans SC', sans-serif;
+  --sys: -apple-system, 'Segoe UI', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --jost: Jost, var(--sys);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--void); }
-body { margin: 0; background: var(--void); color: var(--star); font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--void); color: var(--star); font-family: var(--sys); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: #7FB2FF; text-decoration: none; transition: color .25s ease; }
 a:hover { color: var(--aurum); }
 button { font: inherit; color: inherit; }
@@ -27,7 +28,8 @@ main { position: relative; z-index: 1; }
 .gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
 .gl.on { opacity: 1; }
 #contact .gl { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 100%); }
-.hero-copy, .x-chrome { position: relative; }
+.hero-copy, .x-chrome { position: relative; z-index: 1; }
+@media (max-width: 760px) { .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(0deg, rgba(5, 7, 13, .92) 0%, rgba(5, 7, 13, .7) 55%, rgba(5, 7, 13, 0) 100%); pointer-events: none; } }
 .x-name { transition: opacity 2.2s ease, letter-spacing 3.6s cubic-bezier(.16, .8, .2, 1), filter 2.4s ease; }
 .x-sub { transition: opacity 1.5s ease .9s, transform 1.5s ease .9s; }
 .x-enter, .x-chrome { transition: opacity 1.1s ease; }
@@ -37,7 +39,7 @@ main { position: relative; z-index: 1; }
 }
 
 /* twin */
-.bgfull-twin { background: var(--void) url(../img/twin.jpg) 58% 50% / cover no-repeat; }
+.bgfull-twin { background: var(--void) url(../img/twin.webp) 58% 50% / cover no-repeat; }
 .bgfull-twin::before, .bgfull-twin::after { content: ''; position: absolute; left: 0; right: 0; height: 140px; pointer-events: none; z-index: 1; }
 .bgfull-twin::before { top: 0; background: linear-gradient(180deg, var(--void), rgba(5, 7, 13, 0)); }
 .bgfull-twin::after { bottom: 0; background: linear-gradient(0deg, var(--void), rgba(5, 7, 13, 0)); }
@@ -126,3 +128,28 @@ article[hidden] { display: none !important; }
   .rv { opacity: 1; transform: none; transition: none; }
   * { animation: none !important; }
 }
+
+/* hero: schools and employers */
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 17px; }
+.facts li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; font-size: clamp(15px, 1.3vw, 18px); letter-spacing: .05em; color: var(--star); }
+.facts .k { flex: none; width: 46px; font-size: 12px; letter-spacing: .32em; color: var(--label); }
+.facts .org { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
+.facts .what { color: var(--soft); font-size: .88em; letter-spacing: .08em; }
+img.logo { display: block; width: auto; flex: none; opacity: .95; }
+@media (max-width: 760px) {
+  .facts { gap: 14px; }
+  .facts li { gap: 8px 18px; }
+  .facts .k { width: 100%; }
+}
+
+/* hero: orbit by drag, replay */
+.orbitable { cursor: grab; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
+.orbitable.dragging { cursor: grabbing; }
+.orbitable a, .orbitable button { cursor: pointer; }
+.hero-tools { display: inline-flex; align-items: center; gap: 22px; }
+.replay, .drag-hint { display: none; }
+.has-gl .drag-hint { display: inline; transition: opacity .6s ease; }
+.has-gl.orbited .drag-hint { opacity: .35; }
+.has-gl .replay { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 16px; background: rgba(5, 7, 13, .45); border: 1px solid rgba(233, 238, 247, .22); border-radius: 2px; transition: border-color .25s ease, color .25s ease; }
+.has-gl .replay:hover { border-color: var(--aurum); color: var(--aurum) !important; }
+@media (max-width: 560px) { .has-gl .drag-hint { display: none; } }

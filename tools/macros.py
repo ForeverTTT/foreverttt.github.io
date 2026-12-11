@@ -1,10 +1,10 @@
 # Style macros: [[name]] in src/sections/*.html expands to these declarations.
 M={
-"sans":"font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif",
-"serif":"font-family:Jost,'LXGW WenKai TC','Noto Sans SC',sans-serif;font-weight:300",
+"sans":"font-family:-apple-system,'Segoe UI','PingFang SC','HarmonyOS Sans SC','MiSans','Microsoft YaHei','Noto Sans CJK SC',sans-serif",
+"serif":"font-family:Jost,'LXGW WenKai TC',-apple-system,'Segoe UI','PingFang SC','HarmonyOS Sans SC','MiSans','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-weight:300",
 "song":"font-family:Jost,'LXGW WenKai TC','Kaiti SC',STKaiti,KaiTi,serif;font-weight:400",
-"sub":"font-family:Jost,'Noto Sans SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0",
-"mono":"font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0",
+"sub":"font-family:Jost,-apple-system,'Segoe UI','PingFang SC','HarmonyOS Sans SC','MiSans','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-weight:300;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#8B96AB;margin:22px 0 0",
+"mono":"font-family:Jost,-apple-system,'Segoe UI','PingFang SC','HarmonyOS Sans SC','MiSans','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#7E89A0",
 "c":"max-width:1320px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box;position:relative",
 "root":"width:100%;box-sizing:border-box;position:relative;overflow:hidden;color:#E9EEF7;[[sans]]",
 "h2":"[[song]];font-weight:300;font-size:clamp(44px,6.2vw,92px);line-height:1.08;letter-spacing:.08em;margin:0;color:#E9EEF7",
@@ -27,7 +27,7 @@ M={
 "shot":"display:block;border-radius:4px;overflow:hidden;border:1px solid rgba(233,238,247,.12)",
 "no":"[[serif]];font-weight:200;font-size:88px;line-height:1;letter-spacing:.02em;color:#566079;margin:0",
 "pt":"[[song]];font-size:40px;line-height:1.25;letter-spacing:.03em;margin:14px 0 0;color:#E9EEF7",
-"slo":"font-family:Jost,'Noto Sans SC',sans-serif;font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;color:#D9B77E;margin:14px 0 0",
+"slo":"font-family:Jost,-apple-system,'Segoe UI','PingFang SC','HarmonyOS Sans SC','MiSans','Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.22em;text-transform:uppercase;color:#D9B77E;margin:14px 0 0",
 "sec":"[[mono]];margin:34px 0 12px",
 "b":"color:#E9EEF7;font-weight:500",
 "ul":"display:flex;flex-direction:column;gap:12px",
