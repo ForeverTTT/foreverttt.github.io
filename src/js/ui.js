@@ -80,7 +80,7 @@ function slidesOf(scope) {
   const out = [];
   $$('a[data-lb]', scope).forEach((a) => {
     const img = $('img', a), fig = a.closest('figure'), cap = fig && $('figcaption', fig);
-    out.push({ src: a.getAttribute('href'), alt: img.alt, cap: cap ? cap.textContent.replace(/\s*·\s*另有.*$/, '').trim() : img.alt, from: a });
+    out.push({ src: a.getAttribute('href'), alt: img.alt, cap: a.dataset.lbCap || (cap ? cap.textContent.replace(/\s*·\s*另有.*$/, '').trim() : img.alt), from: a });
     (a.dataset.lbExtra || '').split(';;').filter(Boolean).forEach((x) => {
       const [src, text] = x.split('|');
       out.push({ src, alt: text, cap: text, from: a });
