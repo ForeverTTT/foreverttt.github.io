@@ -340,6 +340,7 @@ export function start() {
 
   function loop(now) {
     requestAnimationFrame(loop);
+    if (root.classList.contains('vy-on')) { prev = now; return; }   // Voyage is on screen: Classic rests
     const dt = now - prev; prev = now;
     cx += (mx - cx) * .06; cy += (my - cy) * .06;
     if (!orbit.on) {                       // coast, then let the tilt settle back
