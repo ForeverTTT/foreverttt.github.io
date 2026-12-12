@@ -73,6 +73,7 @@ filterBtns.forEach((btn, i) => {
 });
 
 /* ---------- lightbox ---------- */
+const lbThumbs = $('#lb-thumbs');
 const lb = $('#lb'), lbImg = $('#lb-img'), lbView = $('#lb-view'), lbCap = $('#lb-cap'), lbCount = $('#lb-count'), lbZoom = $('#lb-zoom');
 let group = [], at = 0, zoom = 1, px = 0, py = 0, opener = null;
 
@@ -104,6 +105,7 @@ function show(i) {
   lbCap.textContent = s.cap;
   lbCount.textContent = group.length > 1 ? String(at + 1).padStart(2, '0') + ' / ' + String(group.length).padStart(2, '0') : '';
   $('#lb-prev').style.visibility = $('#lb-next').style.visibility = group.length > 1 ? '' : 'hidden';
+  $$('button', lbThumbs).forEach((b, j) => b.setAttribute('aria-current', String(j === at)));
   setZoom(1);
 }
 function openLb(slides, i, from) {
@@ -111,6 +113,13 @@ function openLb(slides, i, from) {
   group = slides; opener = from;
   lb.hidden = false;
   root.style.overflow = 'hidden';
+  // Voyage shows the whole set as a strip of thumbnails; Classic keeps its plain viewer
+  lbThumbs.replaceChildren(...(root.classList.contains('vy-on') && slides.length > 1 ? slides.map((s, j) => {
+    const b = document.createElement('button'), im = document.createElement('img');
+    b.type = 'button'; b.setAttribute('aria-label', '第 ' + (j + 1) + ' 张'); im.src = s.src; im.alt = '';
+    b.append(im); b.addEventListener('click', () => show(j));
+    return b;
+  }) : []));
   show(i);
   $('#lb-close').focus();
 }

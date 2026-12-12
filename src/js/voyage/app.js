@@ -51,6 +51,8 @@ const SCENE = {
   title: { name: 'hole', cx: .68, cy: .43 }, map: { name: 'map', cx: .4, cy: .5 }, cruise: { name: 'cruise', cx: .5, cy: .46 },
   interior: { name: 'interior', cx: .5, cy: .45 },
 };
+const WALLS = [[...B(1186, 150), ...B(1336, 600)], [...B(1060, 250), ...B(1130, 546)]];   // the two wall panels in the archive plate
+const SAT = [[B(393, 196), .13, 14], [B(640, 330), .136, -14]];                              // where figure cards orbit: centre, width, tilt
 const CATS = ['all', 'agent', 'fullstack', 'ml', '3d', 'research'];
 
 function readPage() {
@@ -119,6 +121,13 @@ function spot(at, cls, label, onclick, opts = {}) {
   const el = h('button', { class: 'vy-spot ' + cls, type: 'button', onclick, 'aria-label': opts.aria || txt(label) }, h('span', { class: 'vy-ret', html: opts.glyph || RETICLE }), label);
   spotsEl.append(el);
   const s = { el, at };
+  spots.push(s);
+  return s;
+}
+function quad(rect, cls, kids, onclick, aria) {
+  const el = h(onclick ? 'button' : 'div', { class: 'vy-quad ' + cls, type: onclick ? 'button' : null, onclick, 'aria-label': aria, 'aria-hidden': onclick ? null : 'true' }, kids);
+  spotsEl.append(el);
+  const s = { el, rect };
   spots.push(s);
   return s;
 }
@@ -329,11 +338,30 @@ function buildItem(v) {
     stageEl.append(backBtn('返回行星系'),
       h('div', { class: 'vy-head' }, h('p', { class: 'vy-mono gold' }, s.tag, h('span', {}, '行星 ' + String(v.i + 1).padStart(2, '0') + ' / ' + n)), h('div', { class: 'vy-clone' }, heads)),
       panel('right', host), h('div', { class: 'vy-steps' }, nav(-1), nav(1)));
+    // the project's own figures orbit the planet as image cards; a click opens that figure
+    const figs = $$('a[data-lb]', it.el);
+    if (figs.length) quad([-.247, .179, .527, 1.061], 'orbit');
+    figs.slice(0, 2).forEach((a, k) => {
+      const img = $('img', a), fig = a.closest('figure'), cap = a.dataset.lbCap || txt(fig && $('figcaption', fig)).replace(/\s*·\s*另有.*$/, '') || img.alt;
+      const [c, w, ry] = SAT[k], hv = w * 1.5 * .62;
+      const sat = quad([c[0] - w / 2, c[1] - hv / 2, c[0] + w / 2, c[1] + hv / 2], 'sat s' + (k + 1), [
+        h('span', { class: 'vy-plate', style: 'transform:perspective(900px) rotateY(' + ry + 'deg)' }, thumb(img, 'vy-satimg'), h('i', { class: 'c tl' }), h('i', { class: 'c tr' }), h('i', { class: 'c bl' }), h('i', { class: 'c br' })),
+        h('span', { class: 'vy-satcap' }, h('small', { class: 'gold' }, '卫星 · 图 ' + (k + 1) + ' / ' + figs.length), cap && h('span', {}, cap)),
+      ], () => a.click(), '放大查看：' + (cap || img.alt));
+      sat.bob = k + 1;
+    });
     setHints([['滚轮', '阅读'], ['←', '上一颗'], ['→', '下一颗'], ['Esc', '返回行星系', back]]);
   } else if (v.id === 'experience') {
     stageEl.append(backBtn('离开档案舱'), panel('left', h('p', { class: 'vy-mono gold' }, '档案 ' + it.no, h('span', {}, (v.i + 1) + ' / ' + n)), host),
       h('div', { class: 'vy-tabs' }, s.items.map((o, j) => h('button', { type: 'button', 'aria-pressed': String(j === v.i), onclick: () => step(j - v.i) }, h('b', {}, o.no), o.name))));
     spot(B(720, 410), 'window', h('span', { class: 'vy-lab' }, h('small', {}, '观景窗 · 返回空间站外部')), back);
+    // the other archives hang on the right wall; the next two are lit, and a click walks over to one
+    WALLS.forEach((w, k) => {
+      const j = (v.i + 1 + k) % n, o = s.items[j];
+      quad(w, 'wall ' + (k ? 'far' : 'near') + (o.logo ? ' logo' : ''), [thumb(o.img, 'vy-wallimg'),
+        h('span', { class: 'vy-wallcap' }, h('b', { class: 'vy-letter' }, o.no), !k && [h('small', { class: 'gold' }, o.tag), h('span', {}, o.name), h('small', {}, o.date)])],
+      () => step(j - v.i), '档案 ' + o.no + ' ' + o.name);
+    });
     view.keys = { a: () => step(-1), d: () => step(1) };
     setHints([['A', '上一份', () => step(-1)], ['D', '下一份', () => step(1)], ['滚轮', '阅读'], ['Esc', '离开档案舱', back]]);
   } else {
@@ -385,13 +413,20 @@ function back() {
   if (view.k === 'cruise') return go({ k: 'map', sel: view.to }, 'back');
   if (view.k === 'map') return go({ k: 'title' }, 'back');
 }
-function place() {
+function seat() {
+  const T = performance.now() / 1000;
   for (const s of spots) {
-    const p = stage.project(s.at[0], s.at[1]);
-    s.el.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
+    if (s.rect) {                      // a rectangle on the plate; satellites drift a little on their orbit
+      const dx = s.bob ? Math.sin(T * .35 + s.bob * 2) * .004 : 0, dy = s.bob ? Math.cos(T * .28 + s.bob) * .006 : 0;
+      const a = stage.project(s.rect[0] + dx, s.rect[1] + dy), b = stage.project(s.rect[2] + dx, s.rect[3] + dy);
+      s.el.style.cssText = 'transform:translate(' + a[0].toFixed(1) + 'px,' + a[1].toFixed(1) + 'px);width:' + (b[0] - a[0]).toFixed(1) + 'px;height:' + (b[1] - a[1]).toFixed(1) + 'px';
+    } else {
+      const p = stage.project(s.at[0], s.at[1]);
+      s.el.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)';
+    }
   }
-  if (tick) tick(0);
 }
+function place() { seat(); if (tick) tick(0); }
 
 /* content links (#works, #paper-seta …) lead to the matching place in the voyage */
 function follow(hash) {
@@ -463,7 +498,7 @@ function build() {
     stageEl, h('footer', { class: 'vy-bottom' }, hintsEl, progEl), loadEl);
   document.body.append(ui);
   stage = createStage(canvas);
-  stage.onframe((dt) => { if (!busy || spots.length) { for (const s of spots) { const p = stage.project(s.at[0], s.at[1]); s.el.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px)'; } } if (tick && !busy) tick(dt); });
+  stage.onframe((dt) => { if (spots.length) seat(); if (tick && !busy) tick(dt); });
 
   window.addEventListener('resize', () => { if (!ui.hidden) { stage.resize(); place(); } });
   // look around: the pointer tilts the view, a drag on open space pans it
@@ -495,7 +530,7 @@ function build() {
       if (view.k === 'item') view.step(d);
       else if (view.k === 'sec') { const s = SECS[(byId[view.id].i + d + SECS.length) % SECS.length]; enter(s.id, 'warp'); }
     }
-  });
+  }, true);   // capture: runs before the figure viewer closes itself, so its Esc and arrows stay its own
   window.addEventListener('popstate', (e) => {
     if (ui.hidden || !e.state || !e.state.vy) return;
     go(e.state.vy, 'fade', { pop: true });

@@ -114,6 +114,45 @@ html.vy-landed main { animation: vy-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
 .vy-spot:hover, .vy-spot.hot { z-index: 3; }
 .vy-route { position: absolute; height: 0; border-top: 1px dashed rgba(217, 183, 126, .8); transform-origin: 0 0; transition: opacity .3s; }
 
+/* figures in orbit, archives on the wall */
+.vy .vy-quad { position: absolute; left: 0; top: 0; display: block; padding: 0; will-change: transform; pointer-events: none; }
+.vy button.vy-quad { pointer-events: auto; cursor: pointer; }
+.vy-quad.orbit { border: 1px dashed rgba(217, 183, 126, .5); border-radius: 50%; clip-path: inset(0 0 52% 30%); }
+.vy-quad.sat { overflow: visible; }
+.vy-plate { position: absolute; inset: 0; display: block; background: #fff; box-shadow: 0 0 0 1px rgba(233, 238, 247, .3), 0 0 44px rgba(127, 178, 255, .3); transition: box-shadow .3s, scale .4s cubic-bezier(.2, .7, .2, 1); }
+.vy-plate .vy-satimg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vy-plate .c { position: absolute; width: 10px; height: 10px; border: 0 solid var(--gold); }
+.vy-plate .tl { left: -6px; top: -6px; border-width: 1px 0 0 1px; } .vy-plate .tr { right: -6px; top: -6px; border-width: 1px 1px 0 0; }
+.vy-plate .bl { left: -6px; bottom: -6px; border-width: 0 0 1px 1px; } .vy-plate .br { right: -6px; bottom: -6px; border-width: 0 1px 1px 0; }
+.vy-quad.sat:hover .vy-plate, .vy-quad.sat:focus-visible .vy-plate { scale: 1.06; box-shadow: 0 0 0 1px var(--gold), 0 0 60px rgba(217, 183, 126, .45); }
+.vy-satcap { position: absolute; left: 0; top: calc(100% + 12px); width: 100%; min-width: 190px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 6px 10px; background: rgba(3, 5, 10, .66); text-align: left; }
+.vy-satcap small { font: 400 10px/1.3 var(--jost); letter-spacing: .24em; text-transform: uppercase; }
+.vy-satcap span { font: 300 12px/1.4 var(--jost); letter-spacing: .03em; color: var(--star); }
+.vy-quad.wall { overflow: hidden; clip-path: polygon(0 4.5%, 100% 0, 100% 100%, 0 94.5%); background: rgba(8, 14, 28, .55); }
+.vy-quad.wall.far { clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 96%); }
+.vy-wallimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .94; transition: scale .6s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+.vy-quad.wall.logo .vy-wallimg { inset: 22% 14% auto; width: 72%; height: auto; object-fit: contain; opacity: .9; }
+.vy-quad.wall::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5, 8, 15, .05) 30%, rgba(5, 8, 15, .92) 90%), repeating-linear-gradient(0deg, rgba(127, 178, 255, .09) 0 1px, transparent 1px 4px); }
+.vy-quad.wall:hover .vy-wallimg, .vy-quad.wall:focus-visible .vy-wallimg { scale: 1.06; opacity: 1; }
+.vy-wallcap { position: absolute; left: 9%; right: 6%; bottom: 9%; z-index: 1; display: flex; flex-direction: column; gap: 5px; text-align: left; text-shadow: var(--sh); font: 400 13px/1.45 var(--sys); color: var(--star); }
+.vy-wallcap .vy-letter { width: auto; text-align: left; font-size: 36px; }
+.vy-wallcap small { font: 400 10px/1.3 var(--jost); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); }
+.vy-quad.wall.far .vy-wallcap { left: 0; right: 0; align-items: center; }
+.vy-quad.wall.far .vy-letter { font-size: 26px; }
+
+@media (max-width: 1240px) { .vy-quad.sat.s2 { display: none !important; } }
+
+/* the figure viewer, dressed for Voyage */
+#lb-thumbs { display: flex; justify-content: center; gap: 12px; padding: 0 16px 4px; overflow-x: auto; }
+#lb-thumbs:empty { display: none; }
+#lb #lb-thumbs button { width: 78px; height: 52px; padding: 0; border: 0; border-radius: 0; background: #fff; opacity: .55; box-shadow: 0 0 0 1px rgba(233, 238, 247, .25); overflow: hidden; }
+#lb #lb-thumbs button[aria-current="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--aurum); }
+#lb-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html.vy-on #lb { background: rgba(3, 5, 10, .76); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+html.vy-on .lb-top { border-bottom-color: transparent; }
+html.vy-on .lb-stage { padding-top: 14px; padding-bottom: 24px; }
+html.vy-on #lb-view { background: #fff; border-radius: 0; max-width: 1180px; margin: 0 auto; box-shadow: 0 0 0 1px rgba(233, 238, 247, .3), 0 0 70px rgba(127, 178, 255, .26); outline: 1px solid rgba(217, 183, 126, .6); outline-offset: 8px; }
+
 /* panels */
 .vy-panel { position: absolute; display: flex; flex-direction: column; background: rgba(7, 10, 18, .68); border: 1px solid rgba(233, 238, 247, .1); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); user-select: text; -webkit-user-select: text; }
 .vy-panel .c { position: absolute; width: 14px; height: 14px; border: 0 solid var(--gold); pointer-events: none; }
@@ -263,6 +302,8 @@ html.vy-landed main { animation: vy-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
   .vy-strip { display: flex; gap: 8px; position: absolute; left: 0; right: 0; bottom: 12px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
   .vy[data-view="map"] .vy-strip { bottom: auto; top: 64px; }
   .vy-lab .kai { font-size: 16px; }
+  .vy-quad.sat, .vy-quad.orbit { display: none !important; }
+  #lb #lb-thumbs button { width: 60px; height: 40px; }
   .vy-spot.planet .vy-lab span, .vy-lab.paper .vy-th, .vy-tip { display: none !important; }
   .vy-spot:not(.sel) .vy-lab.paper { display: none; }
   .vy .vy-tabs button { flex: none; max-width: 60vw; }
