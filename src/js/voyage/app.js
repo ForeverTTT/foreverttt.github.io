@@ -450,6 +450,10 @@ function classicTarget() {
   if (view.k === 'cruise') return byId[view.to].el;
   return byId.hero.el;
 }
+function toDiner() {                                       // the third version is its own page
+  try { localStorage.setItem('lf-mode', 'diner'); } catch (e) { /* private mode */ }
+  location.href = 'diner/';
+}
 export async function leave() {
   if (busy || !built) return;
   busy = true;
@@ -494,7 +498,8 @@ function build() {
         h('button', { class: 'vy-mapbtn', type: 'button', onclick: toMap }, '星图', h('kbd', {}, 'M')),
         h('div', { class: 'vy-seg', role: 'group', 'aria-label': '版本切换' },
           h('button', { type: 'button', 'aria-pressed': 'true' }, h('b', {}, '探索版'), h('span', {}, 'Voyage')),
-          h('button', { type: 'button', 'aria-pressed': 'false', onclick: leave }, h('b', {}, '简约版'), h('span', {}, 'Classic'))))),
+          h('button', { type: 'button', 'aria-pressed': 'false', onclick: leave }, h('b', {}, '简约版'), h('span', {}, 'Classic')),
+          h('button', { type: 'button', 'aria-pressed': 'false', onclick: toDiner }, h('b', {}, '餐厅版'), h('span', {}, 'Diner'))))),
     stageEl, h('footer', { class: 'vy-bottom' }, hintsEl, progEl), loadEl);
   document.body.append(ui);
   stage = createStage(canvas);

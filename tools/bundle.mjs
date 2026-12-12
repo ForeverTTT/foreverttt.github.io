@@ -8,6 +8,12 @@ await build({
   bundle: true, splitting: true, format: 'esm', target: 'es2020', minify: true, legalComments: 'none',
   outdir: 'assets/js', entryNames: '[name].min', chunkNames: '[name].min',
 });
+// Diner is a page of its own (diner/index.html) with its own bundle
+await build({
+  entryPoints: { diner: 'src/js/diner/app.js' },
+  bundle: true, format: 'esm', target: 'es2020', minify: true, legalComments: 'none',
+  outdir: 'assets/js', entryNames: '[name].min',
+});
 for (const f of readdirSync('assets/js')) {
   if (f.endsWith('.js')) console.log(f, Math.round(statSync('assets/js/' + f).size / 1024) + ' KB');
 }

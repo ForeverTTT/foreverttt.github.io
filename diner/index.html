@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linhan Li 李林翰 — 餐厅版 Diner</title>
+<meta name="description" content="李林翰（Linhan Li），慕尼黑工业大学「机器人、认知与智能」硕士在读。做多智能体系统、Graph RAG 与面向软件工程的 AI。">
+<meta name="theme-color" content="#DA291C">
+<link rel="canonical" href="../">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2305070D'/%3E%3Cellipse cx='32' cy='33' rx='25' ry='7' fill='none' stroke='%23D9B77E' stroke-width='3' transform='rotate(-12 32 33)'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%2305070D' stroke='%23D9B77E' stroke-width='3'/%3E%3C/svg%3E">
+<!-- the third way to read the site: every word comes from ../index.html; nothing is fetched from another host -->
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+  :root { --paper: #fff6e3; --ink: #14213d; --red: #da291c; --gold: #ffc72c; --bw: 1240px; --bh: 760px; --k: 1; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14213d; font-family: "Jost", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #14213d; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #c.hit { cursor: pointer; }
+  #c.drag { cursor: grabbing; }
+  .chip { background: #fff3da; border: 2px solid #14213d; border-radius: 999px; box-shadow: 0 3px 0 #14213d; }
+  #top { position: fixed; left: 18px; right: 18px; top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; z-index: 5; pointer-events: none; }
+  #top > * { pointer-events: auto; }
+  #seg { display: flex; margin-left: auto; padding: 3px; font-size: 13px; }
+  #seg a { padding: 5px 13px; border-radius: 999px; color: inherit; text-decoration: none; white-space: nowrap; }
+  #seg a span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+  #seg a[aria-current] { background: #da291c; color: #fff3da; }
+  #seg a[href]:hover { background: #ffc72c; }
+  #fine { position: fixed; right: 18px; bottom: 14px; z-index: 5; margin: 0; font-size: 11px; letter-spacing: .08em; color: rgba(255, 243, 218, .62); text-shadow: 0 1px 3px rgba(8, 6, 24, .8); pointer-events: none; transition: opacity .3s; }
+  body.panel #fine { opacity: 0; }
+  @media (max-width: 760px) { #seg a span { display: none; } #seg a { padding: 5px 10px; } #fine { right: auto; left: 18px; bottom: 62px; } }
+  #brand { padding: 7px 16px; font-weight: 600; letter-spacing: .04em; font-size: 14px; }
+  #brand { cursor: default; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  #hint, #mood { padding: 7px 14px; font-size: 13px; }
+  #hint[aria-pressed="true"] { background: #ffc72c; }
+  #nav { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; transition: opacity .3s; }
+  #nav button { padding: 8px 16px; font-size: 13px; white-space: nowrap; }
+  @media (max-width: 900px) { #card { bottom: 66px; } #nav button { padding: 8px 11px; } }
+  body.panel #nav, body.panel #top, body.panel #card { opacity: 0; pointer-events: none; }
+  #top, #card { transition: opacity .3s; }
+  #nav button[aria-current="true"] { background: #da291c; color: #fff3da; }
+  #nav button:disabled { opacity: .55; cursor: default; }
+  #label { position: fixed; z-index: 6; pointer-events: none; padding: 6px 12px; font-size: 13px; background: #14213d; color: #fff3da; border-radius: 8px; border: 2px solid #ffc72c; white-space: nowrap; transform: translate(14px, -130%); opacity: 0; transition: opacity .12s; max-width: 60vw; overflow: hidden; text-overflow: ellipsis; }
+  #label.on { opacity: 1; }
+  #dots { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+  #dots i { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #ffc72c; border: 2px solid #14213d; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.5); opacity: .55; } }
+  #vig { position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .8s; background: radial-gradient(ellipse 75% 70% at 50% 46%, rgba(8, 6, 24, 0) 52%, rgba(8, 6, 24, .62) 100%); }
+  #card { position: fixed; left: 18px; bottom: 18px; z-index: 5; padding: 10px 12px; border-radius: 12px; display: grid; grid-template-columns: repeat(5, 22px); gap: 6px; }
+  #card i { width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #b9b4aa; box-sizing: border-box; font: 600 9px/18px "Jost", sans-serif; text-align: center; color: #b9b4aa; font-style: normal; }
+  #card i.on { border: 2px solid #da291c; background: #da291c; color: #fff3da; }
+  #load { position: fixed; inset: 0; z-index: 20; background: #da291c; color: #fff3da; display: grid; place-items: center; transition: opacity .6s; }
+  #load.off { opacity: 0; pointer-events: none; }
+  #load div { text-align: center; font-size: 14px; letter-spacing: .1em; }
+  #load svg { width: 120px; display: block; margin: 0 auto 18px; }
+  #bar { width: 220px; height: 6px; border-radius: 3px; background: rgba(255, 243, 218, .3); margin: 14px auto 0; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 0; background: #ffc72c; transition: width .2s; }
+
+  /* ---- the menu: every piece of content is read in it */
+  #dim { position: fixed; inset: 0; z-index: 7; pointer-events: none; background: rgba(9, 10, 28, .58); opacity: 0; transition: opacity .45s; }
+  body.panel #dim { opacity: 1; }
+  #panel { position: fixed; inset: 0; z-index: 8; pointer-events: none; visibility: hidden; }
+  /* the menu is laid out at its own size and scaled to fit, so a narrow window still gets the open book */
+  #bookwrap { position: absolute; left: calc(50% - var(--bw) / 2); top: calc(50% - var(--bh) / 2 - 6px); width: var(--bw); height: var(--bh); transform: scale(var(--k)); perspective: 2600px; perspective-origin: 50% 45%; }
+  #panel.on { visibility: visible; }
+  #book { position: absolute; inset: 0; transform-style: preserve-3d; opacity: 0; transform: var(--from, translate(-25%, 90px) scale(.86)); transition: transform .5s cubic-bezier(.4, 0, .7, .4), opacity .3s .2s; }
+  #book.in { opacity: 1; transform: translateX(-25%); transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .2s; }
+  #book.in.open { transform: none; transition: transform .95s cubic-bezier(.45, 0, .2, 1); }
+  .pg { position: absolute; top: 0; width: 50%; height: 100%; box-sizing: border-box; }
+  #pageR { left: 50%; background: var(--paper); border-radius: 3px 18px 18px 3px; box-shadow: 0 0 0 11px var(--red), 0 34px 80px 10px rgba(4, 5, 18, .6); clip-path: inset(-140px -140px -140px 0); pointer-events: auto; }
+  #pageR::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(90deg, rgba(20, 33, 61, .2), rgba(20, 33, 61, .05) 5%, transparent 14%); }
+  /* the text runs in two columns across the spread: down the left page under the picture, then down the right page */
+  /* one thing per spread: its words on the left page, its pictures on the right; each page scrolls on its own */
+  .scr { position: absolute; bottom: 70px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(20, 33, 61, .3) transparent; transition: opacity .2s; pointer-events: auto;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
+  #pbody { left: calc(50% + 34px); right: 26px; top: 30px; }
+  #lbody { left: 36px; width: calc(50% - 62px); top: var(--lt, 130px); visibility: hidden; }
+  #book.opened #lbody { visibility: visible; }
+  #pageL { left: 0; border-radius: 18px 3px 3px 18px; overflow: hidden; visibility: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); box-shadow: 0 0 0 11px var(--red), 0 34px 80px 10px rgba(4, 5, 18, .6); clip-path: inset(-140px 0 -140px -140px); }
+  #book.opened #pageL { visibility: visible; }
+  #pageL::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(20, 33, 61, .2), rgba(20, 33, 61, .05) 5%, transparent 14%); }
+  .lhead, .lrest { background: var(--paper); }
+  .lhead { grid-row: 1; } .lmid { grid-row: 2; } .lrest { grid-row: 3; }
+  .ink { transition: opacity .2s; }
+  #book.fade .ink, #book.fade .scr { opacity: 0; }
+  .lhead .ink { display: flex; align-items: flex-end; gap: 16px; padding: 26px 36px 10px; }
+  #lnum { font: 600 66px/.82 "Jost", sans-serif; color: var(--red); letter-spacing: -.02em; }
+  .lt { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-bottom: 1px; }
+  #lname { font-size: 12px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: #7a6f5c; }
+  #lsec { font-size: 25px; font-weight: 600; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lhead::after { content: ""; display: block; height: 5px; margin: 0 36px 14px; border-top: 2px solid var(--red); border-bottom: 1px solid var(--red); }
+  .lmid { position: relative; overflow: hidden; height: var(--wh, 280px); }
+  #win { position: absolute; inset: 0 36px; border-radius: 16px; box-shadow: 0 0 0 80px var(--paper); pointer-events: auto; }
+  #win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 5px var(--ink), inset 0 10px 34px rgba(8, 10, 30, .55); pointer-events: none; }
+  #win i { position: absolute; inset: 0; border-radius: inherit; background: var(--paper); opacity: 1; transition: opacity .45s; }
+  #book.opened:not(.fade) #win i { opacity: 0; }
+  #book.nowin .lmid { display: none; }
+  .foot { position: absolute; bottom: 18px; height: 40px; display: flex; align-items: center; gap: 12px; font-size: 13px; pointer-events: auto; }
+  #footL { left: 36px; width: calc(50% - 72px); visibility: hidden; }
+  #book.opened #footL { visibility: visible; }
+  #ltitle { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #pcount { flex: none; color: #7a6f5c; letter-spacing: .08em; }
+  #footR { right: 36px; }
+  #ppage { color: #7a6f5c; letter-spacing: .08em; min-width: 44px; text-align: center; }
+  .foot button { width: 38px; height: 38px; padding: 0; font-size: 16px; }
+  .foot button:disabled { opacity: .3; cursor: default; }
+  #pclose { position: absolute; right: -4px; top: -24px; z-index: 6; padding: 7px 16px; font-size: 13px; pointer-events: auto; opacity: 0; transition: opacity .3s; }
+  #book.opened #pclose { opacity: 1; }
+  #tabs { position: absolute; right: -44px; top: 9%; width: 44px; display: flex; flex-direction: column; gap: 7px; }
+  #tabs button { height: 36px; border: 0; border-radius: 0 9px 9px 0; padding: 0 0 0 14px; font: 600 12px "Jost", sans-serif; color: #fff6e3; text-align: center; transform: translateX(-12px); transition: transform .25s; pointer-events: auto; box-shadow: 0 3px 8px rgba(4, 5, 18, .35); }
+  #tabs button:nth-child(3n+1) { background: #da291c; }
+  #tabs button:nth-child(3n+2) { background: #ffc72c; color: #14213d; }
+  #tabs button:nth-child(3n) { background: #27407a; }
+  #tabs button.on { transform: none; }
+  #cover, #leaf { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform-origin: left center; transform-style: preserve-3d; pointer-events: none; }
+  #cover { z-index: 5; transition: transform .95s cubic-bezier(.45, 0, .2, 1); }
+  #book.open #cover { transform: rotateY(-180deg); }
+  #book.opened #cover { visibility: hidden; }
+  #cover > div, #leaf > i { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  #cover .front { border-radius: 5px 18px 18px 5px; background: radial-gradient(120% 90% at 30% 20%, #ee3a2c, #d3261a 55%, #b81d13); box-shadow: 0 0 0 11px var(--red), 0 34px 80px 10px rgba(4, 5, 18, .6); display: grid; place-items: center; overflow: hidden; }
+  #cover .front::before { content: ""; position: absolute; inset: 18px 18px 18px 40px; border: 2px dashed rgba(255, 199, 44, .75); border-radius: 12px; }
+  #cover .front::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 26px; background: linear-gradient(90deg, rgba(60, 6, 2, .55), rgba(60, 6, 2, .12) 70%, transparent); }
+  #cover .art { position: relative; text-align: center; color: #fff6e3; transform: translateX(10px); }
+  #cover .art svg { width: min(46%, 240px); display: block; margin: 0 auto 26px; filter: drop-shadow(0 6px 0 rgba(90, 10, 4, .55)); }
+  #cover .plate { display: inline-block; padding: 12px 40px 13px; background: var(--paper); color: var(--ink); border-radius: 10px; border: 2px solid var(--gold); font-size: 22px; font-weight: 600; letter-spacing: .5em; text-indent: .5em; box-shadow: 0 5px 0 rgba(90, 10, 4, .5); }
+  #cover .corner { position: absolute; width: 46px; height: 46px; border: 5px solid var(--gold); filter: drop-shadow(0 2px 0 rgba(90, 10, 4, .5)); }
+  #cover .corner.a { right: 10px; top: 10px; border-left: 0; border-bottom: 0; border-radius: 0 12px 0 0; }
+  #cover .corner.b { right: 10px; bottom: 10px; border-left: 0; border-top: 0; border-radius: 0 0 12px 0; }
+  #cover .back { transform: rotateY(180deg); border-radius: 18px 3px 3px 18px; background: var(--paper); box-shadow: 0 0 0 11px var(--red); }
+  #cover .back::after, #leaf .b::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(270deg, rgba(20, 33, 61, .22), transparent 30%); }
+  #leaf { z-index: 4; visibility: hidden; }
+  #leaf > i { background: var(--paper); }
+  #leaf .f { border-radius: 3px 18px 18px 3px; background: linear-gradient(90deg, #e9dcc0, var(--paper) 22%); }
+  #leaf .b { transform: rotateY(180deg); border-radius: 18px 3px 3px 18px; }
+  #leaf.fwd { visibility: visible; animation: lfwd .8s cubic-bezier(.45, 0, .25, 1) both; }
+  #leaf.bwd { visibility: visible; animation: lbwd .8s cubic-bezier(.45, 0, .25, 1) both; }
+  @keyframes lfwd { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+  @keyframes lbwd { from { transform: rotateY(-180deg); } to { transform: rotateY(0); } }
+  @media (max-width: 560px) {
+    #bookwrap { position: static; width: auto; height: auto; transform: none; perspective: none; }
+    #book { position: fixed; inset: auto 0 0 0; width: 100vw; height: 66vh; display: flex; flex-direction: column; background: var(--paper); transform: translateY(104%); opacity: 1; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+    #book.in, #book.in.open { transform: none; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+    #cover, #leaf, #tabs, #pageR, .lmid, .lrest { display: none; }
+    #pageL { position: relative; order: -2; width: 100%; height: auto; visibility: visible; display: block; border-top: 5px solid var(--gold); clip-path: none; box-shadow: none; border-radius: 0; }
+    #pageL::after { display: none; }
+    #lbody { display: none; }
+    .lhead .ink { padding: 12px 16px 6px; gap: 12px; }
+    .lhead::after { margin: 0 16px 0; }
+    #lnum { font-size: 44px; }
+    #lsec { font-size: 20px; }
+    .foot { position: static; height: auto; padding: 6px 16px; }
+    #footL { order: -1; width: auto; visibility: visible; }
+    #footR { justify-content: flex-end; border-top: 1px solid rgba(20, 33, 61, .12); }
+    #pbody { position: relative; inset: auto; flex: 1; min-height: 0; -webkit-mask-image: none; mask-image: none; }
+    #pclose { right: 12px; top: -44px; opacity: 1; }
+    #card { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vig"></div>
+<div id="dots"></div>
+<div id="top">
+  <div id="brand" class="chip">Linhan Li</div>
+  <button id="hint" class="chip" aria-pressed="false">提示</button>
+  <button id="mood" class="chip">黄昏</button>
+  <nav id="seg" class="chip" aria-label="版本切换"><a aria-current="page">餐厅版<span> Diner</span></a><a href="../?voyage" data-mode="voyage">探索版<span> Voyage</span></a><a href="../?classic" data-mode="classic">简约版<span> Classic</span></a></nav>
+</div>
+<p id="fine">个人网站 · 非官方，与麦当劳无关</p>
+<div id="label"></div>
+<div id="nav"></div>
+<div id="card" class="chip"></div>
+<div id="dim"></div>
+<aside id="panel" aria-hidden="true">
+  <div id="bookwrap"><div id="book">
+    <div id="tabs"></div>
+    <div id="pageR" class="pg"></div>
+    <div id="pageL" class="pg">
+      <div class="lhead"><div class="ink"><b id="lnum"></b><div class="lt"><span id="lname"></span><strong id="lsec"></strong></div></div></div>
+      <div class="lmid"><div id="win"><i></i></div></div>
+      <div class="lrest"></div>
+    </div>
+    <div id="pbody" class="scr"></div>
+    <div id="lbody" class="scr"></div>
+    <div id="footL" class="foot ink"><span id="ltitle"></span><span id="pcount"></span></div>
+    <div id="footR" class="foot ink"><button id="pprev" class="chip" aria-label="上一页">←</button><span id="ppage"></span><button id="pnext" class="chip" aria-label="下一页">→</button></div>
+    <div id="leaf"><i class="f"></i><i class="b"></i></div>
+    <div id="cover">
+      <div class="front"><div class="art">
+        <svg viewBox="0 0 120 100" fill="none" stroke="#ffc72c" stroke-width="13" stroke-linecap="round"><path d="M12 94 C12 10 50 -8 60 60 C70 -8 108 10 108 94"/></svg>
+        <span class="plate">MENU</span>
+      </div><i class="corner a"></i><i class="corner b"></i></div>
+      <div class="back"></div>
+    </div>
+    <button id="pclose" class="chip">合上菜单 ✕</button>
+  </div></div>
+</aside>
+<div id="load"><div>
+  <svg viewBox="0 0 120 100" fill="none" stroke="#ffc72c" stroke-width="13" stroke-linecap="round"><path d="M12 94 C12 10 50 -8 60 60 C70 -8 108 10 108 94"/></svg>
+  <span id="loadtxt">正在备餐</span><div id="bar"><i></i></div>
+</div></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;margin:0;background:#da291c;color:#fff3da;z-index:30">餐厅版需要 JavaScript · <a href="../?classic" style="color:inherit;margin-left:.5em">打开简约版</a></p></noscript>
+<script type="module" src="../assets/js/diner.min.js"></script>
+</body>
+</html>

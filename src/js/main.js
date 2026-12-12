@@ -46,6 +46,10 @@ function openVoyage(at) {
 }
 const modeBtn = document.getElementById('mode-voyage');
 if (!hasGl) modeBtn.hidden = true;
+/* ---------- Diner: the same content as a small restaurant, on its own page (diner/) ---------- */
+const dinerBtn = document.getElementById('mode-diner');
+if (!hasGl) dinerBtn.hidden = true;
+dinerBtn.addEventListener('click', () => { try { localStorage.setItem('lf-mode', 'diner'); } catch (e) { /* private mode */ } });
 modeBtn.addEventListener('click', () => { const at = sectionInView(); dropIntro(); openVoyage(at); });
 window.addEventListener('lf-classic', classic);
 

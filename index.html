@@ -24,8 +24,10 @@
   try { calm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
   try { mode = localStorage.getItem('lf-mode') || 'voyage'; } catch (e) {}
-  if (/[?&]classic\b/.test(location.search)) mode = 'classic';   /* ?classic and ?voyage force a version */
-  if (/[?&]voyage\b/.test(location.search)) mode = 'voyage';
+  var forced = /[?&](classic|voyage)\b/.exec(location.search);   /* ?classic and ?voyage force a version */
+  if (forced) mode = forced[1];
+  /* the third version, Diner, is its own page; whoever chose it last comes back to it */
+  if (mode === 'diner') { if (gl && !location.hash) { location.replace('diner/'); return; } mode = 'voyage'; }
   if (mode === 'voyage' && gl && !calm) { document.documentElement.classList.add('vy-on'); return; }
   try {
     var seen = localStorage.getItem('lf-intro') === '1';
@@ -50,7 +52,8 @@
 <a href="#life">Life</a>
 <a href="#contact">Contact</a>
 </nav>
-<button type="button" id="mode-voyage">探索版 Voyage</button>
+<button type="button" id="mode-voyage">探索版<span> Voyage</span></button>
+<a id="mode-diner" href="diner/">餐厅版<span> Diner</span></a>
 <button type="button" id="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
 </header>
 

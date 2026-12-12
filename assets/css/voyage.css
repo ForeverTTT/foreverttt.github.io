@@ -3,9 +3,11 @@ html.vy-on, html.vy-on body { overflow: hidden; height: 100%; }
 html.vy-on main, html.vy-on #site-header, html.vy-on #ticks, html.vy-on #stars, html.vy-on #intro-ui, html.vy-on .skip-link { display: none; }
 html.vy-landed main { animation: vy-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes vy-rise { from { opacity: 0; transform: translateY(32px); } }
-#mode-voyage { font-family: var(--jost); font-size: 12px; letter-spacing: .2em; color: var(--aurum); min-height: 44px; padding: 0 14px; margin-left: 8px; border: 1px solid rgba(217, 183, 126, .55); border-radius: 2px; background: rgba(5, 7, 13, .4); cursor: pointer; white-space: nowrap; }
-#mode-voyage:hover { background: var(--aurum); color: var(--void); }
-#mode-voyage[hidden] { display: none; }
+#mode-voyage, #mode-diner { font-family: var(--jost); font-size: 12px; letter-spacing: .2em; color: var(--aurum); min-height: 44px; padding: 0 14px; margin-left: 8px; border: 1px solid rgba(217, 183, 126, .55); border-radius: 2px; background: rgba(5, 7, 13, .4); cursor: pointer; white-space: nowrap; }
+#mode-voyage:hover, #mode-diner:hover { background: var(--aurum); color: var(--void); }
+#mode-voyage[hidden], #mode-diner[hidden] { display: none; }
+#mode-diner { display: inline-flex; align-items: center; text-decoration: none; margin-left: 0; }
+@media (max-width: 640px) { #mode-voyage span, #mode-diner span { display: none; } #mode-voyage, #mode-diner { padding: 0 10px; letter-spacing: .1em; } #mode-voyage { margin-left: auto; } #mode-diner { margin-left: -14px; } #menu-btn { margin-left: -12px; } }
 
 .vy { --gold: #D9B77E; --star: #E9EEF7; --soft: #C5CCDA; --label: #8B96AB; --blue: #7FB2FF; --pad: clamp(16px, 3vw, 44px);
   --kai: Jost, 'LXGW WenKai TC', 'Kaiti SC', STKaiti, KaiTi, serif; --sh: 0 1px 14px rgba(3, 5, 10, .9), 0 0 2px rgba(3, 5, 10, .9);
