@@ -593,7 +593,7 @@ function build() {
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
     const now = new Date(), val = (k) => +parts.find((p) => p.type === k).value;
     const off = ((val('hour') * 60 + val('minute')) - (now.getUTCHours() * 60 + now.getUTCMinutes()) + 1440) % 1440;
-    const it = item({ id: 'clock' + i, sec: 2, st: [4, 3], t: g, get, spin: 0, kick: (u) => { it.spin = (1 - ease(u)) * PI * 6; } });
+    const it = item({ id: 'clock' + i, sec: 2, st: [4, 3], t: g, get, plain: true, spin: 0, kick: (u) => { it.spin = (1 - ease(u)) * PI * 6; } });
     ambient.push(() => {
       const d = new Date(), sec = d.getUTCSeconds() + d.getUTCMilliseconds() / 1000, min = (d.getUTCHours() * 60 + d.getUTCMinutes() + off) % 1440 + sec / 60;
       hh.quaternion.setFromAxisAngle(Y, -(min / 720) * PI * 2 - it.spin / 12);
@@ -897,6 +897,28 @@ function takeShots(roots) {                                // every picture leav
   }
   return out;
 }
+const entryAt = (el) => items.find((x) => !x.go && !x.menu && x.grp !== 'toc' && x.get().filter(Boolean)[0] === el);
+function goCards(roots) {                                  // a row of links to other entries ("这学期做出来的东西") is set large, each with that entry's own picture
+  for (const root of roots) {
+    for (const row of new Set([...root.querySelectorAll('[data-go]')].map((a) => a.parentElement))) {
+      const kids = [...row.children];
+      if (kids.length < 2 || kids.some((a) => a.querySelector('img')) || [...row.childNodes].some((n) => n.nodeType === 3 && clean(n.textContent))) continue;   // plain text links only
+      const pics = kids.map((a) => { const el = a.dataset.go && D.getElementById(a.dataset.go), im = el && entryAt(el) && [...el.querySelectorAll('img')].find((m) => !isLogo(m)); return im && im.getAttribute('src'); });
+      if (!pics.every(Boolean)) continue;
+      row.classList.add('go-row');
+      kids.forEach((a, k) => {
+        const name = document.createElement('span'), im = new Image();
+        name.className = 'go-name';
+        name.append(...a.childNodes);
+        im.src = ROOT + pics[k]; im.alt = '';
+        a.classList.add('go-card');
+        a.append(im, name);
+      });
+      const label = row.previousElementSibling;
+      if (label && !label.children.length && clean(label.textContent).length <= 20) label.classList.add('go-label');
+    }
+  }
+}
 function moreList(o) {                                     // the rest of the section, listed like the dishes on a menu
   const nav = document.createElement('nav'), h = document.createElement('div');
   nav.className = 'more';
@@ -927,9 +949,10 @@ function fillBook(o) {
   book.classList.toggle('nowin', !o.win);
   [...$('#tabs').children].forEach((b, k) => b.classList.toggle('on', k === o.sec));
   const nodes = o.ready || o.nodes.filter(Boolean).map(fix), list = o.more && o.more.length > 1 ? [moreList(o)] : [];
-  if (phone()) { const shots = takeShots(nodes); L.replaceChildren(); R.replaceChildren(...nodes.filter((n) => !n.gone && hasContent(n)), ...shots, ...list); }   // one column: words, pictures, list
+  if (phone()) { const shots = takeShots(nodes); goCards(nodes); L.replaceChildren(); R.replaceChildren(...nodes.filter((n) => !n.gone && hasContent(n)), ...shots, ...list); }   // one column: words, pictures, list
   else {
     const shots = takeShots(nodes), text = nodes.filter((n) => !n.gone && hasContent(n));
+    goCards(text);
     const pics = o.cover ? o.more.map((r) => {             // a section opens on its heading and its list, facing one picture from each entry
       const f = takeShots(r.get().filter(Boolean).map(fix))[0];
       if (!f) return null;
@@ -1047,7 +1070,7 @@ async function focus(it) {
   const g = group(it), i = g.indexOf(it);
   const ents = it.grp === 'toc' ? entriesOf(it.sec) : [];   // a board cell opens its section: the heading, then what the section holds
   const flight = fly(closeUp(it), prev ? 0.9 : 1.1);
-  await showBook({ sec: it.sec, title: it.label || titleOf(it), i, n: g.length, win: true, dir: prev && g.indexOf(prev) > i ? -1 : 1, first: i <= 0, last: i >= g.length - 1,
+  await showBook({ sec: it.sec, title: it.label || titleOf(it), i, n: g.length, win: !it.plain, dir: prev && g.indexOf(prev) > i ? -1 : 1, first: i <= 0, last: i >= g.length - 1,
     ...(ents.length > 1 ? { cover: true, ready: headOf(it.sec), more: ents.map((x, k) => ({ n: pad2(k + 1), t: x.label || titleOf(x), go: () => focus(x), get: () => x.get() })) }
       : g.length > 1 ? { nodes: it.get(), more: g.map((x, k) => ({ n: pad2(k + 1), t: x.label || titleOf(x), cur: x === it, go: () => focus(x) })) }
         : { nodes: it.get(), moreTitle: 'Menu', more: secList(it.sec) }) });
@@ -1199,7 +1222,7 @@ async function start() {
   const vars = document.createElement('style');
   vars.textContent = (css.match(/:root\s*\{[^}]*\}/g) || []).join('\n');
   document.head.append(vars);
-  const sheet = '<style>' + css.replace(/(^|[}\s,])body(?=\s*[{,])/g, '$1.site-body') +
+  const sheet = '<style>' + css.replace(/(^|[}\s,])body(?=\s*[{,])/g, '$1.site-body').replace(/url\((['"]?)\.\.\//g, 'url($1' + ROOT + 'assets/') +   // the sheet's own paths are relative to assets/css/
     '\n.site-body{--void:#fff6e3;--abyss:#f3e7cc;--star:#14213d;--soft:#2f3a5a;--mist:#5f6880;--label:#7a6f5c;--aurum:#d0241a;--line:rgba(20,33,61,.14);' +
     'background:transparent;color:#14213d;box-sizing:border-box;padding:2px 10px 34px 2px;overflow-x:hidden;overflow-wrap:anywhere;min-height:100%}' +
     '.site-body>*+*{margin-top:22px}.site-body>:first-child{padding-top:0!important;margin-top:0!important}.site-body img{height:auto}.site-body a{color:#0b57a4}' +
@@ -1207,6 +1230,11 @@ async function start() {
     '.big{margin:0}.big a{display:block;padding:8px;background:#fff;border:1px solid rgba(20,33,61,.14);border-radius:8px;box-shadow:0 10px 26px rgba(20,33,61,.16)}' +
     '.big img,.big video{display:block;margin:0 auto;max-width:100%;max-height:var(--ph,620px);width:auto;height:auto;border-radius:4px}' +
     '.big figcaption{margin:9px 2px 0;font:400 12.5px/1.5 Jost,var(--sys,sans-serif);letter-spacing:.04em;color:#7a6f5c}' +
+    '.go-label{font-size:16px!important;letter-spacing:.12em!important;font-weight:600!important;color:#d0241a!important;margin:30px 0 12px!important}' +
+    '.go-row{display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:12px!important}' +
+    '.site-body a.go-card{display:flex!important;flex-direction:row;align-items:center!important;gap:16px!important;min-height:0!important;padding:8px 14px 8px 8px;background:#fff;border:1px solid rgba(20,33,61,.16);border-radius:8px;box-shadow:0 6px 16px rgba(20,33,61,.13);color:#14213d!important;font-size:22px!important;font-weight:600;letter-spacing:0!important;cursor:pointer}' +
+    '.site-body a.go-card:hover{border-color:#da291c;box-shadow:0 8px 20px rgba(208,36,26,.2)}' +
+    '.go-card img{display:block;flex:none;width:44%;max-width:170px;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:4px}.go-name{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:normal}' +
     '.more{display:flex;flex-direction:column;font-family:Jost,var(--sys,sans-serif)}.site-body>*+.more{margin-top:34px}' +
     '.more-h{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#7a6f5c;padding:2px 4px 12px;border-bottom:2px solid #d0241a}' +
     '.more button{display:flex;align-items:baseline;gap:14px;width:100%;padding:13px 6px;background:none;border:0;border-bottom:1px dashed rgba(20,33,61,.24);font:inherit;font-size:15px;line-height:1.4;color:#14213d;text-align:left;cursor:pointer}' +
@@ -1242,7 +1270,12 @@ async function start() {
     const el = a && D.getElementById(a.dataset.go), sec = el && el.closest('main > section');
     if (!sec) return;
     const k = SEC.findIndex((x) => x[2] === (sec.id === 'works-more' ? 'works' : sec.id));
-    if (k >= 0) { ev.preventDefault(); readSection(k); }
+    if (k < 0) return;
+    ev.preventDefault();
+    const it = entryAt(el), at = it && mode === 'menu' ? entriesOf(k).findIndex((x) => x.get().filter(Boolean)[0] === el) : -1;
+    if (it && mode === 'focus') focus(it);                 // straight to that entry: the thing in the room, or its page in the menu
+    else if (at >= 0 && seqLen(k) > 1) setSpread(k, at + 1);
+    else readSection(k);
   };
   shadow.addEventListener('click', jump);
   shadowL.addEventListener('click', jump);
