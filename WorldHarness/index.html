@@ -108,7 +108,7 @@ table.scores tfoot td.wo{color:var(--orange)}table.scores tfoot td.wi{color:var(
 .stage h3 span{color:var(--blue);margin-right:6px}
 .stage p{margin:0;color:var(--muted);font-size:15.5px}
 .feats{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.feats .stage{grid-column:span 3;padding:0;overflow:hidden}
+.feats .stage{grid-column:span 4;padding:0;overflow:hidden}
 .feats .ph{position:relative;margin:0}
 .feats .ph img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#1a1c22}
 .feats .lb{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;pointer-events:none}
@@ -178,7 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <figure><a class="shot" href="play/isel/" aria-label="Play Floating isles in your browser"><video src="assets/isel3-b.mp4" poster="assets/posters/isel3-b.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Floating isles<a href="play/isel/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
     <figure><a class="shot" href="play/sunset/" aria-label="Play Sunset lake in your browser"><video src="assets/sunset.mp4" poster="assets/posters/sunset.jpg" muted loop playsinline autoplay preload="auto"></video></a><figcaption>Sunset lake<a href="play/sunset/"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Play</a></figcaption></figure>
   </div>
-  <p class="playnote">Each world opens in the viewer at the photo's camera: right-drag to look, W A S D to fly, the wheel moves forward; the <b>.glb</b> button there downloads the whole world as one glTF file. It loads 20 to 45 MB; a desktop browser with a graphics card works best.</p>
+  <p class="playnote">Each world opens in the viewer at the photo's camera: right-drag to look, W A S D to fly, the wheel moves forward. Press <b>G</b> to move objects (click selects, drag picks one up, letting go drops it), <b>H</b> lists every control; the <b>.glb</b> button there downloads the whole world as one glTF file. It loads 20 to 45 MB; a desktop browser with a graphics card works best.</p>
 </div></header>
 
 
@@ -194,6 +194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="stage"><figure class="ph"><img src="assets/highlights/camera.jpg" alt="The living-room photo with the edges of its two walls carried on to two vanishing points on the horizon, and the floor lamp, taken as 1.65 m tall, as the ruler: field of view 41.1 degrees, pitch +1.7 degrees, eye height 0.63 m" width="960" height="540" loading="lazy"><div class="lb"><span>Wall lines</span><span>Lamp as ruler</span></div></figure><div class="tx"><h3>LLM-guided camera from one photo</h3><p>No pose network. The LLM finds the clues (vanishing points, the horizon, an object of known size) and works out field of view, pitch and eye height; a tool checks that they agree. With no clue, the guess is marked low confidence.</p></div></div>
     <div class="stage"><figure class="ph"><img src="assets/highlights/graph.jpg" alt="The photo with every object coloured and lines joining the objects that touch" width="960" height="540" loading="lazy"><div class="lb"><span>Objects and their contacts</span></div></figure><div class="tx"><h3>Object graph</h3><p>The agent gives each object's distance and relations: rests on, spans, attached. A least-squares solve turns them into a 3D layout, so things that touch in the photo also touch in 3D.</p></div></div>
     <div class="stage"><figure class="ph"><img src="assets/highlights/export.jpg" alt="Left the exported scene.glb of the floating isles opened in plain three.js, right four exported objects: castle, sofa, armchair and rune arch" width="960" height="540" loading="lazy"><div class="lb"><span>scene.glb</span><span>objects/*.glb</span></div></figure><div class="tx"><h3>Reusable 3D assets</h3><p>One command exports a world as standard <b>glTF 2.0</b>: one <b>scene.glb</b> with every object in place, the sky, the sun and the photo's camera, plus one <b>.glb</b> per object, in metres. Take them into Blender, Unity, Unreal, Godot or three.js.</p></div></div>
+    <div class="stage"><figure class="ph"><img src="assets/highlights/interact.jpg" alt="The living-room scene three times: as a shaded wireframe, with its physics colliders drawn, and with the armchair picked up in mid-air" width="960" height="540" loading="lazy"><div class="lb"><span>Wireframe</span><span>Colliders</span><span>Pick up, drop</span></div></figure><div class="tx"><h3>A scene you can touch</h3><p>See the scene as <b>wireframe</b> or with its <b>physics colliders</b>, then move things: click an object for move, rotate and scale handles, or drag to pick it up. Let go and it <b>falls under gravity</b>, lands on the floor or the furniture, and can tip over.</p></div></div>
   </div>
 </div></section>
 
@@ -430,7 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <rect x="358.6" y="709" width="22" height="11" rx="5.5" fill="#dcebfb" stroke="#4b86c4" stroke-width="1.2"/>
 <text x="384.630859375" y="718" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">fluid</text>
 <rect x="419.4" y="708" width="22" height="13" rx="5" fill="#faf5ee" stroke="#a08560" stroke-width="1.1" stroke-dasharray="3 2"/>
-<text x="445.380859375" y="718" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">assembly = one Tripo build</text>
+<text x="445.380859375" y="718" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">assembly = one model build</text>
 <path d="M263.9,729.5 L285.9,729.5" stroke="#333" stroke-width="1.4" marker-end="url(#as)"/>
 <text x="289.875" y="733" font-size="11" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">rests on</text>
 <path d="M337.9,729.5 L359.9,729.5" stroke="#2c7fb8" stroke-width="2.2"/>
@@ -525,7 +526,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="1187.5" y="457" font-size="9.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#2d5d8a">each ridge snapped to the sphere's skyline</text>
 <g transform="translate(0,210)">
 <rect x="675" y="395" width="800" height="350" rx="16" fill="#dfe8f5" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
-<text x="1075.0" y="431" font-size="23" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">C · Objects — solids by Tripo, fluids as photo sheets</text>
+<text x="1075.0" y="431" font-size="23" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">C · Objects — solids by a 3D model, fluids as photo sheets</text>
 <rect x="695" y="500" width="125" height="52" rx="5" fill="url(#hb)" stroke="#3f63b5" stroke-width="1.6"/>
 <text x="757.5" y="522.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">gpt-image-2</text>
 <text x="757.5" y="539.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">clean front</text>
@@ -539,11 +540,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="1033.5" y="539.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">outline · area</text>
 <path d="M1096,526 L1112,526" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="1114" y="500" width="150" height="52" rx="5" fill="#ffffff" stroke="#7b4fb3" stroke-width="2"/>
-<text x="1189.0" y="522.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM Tripo plan:</text>
+<text x="1189.0" y="522.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">LLM build plan:</text>
 <text x="1189.0" y="539.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">build · merge · box</text>
 <path d="M1264,526 L1280,526" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="1282" y="500" width="175" height="52" rx="5" fill="url(#hb)" stroke="#3f63b5" stroke-width="1.6"/>
-<text x="1369.5" y="522.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">Tripo: 4 views</text>
+<text x="1369.5" y="522.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">3D model: 4 views</text>
 <text x="1369.5" y="539.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">+ Real-ESRGAN ×4</text>
 <path d="M1369,552 L1369,603" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <image href="assets/pipeline/views.jpg" x="1262" y="605" width="205" height="51" preserveAspectRatio="xMidYMid slice"/>
@@ -551,7 +552,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="1364.5" y="673" font-size="14" text-anchor="middle" font-weight="normal" font-style="italic" fill="#333">4 views, upscaled</text>
 <path d="M1262,631 L1236,631" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="1104" y="605" width="130" height="52" rx="5" fill="url(#hb)" stroke="#3f63b5" stroke-width="1.6"/>
-<text x="1169.0" y="627.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">Tripo v3.1</text>
+<text x="1169.0" y="627.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">3D model</text>
 <text x="1169.0" y="644.5" font-size="14.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">image → 3D</text>
 <path d="M1104,631 L1078,631" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#a)"/>
 <image href="assets/pipeline/model.jpg" x="975" y="593" width="101" height="103" preserveAspectRatio="xMidYMid slice"/>
@@ -561,7 +562,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="822" y="623" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">fluids: waterfall · water · mist</text>
 <text x="822" y="645" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">the photo on translucent sheets</text>
 <text x="822" y="667" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#1d1d1f">or one water surface (fluid.py)</text>
-<text x="822" y="684" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#555">no Tripo</text>
+<text x="822" y="684" font-size="13" text-anchor="middle" font-weight="normal" font-style="italic" fill="#555">no 3D model</text>
 </g>
 <rect x="1495" y="55" width="290" height="900" rx="16" fill="#ece4f4" stroke="#a9a9a9" stroke-width="1.4" stroke-dasharray="7 5"/>
 <text x="1640.0" y="91" font-size="23" text-anchor="middle" font-weight="bold" font-style="normal" fill="#1d1d1f">D · Assemble &amp; check</text>
@@ -698,7 +699,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <text x="1662" y="851" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#555">or decided with a reason</text>
 <rect x="250" y="944" width="1300" height="52" rx="10" fill="#ffffff" stroke="#4a6fc0" stroke-width="1.4"/>
 <rect x="275" y="959" width="34" height="22" rx="3" fill="url(#hb)" stroke="#3f63b5" stroke-width="1.4"/>
-<text x="319" y="976" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">Generative model (gpt-image-2, Tripo, Real-ESRGAN)</text>
+<text x="319" y="976" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">Generative model (gpt-image-2, 3D, Real-ESRGAN)</text>
 <rect x="715" y="959" width="34" height="22" rx="3" fill="url(#ho)" stroke="#e0782c" stroke-width="1.4"/>
 <text x="759" y="976" font-size="16" text-anchor="start" font-weight="normal" font-style="normal" fill="#1d1d1f">Harness tool (deterministic, no model)</text>
 <rect x="1045" y="959" width="34" height="22" rx="3" fill="#fff" stroke="#7b4fb3" stroke-width="2"/>
